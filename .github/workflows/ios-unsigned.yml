@@ -3,6 +3,9 @@ name: iOS Unsigned IPA
 # 手动出未签名的 iOS 包：用 macOS runner 验证 Swift / Xcode 工程并上传 .ipa。
 # 签名不在 CI 里做（需要 Apple 证书与描述文件），下载后用 Xcode / AltStore / Sideloadly 签名安装。
 on:
+  push:
+    branches:
+      - feat/ios-foreground
   workflow_dispatch:
 
 permissions:
