@@ -1,6 +1,7 @@
 import { OnlineProviderError } from '../../../types/onlineMusic';
 import type { BodianOperation, BodianParams, BodianResult } from 'bodian-music-api';
 import { isFoliaExtensionBridgeConfigured, requestFoliaExtension } from '../../foliaExtensionBridge';
+import { isCapacitorIOS } from '../../../platform/runtime';
 
 // src/services/onlineMusic/bodian/bodianTransport.ts
 
@@ -33,6 +34,9 @@ const hasElectronBodian = (): boolean => (
 const useLocalBridge = (): boolean => isFoliaExtensionBridgeConfigured(getBodianApiBase());
 
 export const getBodianTransportAvailability = () => {
+    // 波点的音频直链是 Kuwo CDN，必须靠安卓 LocalAudioServer 回环代理带 CORS 才能播放。
+    // iOS 前台版没有这座代理，隐藏平台入口，按 Web 上游的不可用状态回退。
+    if (isCapacitorIOS()) return { configured: false, reason: 'runtime-unavailable' } as const;
     if (hasElectronBodian()) return { configured: true } as const;
     if (useLocalBridge()) return { configured: true } as const;
     return { configured: false, reason: 'runtime-unavailable' } as const;

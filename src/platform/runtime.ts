@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
-// 当前文件：统一描述 Web、Electron 与 Capacitor Android 的运行时能力。
+// 当前文件：统一描述 Web、Electron 与 Capacitor Android 的运行时能力（iOS 壳按 Web 回退）。
 
 export type RuntimeEnvironment = 'web' | 'electron' | 'capacitor-android';
 
@@ -23,6 +23,18 @@ export const isCapacitorAndroid = (): boolean => (
   typeof window !== 'undefined'
   && Capacitor.isNativePlatform()
   && Capacitor.getPlatform() === 'android'
+);
+
+/**
+ * 是不是跑在 iOS 的 Capacitor 壳里。
+ *
+ * iOS 壳只接入前台 Web 播放和内置登录桥，其余能力仍按 Web 处理，所以
+ * {@link getRuntimeEnvironment} 不为它新增环境值；需要原生登录桥的地方单独问这一条。
+ */
+export const isCapacitorIOS = (): boolean => (
+    typeof window !== 'undefined'
+    && Capacitor.isNativePlatform()
+    && Capacitor.getPlatform() === 'ios'
 );
 
 /**

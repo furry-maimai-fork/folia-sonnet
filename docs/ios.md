@@ -1,0 +1,64 @@
+# iOS 前台版
+
+仓库里的 `ios/` 是 Capacitor iOS 工程，只覆盖三件事：
+
+- **前台基本播放**：Web 代码继续用 `<audio>` / Web Audio 出声；`AppDelegate` 把 `AVAudioSession` 设为 `.playback`，静音开关打开时也有声音。
+- **歌词动画**：直接复用 Web 版的全屏歌词和视觉器，没有另写一套原生渲染。
+- **在线搜索与登录**：iOS 原生插件 `FoliaNative` 提供 `httpRequest` 和 Cookie 读写，让内置的在线接口代码走 `URLSession` 而不是受浏览器 CORS 限制的 `fetch`。
+
+Android 专属的原生播放器、锁屏 / 壁纸 / 状态栏歌词、模组 Node 运行时、ONNX 分析模型、本地曲库原生扫描和 APK 自更新都没有搬到 iOS；依赖这些能力的入口在 iOS 上按 Web 逻辑回退、隐藏或不可用。汽水、B 站、YouTube Music、Spotify、Apple Music 的专用链路同样没有 iOS 实现。
+
+音频回环代理（`registerRemoteAudio` / `registerScopedRemoteAudio`）也没有 iOS 实现。因此依赖它绕过 CORS 的波点在 iOS 上直接隐藏；洛雪音源和飞牛按 Web 上游的方式走浏览器 fetch，CDN 不签发 CORS 头时同样播不了。网易云、QQ 音乐、酷狗不走这座代理，直链是否可播取决于 CDN 的响应头，需要真机确认。
+
+## 环境
+
+- macOS + **Xcode 26.0 或更新版本**（Capacitor 8 的要求）。只有 Windows / Linux 时无法编译 IPA，可用 mac 主机或 macOS CI。
+- Node.js 24，仓库依赖已安装：`npm ci`。
+- 真机安装还需要 Apple 签名。先在 Xcode 的 App target → Signing & Capabilities 选自己的 Team；Bundle ID 默认是 `top.izuna.foliamajor`，被占用或使用个人免费账号时改成自己的。
+- 使用 Swift Package Manager（CLI 生成的 `ios/App/CapApp-SPM`），不需要 CocoaPods。
+
+## 构建
+
+```bash
+# 1. 构建 Web 产物（FOLIA_BUILD_TARGET=capacitor），同步到 ios/，并修正 Windows 生成的 SPM 路径
+npm run cap:sync:ios
+
+# 2a. 用 Xcode 打开、选 Team、连接真机 Run
+npm run cap:open:ios
+
+# 2b. 或只生成未签名 IPA，再用自己的 Apple ID / 描述文件签名安装
+npm run build:ios:unsigned
+```
+
+未签名产物在 `build/ios/Folia-<version>-unsigned.ipa`。该脚本要求 macOS；在 Windows 上会在开头直接退出。签名可用 Xcode 的自动签名、`codesign` + `ldid` 工具或 AltStore / Sideloadly 等侧载工具完成。
+
+没有 Mac 时，把分支推到 GitHub 后在 Actions 里手动运行 **iOS Unsigned IPA**（`.github/workflows/ios-unsigned.yml`，`macos-26` runner），下载它的 `Folia-iOS-unsigned-*` artifact 即可拿到同一个未签名 IPA。
+
+`build:capacitor` 会把内置在线接口的 API 基址设成 `extension`。iOS 的 `FoliaNative` 插件和 `nativeAndroidBridge` 接管这些请求；如果要把 Web 构建指向自建后端，需要另设 `VITE_*_API_BASE`，不要依赖这个构建目标。
+
+## 已接入的部分
+
+| 部分 | 位置 | 说明 |
+| --- | --- | --- |
+| iOS 壳 | `ios/App/App/AppDelegate.swift` | 启动时配置音频会话；没有 `UIBackgroundModes`，因此只保证前台播放。 |
+| HTTP / Cookie 插件 | `packages/folia-ios-native/ios/Sources/FoliaIosNativePlugin/FoliaNativePlugin.swift` | `httpRequest`、`cookiesGetAll`、`cookiesGet`、`cookiesSet`、`cookiesRemove`、`cookiesRemoveBatch`；对应 Android 的 `FoliaNativePlugin.kt` 同名方法。 |
+| JS 桥安装 | `src/services/nativeAndroidBridge.ts` | 沿用旧文件名；为 Android / iOS 安装同一个 `chrome.cookies`、`chrome.storage` 和 `fetch` shim，让 `src/nativeBridge/api/folia.js` 在 iOS 上工作。 |
+| iOS 判定 | `src/platform/runtime.ts` | `isCapacitorIOS()` 只给桥用；`getRuntimeEnvironment()` 对 iOS 仍返回 `web`，UI 和其余能力继续走 Web 逻辑。 |
+| 构建入口 | `package.json`、`scripts/buildIosUnsignedIpa.mjs`、`scripts/normalizeIosSpmPaths.mjs` | 同步、打开、未签名 IPA 构建；版本号从根 `package.json` 读取。 |
+
+`Info.plist` 打开了 `NSAllowsArbitraryLoads`，因为酷狗等接口有明文 HTTP 地址（Android 侧对应 `allowMixedContent` 和网络安全配置）。这是为个人侧载准备的；上架前应限制域名或改成 HTTPS。
+
+## 已知限制与待真机确认
+
+- 当前开发机是 Windows，**这里的 Swift 和 Xcode 工程没有在本机编译过**。首次在 Mac 上构建时重点验证：SPM 解析、`FoliaNativePlugin` 是否出现在 `capacitor.config.json` 的 `packageClassList`、六个插件方法能否被调用。
+- 在线扫码登录依赖 `URLSession` 把 `Set-Cookie` 保存到 `HTTPCookieStorage.shared`，响应完成后本插件再把相关域的 cookie 写进 `WKHTTPCookieStore`；`cookiesRemove` / `cookiesRemoveBatch` 会等到 WebView 侧的删除完成再 resolve。首次验证应覆盖网易云 / QQ / 酷狗的登录、重启后登录态恢复、退出登录清 Cookie。
+- `httpRequest` 用下载任务把响应落到临时文件，超过 `maxBytes` 时在读进内存之前拒绝；它不会提前掐断已经在下载的大响应，但不会把整份大响应缓存在堆里。
+- 前台播放以 Web `<audio>` 的浏览器自动播放策略为准：首次出声可能需要用户点击播放；切歌 / 后台 / 锁屏行为没有原生播放器保证，锁屏后系统暂停属于预期。
+- 歌词动画在 ProMotion 设备上依赖 WebKit 的帧率；`Info.plist` 已加 `CADisableMinimumFrameDurationOnPhone`，实际流畅度需要真机看。
+- 本地音乐读取、文件导出在 iOS 上没有原生通道。AI 主题和云端歌词代理没有内置服务，需要按 Web 版的配置要求设置 `VITE_FOLIA_API_BASE`；未配置时界面会显示不可用。封面等走通用 `httpRequest` 的请求会自动用上这个 iOS 插件。
+
+## 常见问题
+
+- **`Package.swift` 里出现 `..\..\..\node_modules`**：在 Windows 上 `cap sync ios` 会生成反斜杠路径。用 `npm run cap:sync:ios`（末尾会跑 `normalizeIosSpmPaths.mjs`）或在 macOS 上重新 `npx cap sync ios`。
+- **真机签名失败**：确认 Xcode 已登录 Apple ID、Team 已选、Bundle ID 未被占用；免费账号的签名到期后需要重新签名安装。
+- **Xcode 版本过低**：Capacitor 8 要求 Xcode 26.0+。升级 Xcode 后清一下 `ios/App/CapApp-SPM/.build` 或 `build/ios/DerivedData` 再试。

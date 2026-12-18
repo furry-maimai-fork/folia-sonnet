@@ -53,6 +53,8 @@ commit.md
 .codebuff-ai/reasson/conf.jsonc
 scripts/*
 !scripts/generate-android-assets.mjs
+!scripts/buildIosUnsignedIpa.mjs
+!scripts/normalizeIosSpmPaths.mjs
 docs/TODO.md
 design/
 plan/
@@ -142,6 +144,10 @@ android/.cxx/
 android/app/src/main/assets/public/
 android/app/src/main/assets/capacitor.config.json
 android/app/src/main/assets/capacitor.plugins.json
+
+# ---- iOS / Xcode 本地产物 ----
+# 未签名或已签名的 .ipa、归档和 SwiftPM 解析缓存都由本机脚本生成，不入库。
+build/ios/
 
 # ---- 本地配置与环境变量 ----
 # 只提交示例文件，其余 .env* 都是本机配置（含密钥）。
