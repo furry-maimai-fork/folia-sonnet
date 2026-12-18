@@ -17,8 +17,13 @@ concurrency:
 
 jobs:
   build-ios-unsigned:
-    name: Build unsigned IPA
-    runs-on: macos-26
+    name: Build unsigned IPA (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2026-12 GitHub-hosted macOS 容量紧张：同时排几个可用池，哪个先起就用哪个。
+        runner: [macos-15, macos-26-intel, macos-26, xcode-27]
     timeout-minutes: 60
     env:
       # 与 android-release.yml 一致：Vite 构建在默认堆上限下偶发 OOM。
@@ -38,8 +43,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Select Xcode 26 or newer
+        run: |
+          set -euo pipefail
+          current="$(xcodebuild -version | awk 'NR==1 {print $2}')"
+          major="${current%%.*}"
+          if [ "$major" -lt 26 ]; then
+            candidate="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
+            if [ -n "$candidate" ]; then
+              sudo xcode-select -s "$candidate/Contents/Developer"
+            fi
+          fi
+          xcodebuild -version
 
       - name: Build unsigned IPA
         run: npm run build:ios:unsigned
@@ -47,7 +62,7 @@ jobs:
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Folia-iOS-unsigned-${{ github.run_number }}
+          name: Folia-iOS-unsigned-${{ github.run_number }}-${{ matrix.runner }}
           path: build/ios/*.ipa
           if-no-files-found: error
           retention-days: 14
