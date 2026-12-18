@@ -441,7 +441,7 @@ public class FoliaNativePlugin: CAPPlugin, CAPBridgedPlugin {
                 let group = DispatchGroup()
                 for cookie in cookies where predicate(cookie) {
                     group.enter()
-                    store.deleteCookie(cookie) { group.leave() }
+                    store.delete(cookie) { group.leave() }
                 }
                 group.notify(queue: .main) { completion() }
             }
