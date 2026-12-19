@@ -95,7 +95,8 @@ const SwitcherPill: React.FC<SwitcherPillProps> = ({ account, onBackToPlayer }) 
 
     // 换了平台，或者这个平台刚登录上：名字展开一会儿（规则在 pillSeenNext）。
     const signedIn = status === 'signed-in';
-    const known = provider !== null && provider.status !== 'unknown';
+    // 洛雪/模组音源没有账号条目，status 永远停在 unknown；它们本身仍是已知平台。
+    const known = provider !== null && (provider.status !== 'unknown' || provider.requiresAccount === false);
     const previousRef = useRef<PillSeen>({ shownId, signedIn, known });
     const labelTimerRef = useRef<number | undefined>(undefined);
     const [showLabel, setShowLabel] = useState(false);

@@ -24,7 +24,7 @@ export const resolveOnlineProviderAccountView = ({
     if (isAccountless(provider)) {
         // 洛雪没有登录账户，但有公开曲库（搜索由各平台公开接口、本地保存的歌单/榜单/专辑墙）。
         // 网格首页必须让它进入带列表的分支，不能当作只有搜索的模组音源。
-        return provider?.id === 'lxmusic' ? 'authenticated' : 'accountless';
+        return provider?.providerId === 'lxmusic' ? 'authenticated' : 'accountless';
     }
     if (hasUser) return 'authenticated';
     if (platformAvailable && (provider?.hydration === 'loading' || provider?.status === 'unknown')) return 'resolving';
