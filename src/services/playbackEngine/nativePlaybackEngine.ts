@@ -283,7 +283,15 @@ class NativePlaybackEngine {
         return run;
     }
 
-    async setSource(url: string, options: { startPositionMs?: number | null; repeatMode?: number; songKey?: string | null } = {}): Promise<void> {
+    async setSource(url: string, options: {
+        startPositionMs?: number | null;
+        repeatMode?: number;
+        songKey?: string | null;
+        title?: string | null;
+        artist?: string | null;
+        album?: string | null;
+        artworkUrl?: string | null;
+    } = {}): Promise<void> {
         if (isNativePlaybackReconciling()) return;
         if (this.hasSource && this.currentUrl === url && (!options.songKey || options.songKey === this.songKey) && !this.sourceReadyFailure) return;
         this.playIntentVersion++;
@@ -310,6 +318,10 @@ class NativePlaybackEngine {
                 repeatMode: this.repeatMode,
                 songKey,
                 sourceToken,
+                title: options.title ?? null,
+                artist: options.artist ?? null,
+                album: options.album ?? null,
+                artworkUrl: options.artworkUrl ?? null,
             });
             // 原生已判定这次装源被更新的换源 / stop 取代（没执行）：不再给新 source 推旧音量。
             if (prepared?.stale || sourceGeneration !== this.sourceGenerationVersion) return;

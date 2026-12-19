@@ -1,5 +1,5 @@
 import type { HifiSignalPath } from '../../types/hifi';
-import { isCapacitorAndroid } from '../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
 import type { webAudioSignal } from './webAudioSignal';
 
 // 信号链路入口和 Web 面板上的一词概括：原生直通 / 原生处理 / 原生（未确认）/ 转码播放 / Web 引擎 / 原生播放；没有音频时为 null。
@@ -23,7 +23,7 @@ export const playbackRouteSummary = (
      * 判断放在 hifiPath 之后、transcode 之前：转码是这条链路上的一件事（转码后照样由
      * ExoPlayer 播），不该被单独当成一条路线。
      */
-    if (isCapacitorAndroid()) return 'nativePlayer';
+    if (isCapacitorAndroid() || isCapacitorIOS()) return 'nativePlayer';
     if (web.transcode === 'transcoded') return 'transcoded';
     return web.transcode === 'notTranscoded' ? 'webEngine' : null;
 };

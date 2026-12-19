@@ -521,6 +521,12 @@ export const useAppPlaybackBridges = (model: Input) => {
             if (effectiveLoopMode === 'one') return;
             void handleNextTrack({ allowStopOnMissing: true, shouldNavigateToPlayer: false });
         },
+        onNext: () => {
+            void handleNextTrack({ allowStopOnMissing: true, shouldNavigateToPlayer: false });
+        },
+        onPrevious: () => {
+            handlePrevTrack();
+        },
         onError: () => {
             setStatusMsg(prev => (prev?.persistent ? prev : { type: 'error', text: t('status.playbackError') }));
             setPlayerState(PlayerState.IDLE);

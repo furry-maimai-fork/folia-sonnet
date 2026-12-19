@@ -10884,5 +10884,14 @@ export default {
             "noSource": "Saat ini tidak ada sumber yang bisa mencocokkan lagu lokal, jadi tidak ada yang dicocokkan.",
             "openSettings": "Buka pengaturan pustaka lokal"
         }
-    }
+    },
+    "hifiIosPlayer": {
+        "title": "Pemutaran native (AVPlayer)",
+        "desc": "Didekode oleh AVPlayer iOS dan dikirim ke keluaran audio sistem, tanpa melewati Web Audio browser.",
+        "decodeLabel": "Dekode",
+        "decodeDesc": "AVPlayer mendekode format sumber; sesi audio iOS dan sistem menentukan laju sampel.",
+        "outputLabel": "Keluaran",
+        "outputDesc": "Dikirim lewat sesi audio iOS ke keluaran sistem; bit-perfect tidak dijamin.",
+        "note": "Jalur ini menjelaskan AVPlayer; format yang diterima DAC tidak terlihat di sini."
+    },
 } as const;

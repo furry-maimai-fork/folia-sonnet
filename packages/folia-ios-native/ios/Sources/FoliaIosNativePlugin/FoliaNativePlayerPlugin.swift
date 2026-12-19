@@ -2,6 +2,7 @@ import Foundation
 import AVFoundation
 import UIKit
 import Capacitor
+import MediaPlayer
 
 // 当前文件：iOS 原生播放桥（FoliaNativePlayer）。用 AVPlayer 播放 JS 引擎下发的
 // http(s) / file 音源，方法和事件名对齐 src/services/playbackEngine/nativePlayerPlugin.ts
@@ -82,6 +83,13 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
     private var seekInFlight = false
     /// seek 完成的回调可能晚于下一次 seek / 换源；对不上就丢掉这次回执。
     private var seekGeneration = 0
+    private var remoteCommandsConfigured = false
+    private var nowPlayingTitle: String = ""
+    private var nowPlayingArtist: String = ""
+    private var nowPlayingAlbum: String = ""
+    private var nowPlayingArtworkUrl: String?
+    private var nowPlayingArtwork: UIImage?
+    private var nowPlayingArtworkSource: String?
 
     deinit {
         itemStatusObservation?.invalidate()
@@ -106,6 +114,10 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
         let requestedRepeat = call.getInt("repeatMode")
         let songKey = call.getString("songKey")
         let sourceToken = call.getString("sourceToken")
+        let title = call.getString("title") ?? ""
+        let artist = call.getString("artist") ?? ""
+        let album = call.getString("album") ?? ""
+        let artworkUrl = call.getString("artworkUrl")
 
         DispatchQueue.main.async { [weak self] in
             guard let self = self else {
@@ -125,6 +137,12 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
             self.currentUrl = rawUrl
             self.currentSongKey = songKey
             self.currentSourceToken = sourceToken
+            self.nowPlayingTitle = title
+            self.nowPlayingArtist = artist
+            self.nowPlayingAlbum = album
+            self.setNowPlayingArtwork(url: artworkUrl)
+            self.setupRemoteCommandsIfNeeded()
+            self.updateNowPlayingInfo()
             self.pendingStartMs = (startMs != nil && startMs! > 0) ? startMs : nil
             self.pendingSeekIsUser = false
 
@@ -386,6 +404,12 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
         currentSongKey = nil
         currentSourceToken = nil
         if emitIdle {
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            nowPlayingArtwork = nil
+            nowPlayingArtworkSource = nil
+            nowPlayingTitle = ""
+            nowPlayingArtist = ""
+            nowPlayingAlbum = ""
             emit("idle", positionMs: 0, durationMs: 0, playing: false, buffering: false)
         }
     }
@@ -604,6 +628,109 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
             payload["message"] = message
         }
         notifyListeners(Self.eventName, data: payload)
+        updateNowPlayingInfo()
+    }
+
+    // MARK: - iOS Now Playing / lock-screen remote controls
+
+    private func setupRemoteCommandsIfNeeded() {
+        guard !remoteCommandsConfigured else { return }
+        remoteCommandsConfigured = true
+        let center = MPRemoteCommandCenter.shared()
+        center.playCommand.isEnabled = true
+        center.pauseCommand.isEnabled = true
+        center.togglePlayPauseCommand.isEnabled = true
+        center.changePlaybackPositionCommand.isEnabled = true
+        center.nextTrackCommand.isEnabled = true
+        center.previousTrackCommand.isEnabled = true
+        center.playCommand.addTarget { [weak self] _ in
+            guard let self = self else { return .commandFailed }
+            DispatchQueue.main.async { self.remotePlay() }
+            return .success
+        }
+        center.pauseCommand.addTarget { [weak self] _ in
+            guard let self = self else { return .commandFailed }
+            DispatchQueue.main.async { self.remotePause() }
+            return .success
+        }
+        center.togglePlayPauseCommand.addTarget { [weak self] _ in
+            guard let self = self else { return .commandFailed }
+            DispatchQueue.main.async {
+                if self.currentPlaying() { self.remotePause() } else { self.remotePlay() }
+            }
+            return .success
+        }
+        center.nextTrackCommand.addTarget { [weak self] _ in
+            guard let self = self else { return .commandFailed }
+            DispatchQueue.main.async { self.emit("remoteNext", playing: self.currentPlaying(), buffering: self.isBuffering) }
+            return .success
+        }
+        center.previousTrackCommand.addTarget { [weak self] _ in
+            guard let self = self else { return .commandFailed }
+            DispatchQueue.main.async { self.emit("remotePrevious", playing: self.currentPlaying(), buffering: self.isBuffering) }
+            return .success
+        }
+        center.changePlaybackPositionCommand.addTarget { [weak self] event in
+            guard let self = self, let position = event as? MPChangePlaybackPositionCommandEvent else { return .commandFailed }
+            DispatchQueue.main.async { self.performSeek(toMs: position.positionTime * 1000.0, emitSeeked: true) }
+            return .success
+        }
+    }
+
+    private func remotePlay() {
+        guard player != nil else { return }
+        playIntent = true
+        if isReady && !seekInFlight {
+            startPlayback()
+        } else if !isBuffering {
+            isBuffering = true
+            emit("buffering", playing: false, buffering: true)
+        }
+        updateNowPlayingInfo()
+    }
+
+    private func remotePause() {
+        guard player != nil else { return }
+        playIntent = false
+        isBuffering = false
+        player?.pause()
+        emit("paused", playing: false, buffering: false)
+        updateNowPlayingInfo()
+    }
+
+    private func setNowPlayingArtwork(url: String?) {
+        let trimmed = url?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let next = trimmed.isEmpty ? nil : trimmed
+        if next == nowPlayingArtworkSource { return }
+        nowPlayingArtworkSource = next
+        nowPlayingArtwork = nil
+        guard let next = next, let artworkUrl = URL(string: next) else { return }
+        URLSession.shared.dataTask(with: artworkUrl) { [weak self] data, _, _ in
+            guard let data = data, let image = UIImage(data: data) else { return }
+            DispatchQueue.main.async {
+                guard let self = self, self.nowPlayingArtworkSource == next else { return }
+                self.nowPlayingArtwork = image
+                self.updateNowPlayingInfo()
+            }
+        }.resume()
+    }
+
+    private func updateNowPlayingInfo() {
+        guard player != nil, !nowPlayingTitle.isEmpty else { return }
+        var info: [String: Any] = [
+            MPMediaItemPropertyTitle: nowPlayingTitle
+        ]
+        if !nowPlayingArtist.isEmpty { info[MPMediaItemPropertyArtist] = nowPlayingArtist }
+        if !nowPlayingAlbum.isEmpty { info[MPMediaItemPropertyAlbumTitle] = nowPlayingAlbum }
+        let duration = currentDurationMs() / 1000.0
+        if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
+        info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = currentPositionMs() / 1000.0
+        info[MPNowPlayingInfoPropertyPlaybackRate] = currentPlaying() ? Double(speed) : 0.0
+        info[MPNowPlayingInfoPropertyDefaultPlaybackRate] = 1.0
+        if let artwork = nowPlayingArtwork {
+            info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: artwork.size) { _ in artwork }
+        }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 
     // MARK: - Android 专属能力的空实现（不崩溃，返回中性值）

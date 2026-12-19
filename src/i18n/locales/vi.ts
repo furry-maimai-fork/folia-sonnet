@@ -10935,5 +10935,14 @@ export default {
             "noSource": "Hiện không có nguồn nào khớp được bài hát nội bộ nên không khớp gì.",
             "openSettings": "Mở cài đặt thư viện nội bộ"
         }
-    }
+    },
+    "hifiIosPlayer": {
+        "title": "Phát gốc (AVPlayer)",
+        "desc": "Được AVPlayer của iOS giải mã và gửi tới đầu ra âm thanh hệ thống, không đi qua Web Audio của trình duyệt.",
+        "decodeLabel": "Giải mã",
+        "decodeDesc": "AVPlayer giải mã định dạng gốc; phiên âm thanh iOS và hệ thống quyết định tần số lấy mẫu.",
+        "outputLabel": "Đầu ra",
+        "outputDesc": "Gửi qua phiên âm thanh iOS tới đầu ra hệ thống; không đảm bảo bit-perfect.",
+        "note": "Đường này mô tả AVPlayer; không hiển thị định dạng DAC cuối cùng nhận được."
+    },
 } as const;

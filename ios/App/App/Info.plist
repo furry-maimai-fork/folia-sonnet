@@ -26,6 +26,10 @@
 	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<!-- 内置在线接口里有 http 的图片、歌词与音频地址，个人侧载版先放开 ATS；上架前需收紧。 -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

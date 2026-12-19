@@ -7,6 +7,7 @@ import type { MutableRefObject } from 'react';
 import { currentTime } from '../../stores/motionSignals';
 import { nativePlaybackEngine } from './nativePlaybackEngine';
 import { publishNativeResume, takeNativeResume, usePendingResumeStore } from '../../stores/usePendingResumeStore';
+import { getSongAlbumLabel, getSongArtistLabel, getSongCoverUrl } from '../onlineMusic/songMetadata';
 
 // src/services/playbackEngine/useNativePlaybackRuntime.ts
 //
@@ -39,6 +40,8 @@ type UseNativePlaybackRuntimeOptions = {
     /** 单曲循环：交给 ExoPlayer 自己重复，Web 侧就收不到 `ended` 了（这正是想要的）。 */
     repeatOne: boolean;
     onEnded: () => void;
+    onNext?: () => void;
+    onPrevious?: () => void;
     onError: (message: string) => void;
 };
 
@@ -51,11 +54,13 @@ export const useNativePlaybackRuntime = ({
     getTargetPlaybackVolume,
     repeatOne,
     onEnded,
+    onNext,
+    onPrevious,
     onError,
 }: UseNativePlaybackRuntimeOptions): void => {
     // 回调每次渲染都换身份，进 effect 依赖会把订阅反复重建。
-    const callbacksRef = useRef({ onEnded, onError, getTargetPlaybackVolume, repeatOne });
-    callbacksRef.current = { onEnded, onError, getTargetPlaybackVolume, repeatOne };
+    const callbacksRef = useRef({ onEnded, onNext, onPrevious, onError, getTargetPlaybackVolume, repeatOne });
+    callbacksRef.current = { onEnded, onNext, onPrevious, onError, getTargetPlaybackVolume, repeatOne };
 
     const reconciling = useSyncExternalStore(subscribeNativePlaybackSync, isNativePlaybackReconciling, () => false);
     const takes = enabled && !reconciling && nativePlaybackEngine.supports(audioSrc);
@@ -83,6 +88,10 @@ export const useNativePlaybackRuntime = ({
             void nativePlaybackEngine.setSource(audioSrc, {
                 songKey,
                 startPositionMs: refPosition === null || resume ? null : Math.max(0, Math.round(refPosition * 1000)),
+                title: live.currentSong?.name ?? null,
+                artist: live.currentSong ? getSongArtistLabel(live.currentSong) : null,
+                album: live.currentSong ? getSongAlbumLabel(live.currentSong) : null,
+                artworkUrl: live.currentSong ? getSongCoverUrl(live.currentSong) : null,
             }).catch((error: unknown) => {
                 if (nativePlaybackEngine.sourceGeneration() !== expectedSourceGeneration || nativePlaybackEngine.activeUrl() !== audioSrc) return;
                 const sourceError = nativePlaybackEngine.sourceReadyError();
@@ -185,6 +194,12 @@ export const useNativePlaybackRuntime = ({
                     break;
                 case 'ended':
                     // 原生服务已经处理 ended 并推进队列；Web 只观察，不能再次 requestSkip。
+                    break;
+                case 'remoteNext':
+                    callbacksRef.current.onNext?.();
+                    break;
+                case 'remotePrevious':
+                    callbacksRef.current.onPrevious?.();
                     break;
                 case 'error':
                     console.error('[NativePlayer] player error', event.message);

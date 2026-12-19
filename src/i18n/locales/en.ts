@@ -10935,5 +10935,14 @@ export default {
             "noSource": "No source can match local songs right now, so nothing is matched.",
             "openSettings": "Open local library settings"
         }
-    }
+    },
+    "hifiIosPlayer": {
+        "title": "Native playback (AVPlayer)",
+        "desc": "Decoded by iOS AVPlayer and sent to the system audio output, outside the browser Web Audio graph.",
+        "decodeLabel": "Decode",
+        "decodeDesc": "AVPlayer decodes the source format; the iOS audio session and system choose the sample rate.",
+        "outputLabel": "Output",
+        "outputDesc": "Sent through the iOS audio session to the system output; bit-perfect passthrough is not guaranteed.",
+        "note": "This path describes AVPlayer; it does not show the format the DAC finally receives."
+    },
 } as const;

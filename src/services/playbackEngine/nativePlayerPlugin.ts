@@ -13,6 +13,9 @@ export type NativePlaybackEventType =
     | 'position'
     /** 位置跳变（seek / 单曲循环回到开头）：允许时钟往回走。 */
     | 'seeked'
+    /** iOS system remote command (lock screen / Control Center): let the queue move. */
+    | 'remoteNext'
+    | 'remotePrevious'
     | 'buffering'
     | 'error'
     | 'idle';
@@ -325,6 +328,11 @@ interface FoliaNativePlayerPlugin {
         songKey?: string | null;
         /** 这一次装源的令牌（`w:` 开头）；原生随事件回传，Web 侧据此丢旧 source 的迟到事件。 */
         sourceToken?: string | null;
+        /** Metadata for iOS system Now Playing / remote controls. */
+        title?: string | null;
+        artist?: string | null;
+        album?: string | null;
+        artworkUrl?: string | null;
     }): Promise<NativeCommandResult>;
     play(): Promise<NativeCommandResult | undefined>;
     pause(): Promise<NativeCommandResult | undefined>;

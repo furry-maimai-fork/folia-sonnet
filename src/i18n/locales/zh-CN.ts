@@ -10941,5 +10941,14 @@ export default {
             "noSource": "现在没有能匹配本地歌的音源，所以不会匹配。",
             "openSettings": "打开本地曲库设置"
         }
-    }
+    },
+    "hifiIosPlayer": {
+        "title": "原生播放（AVPlayer）",
+        "desc": "由 iOS 原生 AVPlayer 解码并交给系统音频输出，不经过浏览器的 Web Audio。",
+        "decodeLabel": "解码",
+        "decodeDesc": "AVPlayer 按源的原始格式解码，采样率由 iOS 音频会话与系统决定。",
+        "outputLabel": "输出",
+        "outputDesc": "经 iOS 音频会话送到系统输出；这里不保证逐位直通。",
+        "note": "这条链路显示 AVPlayer 的播放路径，看不到 DAC 最终接收的格式。"
+    },
 } as const;
