@@ -12,8 +12,8 @@
 // 对外仍然是「每个模型能不能跑」这一个布尔值，形状与上游的
 // modelAvailability 一致，所以调用点不需要区分平台。
 
-import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import { isAndroidAppShell } from '../../platform/runtime';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
+import { isAndroidAppShell, isCapacitorIOS } from '../../platform/runtime';
 
 /** 两个模型的标识，与 Kotlin 侧的常量一致。 */
 export type AutomixModelName = 'beat_this' | 'scnet';
@@ -88,13 +88,15 @@ type NativeAutomixPlugin = {
 const NativeAutomix = registerPlugin<NativeAutomixPlugin>('FoliaAutomixModels');
 
 /**
- * 这个运行环境有没有原生模型能力（目前只有安卓 App 有）。
+ * 这个运行环境有没有原生模型能力（安卓 App，或注册了同名插件的 iOS App）。
  *
- * 用 isAndroidAppShell 而不是 isCapacitorAndroid：后者要等 Capacitor 的桥起来
- * 才有值，而首帧那一刻的「有没有模型」会被界面读到（智能动感的特效行、
- * 分轨开关都要在渲染时同步问一句）。用后者答错的方向是「整个功能消失」。
+ * 安卓仍用 isAndroidAppShell（它不依赖 Capacitor 桥的初始化时机）；iOS 则必须原生
+ * 真的注册了 FoliaAutomixModels 才算可用，旧包没有这个插件时继续走 Web 回退。
  */
-export const isNativeModelsAvailable = (): boolean => isAndroidAppShell();
+export const isNativeModelsAvailable = (): boolean => (
+    isAndroidAppShell()
+    || (isCapacitorIOS() && Capacitor.isPluginAvailable('FoliaAutomixModels'))
+);
 
 /*
  * 一个同步可读的「哪些模型能跑」快照。

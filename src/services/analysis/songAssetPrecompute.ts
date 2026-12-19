@@ -1,5 +1,5 @@
 import type { SongResult } from '../../types';
-import { isCapacitorAndroid } from '../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
 import { useAudioSettingsStore } from '../../stores/useAudioSettingsStore';
 import { getPlaybackSongKey } from '../../utils/appPlaybackGuards';
 import { getPlaybackAnalysisTarget } from '../playbackRecovery/representationRegistry';
@@ -37,7 +37,7 @@ let running = false;
 const SETTLED_LIMIT = 256;
 
 export const queueSongAssetPrecompute = (song: SongResult): void => {
-    if (!isCapacitorAndroid() || !isNativePlayerAvailable()) return;
+    if (!(isCapacitorAndroid() || isCapacitorIOS()) || !isNativePlayerAvailable()) return;
     let key: string;
     try {
         key = getPlaybackAnalysisTarget(song).key;

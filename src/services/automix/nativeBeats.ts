@@ -11,8 +11,8 @@
 
 import { registerPlugin } from '@capacitor/core';
 import { isLocalInferenceAllowed } from '../aiMemoryGate';
-import { isCapacitorAndroid } from '../../platform/runtime';
-import { cancelNativeSeparation } from './nativeModels';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
+import { cancelNativeSeparation, isNativeModelsAvailable } from './nativeModels';
 import { reportBeatAnalysisProgress } from '../beatFx/beatProgress';
 
 /** 与 Kotlin 侧 BeatThisRunner.SAMPLE_RATE 一致。 */
@@ -87,8 +87,12 @@ export const NativeBeats = registerPlugin<NativeBeatsPlugin>('FoliaAutomixModels
  * （beat_this 79MB 权重 + 整曲 PCM），在手机已经吃紧时再起推理，只会把进程自己送进 OOM。
  * 闸门恢复后调用方本来就会重算，表达式不缓存。
  */
-/** 这个平台有没有原生推理这条路（安卓有）。与「此刻允不允许跑」分开：闸门关着不改变平台能力。 */
-export const isNativeBeatPlatform = (): boolean => isCapacitorAndroid();
+/** 这个平台有没有原生推理这条路（安卓，或注册了 FoliaAutomixModels 的 iOS）。
+ *  与「此刻允不允许跑」分开：闸门关着不改变平台能力。 */
+export const isNativeBeatPlatform = (): boolean => (
+    isCapacitorAndroid()
+    || (isCapacitorIOS() && isNativeModelsAvailable())
+);
 
 export const isNativeBeatAnalysisAvailable = (): boolean => (
     isNativeBeatPlatform() && isLocalInferenceAllowed()
@@ -170,7 +174,7 @@ const toBase64 = (samples: Float32Array): string => {
  */
 export const analyzeBeatsNative = async (samples: Float32Array): Promise<NativeBeatGrid> => {
     if (!isNativeBeatAnalysisAvailable()) {
-        throw new Error('原生节拍分析只支持安卓 App');
+        throw new Error('当前环境不支持原生节拍分析');
     }
     if (samples.length < BEAT_THIS_SAMPLE_RATE) {
         // 不到一秒的音频没有节拍可言，直接给空结果，省一次模型冷启动。
@@ -193,13 +197,13 @@ export const analyzeBeatsNativeFromUrl = async (
     onPartial?: (beats: NativeBeat[], seconds: number) => void,
 ): Promise<NativeBeatGrid> => {
     if (!isNativeBeatAnalysisAvailable()) {
-        throw new Error('原生节拍分析只支持安卓 App');
+        throw new Error('当前环境不支持原生节拍分析');
     }
     if (!url) throw new Error('缺少音频地址');
     const plugin = NativeBeats as NativeBeatsPlugin;
     if (typeof plugin.analyzeBeatsFromUrl !== 'function') {
         // 旧 APK 的插件没有这个方法：报错而不是退回 base64，后者在这里只会把进程拖死。
-        throw new Error('当前安装包的原生插件不支持按地址分析节拍，请更新 APK');
+        throw new Error('当前安装包的原生插件不支持按地址分析节拍，请更新 App');
     }
     /*
      * 等太久就放弃。

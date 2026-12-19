@@ -40,6 +40,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify bundled ONNX Runtime xcframework
+        run: |
+          set -euo pipefail
+          framework="packages/folia-ios-native/vendor/onnxruntime.xcframework/ios-arm64/onnxruntime.framework"
+          test -f "$framework/onnxruntime"
+          test -f "$framework/Info.plist"
+          plutil -lint packages/folia-ios-native/vendor/onnxruntime.xcframework/Info.plist
+          plutil -lint "$framework/Info.plist"
+
       - name: Select Xcode 26 or newer
         run: |
           set -euo pipefail

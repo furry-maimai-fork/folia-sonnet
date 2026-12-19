@@ -15,7 +15,8 @@
 //
 // 只在安卓上真正介入：桌面/网页没有「系统要杀我」这件事，闸门恒开。
 
-import { isCapacitorAndroid } from '../platform/runtime';
+import { Capacitor } from '@capacitor/core';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 import { readAiInferenceDisabled } from '../stores/useAiInferenceSettingsStore';
 import { getStoredString, removeStoredKey, setStoredString } from '../stores/storagePrimitives';
 
@@ -100,7 +101,7 @@ const setLowMemory = (low: boolean, availMemKb: number | null) => {
  * 无插件方法（老包 / 非安卓）时静默跳过。
  */
 const syncNativeInferenceSwitch = async (): Promise<void> => {
-    if (!isCapacitorAndroid()) return;
+    if (!hasNativeInferenceSwitch()) return;
     try {
         const { NativeBeats } = await import('./automix/nativeBeats');
         await NativeBeats.setInferenceEnabled?.({ enabled: isLocalInferenceAllowed() });
@@ -108,6 +109,12 @@ const syncNativeInferenceSwitch = async (): Promise<void> => {
         console.warn('[AiMemoryGate] 同步原生推理开关失败', error);
     }
 };
+
+/** 有没有需要同步 ONNX 总闸的原生插件（安卓恒有；iOS 只有注册了模型插件的包才有）。 */
+const hasNativeInferenceSwitch = (): boolean => (
+    isCapacitorAndroid()
+    || (isCapacitorIOS() && Capacitor.isPluginAvailable('FoliaAutomixModels'))
+);
 /**
  * 读一次原生指标并更新闸门。
  *
@@ -176,9 +183,10 @@ export const installAiMemoryGate = (): void => {
         }
     }, STABLE_AFTER_MS);
 
-    if (!isCapacitorAndroid()) return;
+    if (!isCapacitorAndroid() && !hasNativeInferenceSwitch()) return;
     // 原生那边的 ONNX 总闸：装闸门时先按当前结论设一次（默认关 = 不加载任何模型）。
     void syncNativeInferenceSwitch();
+    if (!isCapacitorAndroid()) return;
     void sample();
     pollTimer = setInterval(() => { void sample(); }, POLL_INTERVAL_MS);
     // 页面回到前台时补采一次：后台期间系统的内存状况可能已经变了。

@@ -22,6 +22,7 @@ import { omni } from '../onlineMusic/omni';
 import { nativeAudioUrlForRef } from '../nativeLocalMusic';
 import { getPlaybackSongKey, getPlaybackSourceRef } from '../../utils/appPlaybackGuards';
 import type { PlaybackRepresentation } from '../../types/playbackRecovery';
+import { isCapacitorIOS } from '../../platform/runtime';
 
 // src/services/beatFx/beatFxSource.ts
 // Where the beat FX get the playing track's beat list from.
@@ -298,7 +299,8 @@ export const resolveNativeAudioUrl = async (song: SongResult): Promise<string | 
         console.warn(`[BeatFx] native: no audio source for this track (${why ?? 'no stream URL'})`);
         return null;
     }
-    if (!(await hasNativeMediaCache())) return null;
+    // iOS 没有 Android 的本地媒体缓存回环服务：原生 URLSession/AudioFile 直接取这个地址。
+    if (!(await hasNativeMediaCache())) return isCapacitorIOS() ? url : null;
     try {
         const stored = await cacheNativeMediaFromUrl(cacheKey, url, MAX_STREAM_CACHE_BYTES, song.durationMs);
         if (!stored) return null;
@@ -418,7 +420,8 @@ const resolveTrackBeats = async (
             console.warn(`[BeatFx] native: no audio source for this track (${why ?? 'no stream URL'})`);
             return null;
         }
-        if (!await hasNativeMediaCache()) return null;
+        // iOS：没有回环媒体缓存时，把平台地址直接交给 FoliaAutomixModels 原生下载/解码。
+        if (!await hasNativeMediaCache()) return isCapacitorIOS() ? url : null;
         const stored = await cacheNativeMediaFromUrl(cacheKey, url, MAX_STREAM_CACHE_BYTES, song.durationMs);
         if (!stored) {
             console.warn('[BeatFx] native: could not cache the stream for analysis');

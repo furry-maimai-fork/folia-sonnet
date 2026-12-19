@@ -1068,6 +1068,7 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
     /// 提前备歌：只登记「等这首歌的结果」。真正的推理由模型代理发起（它的插件 / JS 任务），
     /// 已经登记过结果就直接回 ok。
     @objc public func prepareSongTracks(_ call: CAPPluginCall) {
+        let url = call.getString("url") ?? ""
         let songKey = call.getString("songKey")
         DispatchQueue.main.async { [weak self] in
             let store = FoliaSeparationStore.shared
@@ -1081,8 +1082,52 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
                     }
                 }
             }
-            call.resolve(["ok": store.tracks(for: key) != nil])
+            if !url.isEmpty, let key = key, !key.isEmpty {
+                FoliaAutomixService.shared.requestPrebuild(url: url, songKey: key, durationMs: nil)
+            }
+            call.resolve(["ok": true])
         }
+    }
+
+    /// 由 FoliaAutomixService 在 worker 上通过 main.async 调用：更新预拆进度。
+    func updateSeparationState(songKey: String, state: String, percent: Double) {
+        let store = FoliaSeparationStore.shared
+        guard store.pendingKey == nil || store.pendingKey == songKey else { return }
+        store.pendingKey = songKey
+        store.status = state
+        store.percent = min(100, max(0, percent))
+        emitInstrumentalEvent()
+    }
+
+    /// 由 FoliaAutomixService 在 main.async 调用：两轨 WAV 写完并原子落盘。
+    func separationDidFinish(
+        songKey: String,
+        vocalUrl: String,
+        instrumentalUrl: String,
+        durationMs: Double
+    ) {
+        let store = FoliaSeparationStore.shared
+        store.register(
+            songKey: songKey,
+            vocalUrl: vocalUrl,
+            instrumentalUrl: instrumentalUrl,
+            durationMs: durationMs
+        )
+        if songKey == currentSongKey, store.mode != "off" {
+            applyVocalMode(store.mode)
+        }
+        emitInstrumentalEvent()
+    }
+
+    /// 由 FoliaAutomixService 在 main.async 调用：预拆失败 / 被新的请求或用户取消。
+    func separationDidFail(songKey: String, message: String, cancelled: Bool) {
+        let store = FoliaSeparationStore.shared
+        guard store.pendingKey == nil || store.pendingKey == songKey else { return }
+        NSLog("[FoliaNativePlayer] separation for %@ ended (%@): %@",
+              songKey, cancelled ? "cancelled" : "failed", message)
+        store.status = cancelled ? "idle" : "failed"
+        store.percent = 0
+        emitInstrumentalEvent()
     }
 
     @objc public func setPrebuildTracksEnabled(_ call: CAPPluginCall) {
@@ -1124,6 +1169,9 @@ public class FoliaNativePlayerPlugin: CAPPlugin, CAPBridgedPlugin {
             store.pendingKey = key
             store.status = "building"
             store.percent = 0
+            if let url = currentUrl, !url.isEmpty {
+                FoliaAutomixService.shared.requestPrebuild(url: url, songKey: key, durationMs: nil)
+            }
             emitInstrumentalEvent()
             return
         }

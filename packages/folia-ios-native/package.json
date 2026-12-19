@@ -11,6 +11,7 @@
   },
   "files": [
     "ios",
+    "vendor",
     "Package.swift"
   ]
 }
