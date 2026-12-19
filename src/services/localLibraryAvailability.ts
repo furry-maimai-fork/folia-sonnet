@@ -2,6 +2,7 @@
 // Centralizes the secure-context requirement for browser local-library access.
 
 import { isAndroidNativeRuntime } from './nativeLocalMusic';
+import { isCapacitorIOS } from '../platform/runtime';
 
 export interface LocalLibraryAvailability {
   supported: boolean;
@@ -19,7 +20,7 @@ export const getLocalLibraryAvailability = (): LocalLibraryAvailability => {
    * 音频再由 LocalAudioServer 以回环地址喂给 <audio>。入口在这条路径上是可用的，
    * 不能因为网页那套 API 缺席就把整个本地曲库判死 —— 那正是「本地打不开」的来源。
    */
-  if (isAndroidNativeRuntime()) return { supported: true, reason: null };
+  if (isAndroidNativeRuntime() || isCapacitorIOS()) return { supported: true, reason: null };
   const currentLocation = window.location;
   if (!currentLocation) return { supported: false, reason: 'file-system-api-unavailable' };
   const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(currentLocation.hostname);

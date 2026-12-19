@@ -41,9 +41,7 @@ export const PLATFORM_NAME_PLACES: Record<string, PlatformNamePlace> = {
     'src/library/core/account/providerAccountDeps.service.ts': { n: { fnmusic: 1 }, kind: 'file', why: 'fork-only or 0.7.26 file; pinned by the upstream merge' },   // comments only,
     'src/library/suites/bravais/bravaisAccount.css': { n: { fnmusic: 1 }, kind: 'file', why: 'fork-only or 0.7.26 file; pinned by the upstream merge' },   // comments only,
     // 模组自己的简介是第三方作者写的话，随包照抄进清单，不是我们这边按平台写的规则。
-    'src/mods/builtin/builtinMods.ts': { n: { netease: 3, qq: 1 }, kind: 'text', why: 'the bundled mods\' own descriptions, copied from their mod.json' },
     // 安卓桥里那个苹果音乐桩：说明「桌面端有、这边没有」，规则本身就是平台名。
-    'src/mods/android/androidModsBridge.ts': { n: { appleMusic: 6 }, kind: 'text', why: 'the unsupported-on-android stub for appleMusicRequest: it exists to name the capability the desktop has and android does not' },
     'api-ts/lyric-proxy.ts': { n: { qq: 2, kugou: 2 }, kind: 'main', why: 'the hosts the lyric relay may reach; raised by the upstream merge 2026-10-17' },
     'api-ts/qq.ts': { n: { qq: 10 }, kind: 'main', why: 'the serverless entry of the QQ backend; the host finds it by path' },
     'api/lyric-proxy.js': { n: { qq: 2, kugou: 2 }, kind: 'main', why: 'the built copy of api-ts/lyric-proxy.ts; rebuilt 2026-10-25 to match its source again (#58)' },
@@ -270,8 +268,6 @@ export const PLATFORM_NAME_PLACES: Record<string, PlatformNamePlace> = {
     'src/services/proxiedUrl.ts': { n: { lxmusic: 1 }, kind: 'doc', why: 'the comment that records why a 洛雪 source needs this exception handled' },
     'src/stores/useLxWorkspaceStore.ts': { n: { lxmusic: 3 }, kind: 'stored', why: 'the 洛雪 workspace state the overlay panel opens and closes' },
     // MV 背景：那一层自己不画画面，画面由视频层（组件名即平台名）注入；注释里指名道姓是分工说明。
-    'src/components/visualizer/backgrounds/mv/entry.tsx': { n: { bilibili: 6 }, kind: 'doc', why: 'the comments explaining the division of work with the video layer; one file also names it in the command text' },
-    'src/components/visualizer/backgrounds/mv/MvBackgroundSettingsCard.tsx': { n: { bilibili: 6 }, kind: 'doc', why: 'the comments explaining which layer reads the persisted mode choice, and the picture-quality row whose comments say which platform the setting reaches (the comment lines are 5 of the 6; one line of code, the store import)' },
     'src/hooks/useLyricsWallpaperFeed.ts': { n: { bilibili: 1 }, kind: 'stored', why: 'the wire mode name of the wallpaper background choice' },
     'src/stores/useVisualizerSettingsStore.ts': { n: { bilibili: 1 }, kind: 'doc', why: 'the comment recording where the MV master switch lives' },
 };

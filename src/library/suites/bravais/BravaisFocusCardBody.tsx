@@ -7,7 +7,6 @@ import { selectDisplayPlayerState, usePlaybackStore } from '../../../stores/useP
 import { resolvePlaybackSurface, usePlaybackEntryViewStore } from '../../../stores/usePlaybackEntryViewStore';
 import type { BravaisItem } from './bravaisLayer';
 import type { BravaisEntryMenuItem } from './bravaisSeamModels';
-import { Button } from '../../../components/ui';
 import BravaisTileQuickActions from './BravaisTileQuickActions';
 
 // src/library/suites/bravais/BravaisFocusCardBody.tsx
@@ -79,7 +78,8 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
         <BravaisTileQuickActions slotKey={slotKey} item={item} actions={actions} beside={menu.length > 0 ? 'more' : undefined} />
         {menu.length > 0 && (
             <span className="bravais-focus-more">
-                <Button
+                <button
+                    type="button"
                     className="bravais-chrome-button bravais-focus-more-toggle"
                     data-bravais-action="more"
                     aria-expanded={isMenuOpen}
@@ -88,12 +88,13 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                     onClick={handled(() => setIsMenuOpen(open => !open))}
                 >
                     <MoreHorizontal aria-hidden />
-                </Button>
+                </button>
                 {isMenuOpen && (
                     <span className="bravais-focus-menu" role="menu" data-bravais-focus-menu={item.key}>
                         {menu.map(entry => (
-                            <Button
+                            <button
                                 key={entry.id}
+                                type="button"
                                 role="menuitem"
                                 className={entry.danger ? 'is-danger' : undefined}
                                 data-bravais-action={entry.id}
@@ -103,7 +104,7 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                                 })}
                             >
                                 {entry.label}
-                            </Button>
+                            </button>
                         ))}
                     </span>
                 )}
@@ -116,9 +117,9 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                     <React.Fragment key={`${index}:${name}`}>
                         {index > 0 && <i>,</i>}
                         {actions.canOpenArtist(item.key, index) ? (
-                            <Button data-bravais-action="open-artist" onClick={handled(() => actions.openArtist(slotKey, index))}>
+                            <button type="button" data-bravais-action="open-artist" onClick={handled(() => actions.openArtist(slotKey, index))}>
                                 {name}
-                            </Button>
+                            </button>
                         ) : <span>{name}</span>}
                     </React.Fragment>
                 ))}
@@ -126,9 +127,9 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                     <>
                         {artists.length > 0 && <i>·</i>}
                         {canOpenAlbum ? (
-                            <Button data-bravais-action="open-album" onClick={handled(() => actions.openAlbum(slotKey))}>
+                            <button type="button" data-bravais-action="open-album" onClick={handled(() => actions.openAlbum(slotKey))}>
                                 {item.album}
-                            </Button>
+                            </button>
                         ) : <span>{item.album}</span>}
                     </>
                 )}
@@ -140,7 +141,8 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                 )}
             </span>
             <span className="bravais-focus-actions">
-                <Button
+                <button
+                    type="button"
                     className="bravais-chrome-button is-icon"
                     data-bravais-action="play"
                     data-bravais-playback={toggles ? (isPlaying ? 'playing' : 'paused') : undefined}
@@ -150,9 +152,10 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                     onClick={handled(() => actions.play(slotKey))}
                 >
                     {toggles && isPlaying ? <Pause fill="currentColor" aria-hidden /> : <Play fill="currentColor" aria-hidden />}
-                </Button>
+                </button>
                 {current && actions.enterPlayback && (
-                    <Button
+                    <button
+                        type="button"
                         className="bravais-chrome-button is-icon"
                         data-bravais-action="enter"
                         data-bravais-enter={entersLattice ? 'lattice' : 'player'}
@@ -161,9 +164,10 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                         onClick={handled(() => actions.enterPlayback?.())}
                     >
                         <Maximize2 aria-hidden />
-                    </Button>
+                    </button>
                 )}
-                <Button
+                <button
+                    type="button"
                     className={`bravais-chrome-button${queued && !current ? ' has-hover-label' : ''}`}
                     data-bravais-action="enqueue"
                     data-bravais-queued={queued || undefined}
@@ -182,7 +186,7 @@ const BravaisFocusCardBody: React.FC<BravaisFocusCardBodyProps> = ({ slotKey, it
                             {queued ? t('libraryBravais.inQueue') : t('libraryBravais.addToQueue')}
                         </>
                     )}
-                </Button>
+                </button>
             </span>
         </span>
         </>

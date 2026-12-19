@@ -5,6 +5,7 @@ import { isFoliaExtensionBridgeConfigured, requestFoliaExtension } from '../../f
 import { requestLyricProxyOnDesktop } from '../../lyricProxy';
 import { resolveProxiedUrl } from '../../proxiedUrl';
 import { withLoginRequestLimit } from '../login/loginRequestLimit';
+import { isAndroidAppShell, isCapacitorIOS } from '../../../platform/runtime';
 
 // src/services/onlineMusic/kugou/kugouTransport.ts
 
@@ -71,8 +72,10 @@ const getWebApiBase = (): string => {
     const processValue = typeof process !== 'undefined'
         ? String(process.env?.VITE_KUGOU_API_BASE || '')
         : '';
-    const value = viteValue || processValue;
-    return value.trim().replace(/\/$/, '');
+    const value = (viteValue || processValue).trim().replace(/\/$/, '');
+    // Android and iOS ship the provider API code inside the app (Folia Bridge); it is not a web backend.
+    if (!value && (isAndroidAppShell() || isCapacitorIOS())) return 'extension';
+    return value;
 };
 
 const isDeviceVerificationRequired = (body: any): boolean => {

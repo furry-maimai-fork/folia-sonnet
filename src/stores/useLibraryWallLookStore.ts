@@ -47,6 +47,7 @@ const LIBRARY_WALL_SEAM_STYLE_KEY = 'library_wall_seam_style';
 const LIBRARY_WALL_BACKDROP_LYRICS_KEY = 'library_wall_backdrop_lyrics';
 const LIBRARY_WALL_BACKDROP_BLUR_KEY = 'library_wall_backdrop_blur';
 const LIBRARY_WALL_SEAM_DIRECTION_KEY = 'library_wall_seam_direction';
+const LIBRARY_WALL_HOME_FINITE_KEY = 'library_wall_home_finite';
 const LIBRARY_WALL_SEAM_DIRECTION_REVERSE_KEY = 'library_wall_seam_direction_reverse';
 /** 迁移标记：反向开关已经折进方向取值了，见 readStoredSeamDirection。 */
 const LIBRARY_WALL_SEAM_DIRECTION_MIGRATED_KEY = 'library_wall_seam_direction_migrated';
@@ -137,6 +138,8 @@ const readAll = () => ({
     backdropLyrics: readStoredFlag(LIBRARY_WALL_BACKDROP_LYRICS_KEY),
     backdropBlur: readStoredFlag(LIBRARY_WALL_BACKDROP_BLUR_KEY),
     seamDirection: readStoredSeamDirection(),
+    /** 默认关；只认 'true' 为开。 */
+    homeFinite: readStoredFlag(LIBRARY_WALL_HOME_FINITE_KEY),
 });
 
 export type LibraryWallLookState = {
@@ -161,6 +164,8 @@ export type LibraryWallLookState = {
      * 歌手 / 专辑海报仍是竖的开口）；自动时竖着的屏幕用横向，自动（反向）时反过来。默认自动（反向）。
      */
     seamDirection: LibraryWallSeamDirection;
+    /** 首页只用有限墙：开着时首页墙一直是以缝为中心、不重复的有限拼贴（拖到尽头停住），关掉是平常的无限拼贴。 */
+    homeFinite: boolean;
     /** 非法值回默认档后再写入。 */
     setLook: (look: LibraryWallLook) => void;
     /** 先钳到 1–6 再写入。 */
@@ -173,6 +178,7 @@ export type LibraryWallLookState = {
     setBackdropBlur: (enabled: boolean) => void;
     /** 非法值回默认（自动（反向））后再写入。 */
     setSeamDirection: (direction: LibraryWallSeamDirection) => void;
+    setHomeFinite: (enabled: boolean) => void;
     /** 从存储重新读一遍（存储被别处改写、或测试模拟重启时用）。 */
     hydrate: () => void;
 };
@@ -215,5 +221,6 @@ export const useLibraryWallLookStore = create<LibraryWallLookState>(set => ({
         writeStored(LIBRARY_WALL_SEAM_DIRECTION_MIGRATED_KEY, '1');
         set({ seamDirection: normalized });
     },
+    setHomeFinite: enabled => set({ homeFinite: writeFlag(LIBRARY_WALL_HOME_FINITE_KEY, enabled) }),
     hydrate: () => set(readAll()),
 }));

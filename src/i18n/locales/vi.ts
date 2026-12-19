@@ -239,7 +239,12 @@ export default {
                 "v3": "Thư giãn",
                 "v4": "Giờ yên tĩnh"
             }
-        }
+        },
+        "saveAllToPlaylist": "Lưu cả sổ ghi nhanh thành danh sách phát…",
+        "tipOpenKey": "Bấm thẻ bài",
+        "tipOpen": "xem bình luận",
+        "tipTagKey": "Đầu nhóm",
+        "tipTag": "sửa thẻ"
     },
     "libraryBravais": {
         "suiteName": "Không gian Bravais",
@@ -293,7 +298,8 @@ export default {
             "album": "Album",
             "artist": "Nghệ sĩ",
             "folder": "Thư mục",
-            "feed": "Radio"
+            "feed": "Radio",
+            "tag": "Thẻ"
         }
     },
     "wallTools": {
@@ -376,7 +382,8 @@ export default {
             "navidrome-random": "Ngẫu nhiên",
             "navidrome-favorites": "Đã gắn sao"
         },
-        "pageTools": "Công cụ trang"
+        "pageTools": "Công cụ trang",
+        "finiteWall": "Tường hữu hạn"
     },
     "libraryRhine": {
         "rendererRhine": "Rhine Lab",
@@ -489,7 +496,16 @@ export default {
         "noPlaylists": "Không có danh sách phát để thêm vào",
         "actionFailed": "Không thành công",
         "actionStale": "Mục này đã di chuyển; thử lại",
-        "actionUnsupported": "Bộ sưu tập này không hỗ trợ thao tác này"
+        "actionUnsupported": "Bộ sưu tập này không hỗ trợ thao tác này",
+        "deleteMode": "Gỡ bài hát",
+        "deleteModeTitle": "Đang gỡ bài hát",
+        "deleteModeHint": "Nhấn × để bỏ bài khỏi danh sách phát này; tệp và thư viện vẫn giữ nguyên",
+        "deleteModeCount": "Đã bỏ {{count}} bài · lưu khi thoát chế độ này",
+        "deleteModeUndo": "Hoàn tác",
+        "deleteModeRedo": "Làm lại",
+        "deleteModeDone": "Xong",
+        "deleteModeRemoveItem": "Bỏ “{{title}}” khỏi danh sách phát",
+        "deleteModeSaved": "Đã bỏ {{count}} bài khỏi danh sách phát"
     },
     "libraryBravaisAccount": {
         "notSignedIn": "Chưa đăng nhập",
@@ -643,7 +659,15 @@ export default {
         "themeSourceCover": "Tạo chủ đề chuyển sang trích xuất màu bìa",
         "aiThemeUpdatedCustomPreferred": "Đã cập nhật chủ đề AI, vẫn ưu tiên chủ đề tùy chỉnh",
         "aiThemeGeneratedCustomPreferred": "Đã tạo chủ đề AI, nhưng vẫn ưu tiên chủ đề tùy chỉnh",
-        "metaphorReset": "Đã đặt lại thông số Metaphor"
+        "metaphorReset": "Đã đặt lại thông số Metaphor",
+        "progressBarChorusMarkerOn": "Thanh tiến trình đã đánh dấu điệp khúc",
+        "progressBarChorusMarkerOff": "Đã tắt đánh dấu điệp khúc trên thanh tiến trình",
+        "themeModOverride": "Mod \"{{mod}}\" đã đặt chủ đề riêng lên trên chủ đề của bài hát",
+        "lyricFallbackOn": "Đã bật dự phòng lời bài hát ẩn danh",
+        "lyricFallbackOff": "Đã tắt dự phòng lời bài hát ẩn danh",
+        "visualizerSwitchedTitle": "Lời bài hát",
+        "tuneReset": "Đã đặt lại thông số Tune",
+        "themeTitle": "Chủ đề"
     },
     "status": {
         "playerChromeAlwaysHidden": "Giao diện luôn ẩn",
@@ -773,7 +797,11 @@ export default {
         "connecting": "Đang kết nối",
         "disconnected": "Mất kết nối",
         "randomVisualizerModePerSongOn": "Đã bật hiệu ứng lời ngẫu nhiên theo bài",
-        "randomVisualizerModePerSongOff": "Đã tắt hiệu ứng lời ngẫu nhiên theo bài"
+        "randomVisualizerModePerSongOff": "Đã tắt hiệu ứng lời ngẫu nhiên theo bài",
+        "accountLimited": "Tài khoản bị giới hạn",
+        "songSourceMissingTag": "Nguồn chưa bật",
+        "songSourceNotEnabled": "Nguồn của bài này chưa bật. Bật nguồn để phát lại.",
+        "matchingLyrics": "Đang khớp lời bài hát..."
     },
     "commandPalette": {
         "placeholder": "Nhập lệnh hoặc tìm kiếm...",
@@ -2331,11 +2359,196 @@ export default {
             "settings-toggle-shuffle-round-no-repeat": {
                 "title": "Trộn theo vòng",
                 "description": "Bật hoặc tắt: khi trộn, các bài đã nghe trong vòng này xếp ở sau, và vòng đã nghe hết sẽ tự trộn lại khi lặp danh sách"
+            },
+            "stem-mixer-toggle": {
+                "title": "Bộ trộn stem",
+                "description": "Bật hoặc tắt bộ trộn bốn stem trực tiếp"
+            },
+            "stem-mixer-karaoke": {
+                "title": "Bộ trộn stem: karaoke",
+                "description": "Bỏ giọng hát khỏi bài đang phát"
+            },
+            "stem-mixer-vocals": {
+                "title": "Bộ trộn stem: chỉ giọng hát",
+                "description": "Chỉ giữ giọng hát của bài đang phát"
+            },
+            "stem-mixer-reset": {
+                "title": "Bộ trộn stem: nguyên bản",
+                "description": "Đưa cả bốn stem về 1.0×"
+            },
+            "settings-sources": {
+                "title": "Cài đặt nguồn",
+                "description": "Mở các nguồn trực tuyến: bật từng nguồn, chỉ dùng để khớp, hoặc tắt"
+            },
+            "settings-alpha-video-export": {
+                "title": "Xuất video trong suốt",
+                "description": "Chọn ffmpeg dùng để xuất video trong suốt và xem các định dạng nó ghi được"
+            },
+            "settings-ui-zoom": {
+                "title": "Cài đặt thu phóng giao diện",
+                "description": "Chuyển đến mức thu phóng của toàn bộ cửa sổ chính"
+            },
+            "ui-zoom-toggle": {
+                "title": "Thu phóng giao diện",
+                "description": "Bật/tắt thu phóng toàn bộ cửa sổ chính theo mức đã chọn"
+            },
+            "ui-zoom-in": {
+                "title": "Phóng to giao diện",
+                "description": "Phóng to toàn bộ cửa sổ chính thêm một mức"
+            },
+            "ui-zoom-out": {
+                "title": "Thu nhỏ giao diện",
+                "description": "Thu nhỏ toàn bộ cửa sổ chính bớt một mức"
+            },
+            "desktop-toggle-community-mods": {
+                "title": "Mod cộng đồng",
+                "description": "Bật/tắt việc cài và chạy các mod ngoài mod nguồn chính thức"
+            },
+            "home-folia": {
+                "title": "Mở danh sách phát Folia",
+                "description": "Mở tab Folia ở trang chủ"
+            },
+            "grid-reorder-playlist": {
+                "title": "Sắp xếp lại bài hát",
+                "description": "Chỉnh sửa thứ tự bài hát trong danh sách phát Folia này"
+            },
+            "grid-save-to-folia": {
+                "title": "Lưu thành danh sách phát Folia",
+                "description": "Lưu danh sách phát hoặc album của nền tảng này thành danh sách phát Folia, có thể phát qua nguồn khác"
+            },
+            "grid-refresh-from-origin": {
+                "title": "Cập nhật từ danh sách phát gốc",
+                "description": "Đọc lại danh sách phát gốc và thêm bài mới vào danh sách phát Folia này"
+            },
+            "library-wall-home-finite-toggle": {
+                "title": "Tường trang chủ hữu hạn",
+                "description": "Xếp tường trang chủ một lần, không lặp lại, kéo đến mép là dừng"
+            },
+            "library-wall-collection-tilt-toggle": {
+                "title": "Nghiêng trang bộ sưu tập",
+                "description": "Nghiêng hoặc dựng thẳng bức tường trên trang playlist, album và nghệ sĩ"
+            },
+            "mods-market": {
+                "title": "Mở chợ mod",
+                "description": "Duyệt, cài và cập nhật mod"
+            },
+            "mods-check-updates": {
+                "title": "Kiểm tra cập nhật mod",
+                "description": "Đọc lại chợ mod và liệt kê các mod có cập nhật"
+            },
+            "song-notes-mark-moment": {
+                "title": "Đánh dấu khoảnh khắc này",
+                "description": "Để lại một dấu trên dòng thời gian của bài đang phát tại vị trí này"
+            },
+            "song-notes-write": {
+                "title": "Viết bình luận",
+                "description": "Mở trang Khoảnh khắc trong sổ ghi nhanh cho bài đang phát"
+            },
+            "settings-toggle-progress-chorus-marker": {
+                "title": "Đánh dấu điệp khúc trên thanh tiến trình",
+                "description": "Bật/tắt vạch mảnh trên thanh tiến trình đánh dấu chỗ bắt đầu điệp khúc, hiện khi nguồn lời bài hát cho biết vị trí điệp khúc"
+            },
+            "settings-all-settings": {
+                "title": "Tất cả cài đặt",
+                "description": "Lưu mọi cài đặt có thể chuyển thành một tệp, hoặc nhập một tệp"
+            },
+            "settings-local-library": {
+                "title": "Cài đặt thư viện nội bộ",
+                "description": "Mở cài đặt thư viện nội bộ: bổ sung trực tuyến, ưu tiên lời nội bộ, theo dõi thư mục và quy tắc bỏ qua"
+            },
+            "settings-local-library-ignore": {
+                "title": "Quy tắc bỏ qua thư mục nội bộ",
+                "description": "Xem và sửa tệp .foliaignore của thư mục đã nhập, và đưa thư mục con bị bỏ qua trở lại"
+            },
+            "local-library-auto-match-lyrics-toggle": {
+                "title": "Bổ sung lời bài hát nội bộ trực tuyến",
+                "description": "Bật hoặc tắt việc tìm lời trực tuyến khi bài nội bộ không có lời"
+            },
+            "local-library-auto-match-title-toggle": {
+                "title": "Bổ sung tên bài nội bộ trực tuyến",
+                "description": "Bật hoặc tắt việc bổ sung tên bài mà tệp thiếu từ kết quả khớp trực tuyến"
+            },
+            "local-library-auto-match-artists-toggle": {
+                "title": "Bổ sung nghệ sĩ nội bộ trực tuyến",
+                "description": "Bật hoặc tắt việc bổ sung nghệ sĩ mà tệp thiếu từ kết quả khớp trực tuyến"
+            },
+            "local-library-auto-match-album-toggle": {
+                "title": "Bổ sung album nội bộ trực tuyến",
+                "description": "Bật hoặc tắt việc bổ sung album mà tệp thiếu từ kết quả khớp trực tuyến"
+            },
+            "local-library-auto-match-cover-toggle": {
+                "title": "Bổ sung ảnh bìa nội bộ trực tuyến",
+                "description": "Bật hoặc tắt dùng ảnh bìa trực tuyến cho bài nội bộ không có ảnh bìa riêng"
+            },
+            "local-library-fill-missing": {
+                "title": "Khớp tất cả siêu dữ liệu nội bộ còn thiếu",
+                "description": "Xếp hàng mọi bài nội bộ thiếu tên, nghệ sĩ, album hoặc ảnh bìa có công tắc đang bật"
+            },
+            "local-library-restore-all": {
+                "title": "Khôi phục mọi bài nội bộ về siêu dữ liệu tệp",
+                "description": "Mở xác nhận để trả lại tên, nghệ sĩ, album và ảnh bìa mà khớp tự động đã thay đổi"
+            },
+            "settings-visualizer-background": {
+                "title": "Cài đặt nền",
+                "description": "Mở trang nền: loại nền và các thiết lập hiệu ứng của nó"
+            },
+            "lyric-fallback-toggle": {
+                "title": "Dự phòng lời bài hát ẩn danh",
+                "description": "Bật hoặc tắt việc lấy lời bài hát, thông tin bài hát và điệp khúc ẩn danh khi nền tảng chưa được cài hoặc chưa sẵn sàng"
+            },
+            "playback-edit-local-song-info": {
+                "title": "Khớp siêu dữ liệu cho bài hát hiện tại",
+                "description": "Mở cửa sổ khớp siêu dữ liệu của bài hát nội bộ hiện tại để đổi tiêu đề, nghệ sĩ, album hoặc ảnh bìa"
+            },
+            "playback-restore-file-metadata": {
+                "title": "Khôi phục bài hát hiện tại về siêu dữ liệu tệp",
+                "description": "Đưa tiêu đề, nghệ sĩ, album và ảnh bìa về giá trị trong tệp nếu đã bị tự khớp thay đổi; chỉnh sửa thủ công được giữ nguyên"
+            },
+            "playback-match-lyrics": {
+                "title": "Khớp lời cho bài hát hiện tại",
+                "description": "Mở cửa sổ khớp lời của bài hát hiện tại để tìm trên từng nguồn lời và lưu bản đã chọn"
+            },
+            "visualizer-tune": {
+                "title": "Hiệu ứng thị giác: Tune",
+                "description": "Chuyển sang Tune: lời bài hát pixel trôi trên khung cảnh ASCII, có một nhân vật nhỏ nghe cùng bạn"
+            },
+            "background-nomand-dithering": {
+                "title": "Nomand: Dithering",
+                "description": "Vẽ ảnh Nomand thành điểm dithering theo màu chủ đề"
+            },
+            "background-nomand-fluted-glass": {
+                "title": "Nomand: Kính sọc",
+                "description": "Nhìn ảnh Nomand qua lớp kính sọc"
+            },
+            "background-nomand-paper-texture": {
+                "title": "Nomand: Vân giấy",
+                "description": "In ảnh Nomand lên giấy có vân"
+            },
+            "background-nomand-halftone-dots": {
+                "title": "Nomand: Chấm Halftone",
+                "description": "In ảnh Nomand thành chấm halftone"
+            },
+            "background-nomand-lens-distortion": {
+                "title": "Nomand: Biến dạng ống kính",
+                "description": "Bẻ cong ảnh Nomand qua ống kính có tán sắc màu"
+            },
+            "background-nomand-ascii": {
+                "title": "Nomand: ASCII",
+                "description": "Vẽ ảnh Nomand thành các ký tự ASCII đung đưa"
             }
         },
         "pickerKeepOpen": "Giữ mở sau khi chọn",
         "pickerKeepOpenHint": "Giữ mở bảng lệnh sau khi chọn hiệu ứng hình ảnh để thử liên tiếp nhiều kiểu",
-        "searchHistoryRow": "Tìm kiếm gần đây · {{source}}"
+        "searchHistoryRow": "Tìm kiếm gần đây · {{source}}",
+        "searchProviderTitle": "Tìm bài hát {{provider}}",
+        "searchProviderDescription": "Tìm bài hát trên {{provider}}",
+        "sourceEnableTitle": "Bật {{source}}",
+        "sourceEnableDescription": "Bật {{source}}: hiện lại trong bộ chuyển, đăng nhập và tìm kiếm",
+        "sourceMatchingTitle": "Chỉ dùng {{source}} để khớp",
+        "sourceMatchingDescription": "Chỉ dùng {{source}} để khớp lời bài hát và thông tin bài hát, không hiện trong bộ chuyển và tìm kiếm",
+        "sourceDisableTitle": "Tắt {{source}}",
+        "sourceDisableDescription": "Tắt {{source}}: không phần nào của nó chạy; dữ liệu và bài hát của nó trong danh sách vẫn được giữ",
+        "sourceSwitched": "{{source}}: {{state}}"
     },
     "ui": {
         "visualizerRandom": "Ngẫu nhiên",
@@ -2726,7 +2939,45 @@ export default {
         "consoleSpectrum": "Live spectrum",
         "consoleSpectrumNative": "native output",
         "consoleSpectrumWeb": "available with native playback",
-        "visualizerMetaphor": "Metaphor"
+        "visualizerMetaphor": "Metaphor",
+        "syncing": "Đang đồng bộ…",
+        "reset": "Đặt lại",
+        "themeModOverride": "Chủ đề từ mod \"{{mod}}\"",
+        "themeModOverrideRelease": "Quay lại chủ đề của bài hát",
+        "stemMixer": {
+            "title": "Bộ trộn stem",
+            "hint": "Chỉnh trống, bass, phần khác và giọng hát riêng",
+            "toggle": "Bộ trộn stem",
+            "stem": {
+                "drums": "Trống",
+                "bass": "Bass",
+                "other": "Khác",
+                "vocals": "Giọng hát"
+            },
+            "preset": {
+                "reset": "Nguyên bản",
+                "karaoke": "Karaoke",
+                "vocals": "Chỉ giọng hát"
+            },
+            "status": {
+                "off": "Khi bật, bài đang phát được tách trực tiếp trên GPU; phần chưa tách phát nguyên bản.",
+                "waiting": "Đang chờ phát",
+                "separating": "Đang tách",
+                "ready": "Đang dùng các track đã tách",
+                "failed": "Không tách được bài này; đang phát nguyên bản",
+                "notFollowing": "Nguồn đang phát không khớp với nguồn đã tách; đang phát nguyên bản",
+                "tooLong": "Dài hơn 20 phút; không tách"
+            },
+            "block": {
+                "automix": "Không dùng được khi bật chuyển bài thông minh: cả hai cùng tiếp quản một luồng phát.",
+                "automixAction": "Tắt chuyển bài thông minh",
+                "hifi": "Không dùng được khi phát HiFi: âm thanh không đi qua đây.",
+                "external": "Không dùng được khi trình phát ngoài đang phát: âm thanh không đi qua đây.",
+                "noGpu": "Thiết bị này không dùng được: cần WebGPU và mô hình tách stem đi kèm.",
+                "tooSlow": "GPU này tách quá chậm; đã tắt trong phiên này."
+            }
+        },
+        "visualizerTune": "Tune"
     },
     "panel": {
         "cover": "Ảnh bìa",
@@ -2735,7 +2986,10 @@ export default {
         "playlist": "Danh sách phát",
         "videoQuality": "Chất lượng",
         "account": "Tài khoản",
-        "aiDirector": "AI director"
+        "aiDirector": "AI director",
+        "localSongEditTitle": "Sửa thông tin bài hát (tên bài)",
+        "localSongEditArtists": "Sửa thông tin bài hát (nghệ sĩ)",
+        "localSongEditAlbum": "Sửa thông tin bài hát (album)"
     },
     "settingsErrorBoundary": {
         "title": "Cửa sổ cài đặt gặp lỗi (đã chặn; ứng dụng vẫn chạy)",
@@ -3027,12 +3281,185 @@ export default {
             "storage-usage-failed": "Không thể đo dung lượng mod này đang sử dụng",
             "cache-clear-failed": "Không thể xóa bộ nhớ đệm",
             "cache-clear-partial": "Không thể xóa hết bộ nhớ đệm do mod đang sử dụng tệp. Hãy tắt mod rồi thử lại.",
-            "export-mod-style-not-started": "Mod cung cấp kiểu lời này chưa khởi động nên không có nội dung nào được xuất"
+            "export-mod-style-not-started": "Mod cung cấp kiểu lời này chưa khởi động nên không có nội dung nào được xuất",
+            "community-off": "Đây là mod cộng đồng. Hãy bật Cài đặt → Mod → Mod cộng đồng để kích hoạt.",
+            "install-community-off": "Gói này không phải mod nguồn có chữ ký chính thức. Để cài mod cộng đồng, hãy bật Cài đặt → Mod → Mod cộng đồng trước.",
+            "community-unavailable": "Không thể chuyển mod cộng đồng",
+            "host-range-expired": "Mod này chỉ ghi hỗ trợ Folia {{range}}, phiên bản hiện tại nằm ngoài phạm vi đó. Bạn có thể thử tải trong phần chi tiết",
+            "no-expired-range": "Không có mod hết phạm vi phiên bản nào để cho phép",
+            "range-override-failed": "Không cho phép được: {{value}}",
+            "uninstall-not-user-mod": "Chỉ gỡ được ở đây các mod trong thư mục mod của người dùng",
+            "uninstall-trash-failed": "Không chuyển được thư mục mod vào thùng rác. Mod đã dừng; bạn có thể xóa nó trong thư mục mod",
+            "uninstall-failed": "Gỡ cài đặt thất bại: {{value}}",
+            "market-mod-not-found": "Chợ mod không có mod này",
+            "market-checksum-mismatch": "Gói tải về không khớp mã kiểm tra nên đã bị bỏ",
+            "market-digest-mismatch": "Nội dung gói khác với thông tin trên chợ; đã từ chối",
+            "market-id-mismatch": "Gói chứa mod khác với thông tin trên chợ; đã từ chối",
+            "market-version-mismatch": "Phiên bản trong gói khác với thông tin trên chợ; đã từ chối",
+            "market-signature": "Chữ ký của gói không khớp kênh trên chợ ({{value}}); đã từ chối",
+            "market-signature-invalid": "Chữ ký của gói không hợp lệ ({{value}}); đã từ chối",
+            "market-http": "Chợ mod trả về lỗi (HTTP {{value}})",
+            "market-offline": "Không kết nối được chợ mod",
+            "market-timeout": "Chợ mod phản hồi quá lâu",
+            "market-too-large": "Gói vượt quá giới hạn dung lượng",
+            "market-catalog-format": "Không đọc được định dạng danh mục của chợ mod",
+            "market-readme-url": "Phần giới thiệu này không nằm trên chợ mod",
+            "export-codec-unavailable": "ffmpeg đang dùng không ghi được định dạng trong suốt này",
+            "export-unavailable": "Hiện không thể xuất",
+            "export-ffmpeg-failed": "ffmpeg mã hóa video thất bại",
+            "export-page-not-ready": "Cửa sổ kết xuất chưa sẵn sàng",
+            "market-release-unreachable": "Không tải được bản phát hành của tác giả qua GitHub hay các proxy công cộng ({{value}})",
+            "market-release-reserved": "Đây là id của nguồn tích hợp; không thể cài từ bản phát hành bên ngoài",
+            "market-release-replaces-signed": "Bản đã cài được Folium ký và không bị thay bằng bản phát hành bên ngoài; hãy gỡ nó trước để dùng bản của tác giả"
         },
         "warnings": {
             "export-alpha-unavailable": "Nền tảng này không giữ kênh alpha; video có nền đục. Dùng chế độ chỉ chữ với nền Chủ đề, hoặc xuất trên Windows.",
             "export-alpha-not-guaranteed": "Kênh alpha có thể không được giữ trên nền tảng này; kiểm tra tệp đã xuất hoặc dùng Windows để đảm bảo nền trong suốt."
-        }
+        },
+        "openWindow": "Mở",
+        "windowTitle": "Mod",
+        "marketRowDesc": "Mod đã cài và kho mod: cài, cập nhật, gỡ",
+        "updatesTag": "Cập nhật: {{count}}",
+        "view": {
+            "searchPlaceholder": "Tìm mod; lọc bằng @installed, @updates…",
+            "clearSearch": "Xóa tìm kiếm",
+            "filterMenu": "Lọc",
+            "sortMenu": "Sắp xếp",
+            "more": "Thao tác khác",
+            "filter": {
+                "installed": "Đã cài",
+                "updates": "Có cập nhật",
+                "enabled": "Đang bật",
+                "disabled": "Đang tắt",
+                "builtin": "Tích hợp sẵn",
+                "source": "Nguồn nhạc",
+                "beta": "Thử nghiệm",
+                "awesome": "Awesome-Folia",
+                "expired": "Phạm vi phiên bản đã hết"
+            },
+            "sort": {
+                "updated": "Mới cập nhật",
+                "name": "Tên"
+            },
+            "section": {
+                "updates": "Có cập nhật",
+                "expired": "Phạm vi phiên bản đã hết",
+                "installed": "Đã cài",
+                "awesome": "Awesome-Folia · Tác phẩm bên ngoài"
+            },
+            "categoryOther": "Khác",
+            "noResults": "Không có mod nào khớp",
+            "refreshMarket": "Làm mới chợ mod",
+            "updateAll": "Cập nhật tất cả",
+            "reloadMods": "Tải lại mod",
+            "autoCheck": "Tự động kiểm tra cập nhật mod",
+            "openSite": "Mở chợ mod trong trình duyệt",
+            "marketLoading": "Đang đọc chợ mod…",
+            "marketUnavailable": "Hiện không kết nối được chợ mod. Bấm để thử lại. Các mod đã cài không bị ảnh hưởng.",
+            "marketStale": "Hiện không kết nối được chợ mod; đang hiện danh mục đọc lần trước.",
+            "install": "Cài",
+            "update": "Cập nhật",
+            "updateTo": "Cập nhật lên v{{version}}",
+            "uninstall": "Gỡ cài đặt",
+            "enable": "Bật",
+            "disable": "Tắt",
+            "tryLoad": "Vẫn thử tải",
+            "tryLoadAll": "Thử tải tất cả",
+            "revokeForced": "Thôi tải cưỡng bức",
+            "needsFolia": "Cần Folia mới hơn",
+            "enableCommunity": "Bật mod cộng đồng để cài",
+            "communityShort": "Cộng đồng",
+            "openRepository": "Mở kho mã",
+            "installed": "Đã cài “{{name}}”",
+            "updated": "Đã cập nhật “{{name}}”",
+            "uninstalled": "Đã gỡ {{id}}; thư mục của nó nằm trong thùng rác",
+            "phase": {
+                "download": "Đang tải…",
+                "verify": "Đang kiểm tra…",
+                "install": "Đang cài…",
+                "done": "Xong",
+                "error": "Thất bại"
+            },
+            "back": "Quay lại danh sách",
+            "repository": "Mã nguồn",
+            "reportIssue": "Báo lỗi",
+            "reportToAuthor": "Báo cho tác giả",
+            "marketPage": "Trang trên chợ",
+            "homepage": "Trang chủ",
+            "feedbackHint": "Hãy báo lỗi của mod cho tác giả, đừng gửi vào kho mã của Folia.",
+            "noFeedback": "Mod này không ghi nơi báo lỗi.",
+            "markExternal": "Liên kết ngoài",
+            "markForced": "Tải cưỡng bức",
+            "markExpired": "Hết phạm vi",
+            "betaNote": "Mod thử nghiệm chỉ mới qua kiểm tra an toàn; tính năng có thể chưa đầy đủ hoặc không hoạt động.",
+            "expiredNote": "Mod này chỉ ghi hỗ trợ Folia {{range}}. Phiên bản hiện tại nằm ngoài phạm vi đó nên chưa được tải. Bạn vẫn có thể thử tải; có lỗi hãy báo cho tác giả.",
+            "expiredInstallNote": "Mod này chỉ ghi hỗ trợ Folia {{range}}, đã hết hạn. Vẫn cài được, sau đó có thể thử tải.",
+            "needsFoliaNote": "Mod này cần Folia {{range}}. Hãy cập nhật Folia trước.",
+            "rangeOverriddenDetail": "Mod này chỉ ghi hỗ trợ Folia {{range}}; bạn đã cho phép tải. Có thể thôi trong Thao tác khác.",
+            "tabReadme": "Giới thiệu",
+            "tabSettings": "Cài đặt",
+            "tabPermissions": "Quyền",
+            "tabRuntime": "Trạng thái",
+            "tabVersion": "Phiên bản",
+            "loading": "Đang tải…",
+            "noReadme": "Mod này không kèm giới thiệu.",
+            "permissionsHeading": "Quyền",
+            "noPermissions": "Không xin quyền nào.",
+            "hasMain": "Có phần chạy nền (Node.js), chạy với toàn quyền của ứng dụng.",
+            "embedHeading": "Trang web được nhúng",
+            "experimentalHeading": "Giao diện thử nghiệm đã chọn",
+            "experimentalHint": "Giao diện thử nghiệm có thể thay đổi, nên mod như vậy dễ hỏng hơn khi Folia cập nhật.",
+            "compatHeading": "Tương thích",
+            "foliaRange": "Phiên bản Folia hỗ trợ: {{range}}",
+            "foliaAny": "Không giới hạn phiên bản Folia.",
+            "foliumVersion": "Dùng giao diện Folium {{version}}",
+            "installedVersion": "Đã cài",
+            "marketVersion": "Trên chợ",
+            "where": "Vị trí cài",
+            "channel": "Kênh",
+            "originOfficial": "Chính thức",
+            "originCommunity": "Cộng đồng",
+            "signedAt": "Ký lúc",
+            "updatedAt": "Cập nhật lúc",
+            "key": "Khóa ký",
+            "digest": "Digest đã ký",
+            "sha256": "SHA-256 của gói",
+            "copy": "Sao chép",
+            "tierBuiltin": "Tích hợp trong ứng dụng",
+            "tierOverride": "Thay thế mod tích hợp",
+            "tierUser": "Thư mục mod của người dùng",
+            "tierRepo": "Thư mục phát triển",
+            "tierResources": "Tài nguyên ứng dụng",
+            "permissions": {
+                "filesystem_data": "Lưu tệp trong thư mục dữ liệu riêng",
+                "playback_read": "Đọc bài đang phát và vị trí",
+                "playback_control": "Điều khiển phát nhạc (phát, dừng, chuyển bài, âm lượng…)",
+                "playback_queue": "Thay toàn bộ hàng đợi",
+                "equalizer_control": "Thay đổi cài đặt âm thanh",
+                "visualizer_renderQuality": "Thay đổi chất lượng kết xuất khung lời bài hát",
+                "visualizer_mode": "Đổi kiểu lời bài hát",
+                "visualizer_tuning": "Thay đổi tùy chọn của các kiểu lời tích hợp",
+                "visualizer_beatEffects": "Bật và chỉnh hiệu ứng theo nhịp",
+                "visualizer_background": "Đổi nền trình phát",
+                "visualizer_animationIntensity": "Thay đổi cường độ hoạt ảnh",
+                "theme_write": "Phủ chủ đề riêng lên chủ đề bài hát",
+                "render_export": "Xuất video",
+                "net_fetch": "Dùng mạng",
+                "net_embed": "Nhúng trang web",
+                "stageLayers": "Vẽ lớp phủ lên trình phát",
+                "platform_netease_read": "Đọc dữ liệu bằng tài khoản NetEase của bạn",
+                "platform_netease_write": "Thay đổi nội dung bằng tài khoản NetEase của bạn"
+            },
+            "releaseNote": "Từ GitHub Release của tác giả ({{tag}}, {{size}}). Tệp này không được Folium xem xét hay ký; bạn sẽ được hỏi lại trước khi chạy, và lỗi hãy báo cho tác giả.",
+            "releaseManual": "Tải thủ công từ GitHub rồi kéo tệp zip vào danh sách mod"
+        },
+        "signatureBuiltin": "Tích hợp",
+        "signatureBuiltinDetail": "Mod tích hợp được cài cùng ứng dụng: không kèm tệp chữ ký và không kiểm tra chữ ký; bản cài đặt bảo đảm nguồn gốc của nó.",
+        "kindSource": "Nguồn nhạc",
+        "communityOffMark": "Cần bật mod cộng đồng",
+        "sourceSwitchHint": "Các nguồn mà nó cung cấp có thể bật, chỉ dùng để khớp hoặc tắt riêng từng cái.",
+        "sourceSwitchOpen": "Mở Cài đặt · Nguồn",
+        "themeWriteHint": "Có thể đặt chủ đề riêng lên trên chủ đề của bài hát; bất kỳ chủ đề nào bạn chọn sẽ kết thúc nó."
     },
     "account": {
         "syncData": "Đồng bộ dữ liệu",
@@ -3116,7 +3543,8 @@ export default {
         "syncInterrupted": "Tải bị gián đoạn",
         "syncInterruptedProgress": "Bị gián đoạn tại {{loaded}} / {{total}}",
         "syncFailedHint": "Một số bài tải thất bại ({{error}}). Nhấp để tiếp tục từ điểm dừng",
-        "shufflePlay": "Phát ngẫu nhiên"
+        "shufflePlay": "Phát ngẫu nhiên",
+        "lastUsed": "Dùng gần nhất"
     },
     "search": {
         "placeholder": "Tìm bài hát...",
@@ -3316,7 +3744,10 @@ export default {
         "submit": "Gửi",
         "submitting": "Đang gửi…",
         "formErrorUnknown": "Đăng nhập thất bại. Kiểm tra thông tin đã nhập và thử lại.",
-        "formLoggedInRefreshFailed": "Đã đăng nhập nhưng không tải được tài khoản. Thử lại hoặc mở lại cửa sổ đăng nhập."
+        "formLoggedInRefreshFailed": "Đã đăng nhập nhưng không tải được tài khoản. Thử lại hoặc mở lại cửa sổ đăng nhập.",
+        "noSourceEnabled": "Chưa bật nguồn nào. Hãy bật trong Cài đặt → Nguồn.",
+        "noSourceInstall": "Chưa có nguồn nào. Hãy cài mod nguồn, hoặc bật một nguồn trong Cài đặt → Nguồn.",
+        "installSourceMod": "Cài mod nguồn"
     },
     "failure": {
         "unreachable": "Không thể kết nối tới {{provider}}",
@@ -3678,7 +4109,24 @@ export default {
         "latticeRadioBackdropQueueWord": "HÀNG ĐỢI",
         "searchHistory": "Tìm kiếm gần đây",
         "searchHistoryClear": "Xóa hết",
-        "searchHistoryRemove": "Xóa \"{{query}}\" khỏi lịch sử"
+        "searchHistoryRemove": "Xóa \"{{query}}\" khỏi lịch sử",
+        "foliaEmpty": "Chưa có danh sách phát. Hãy tạo mới, hoặc thêm bài hát từ bất kỳ nguồn nào bằng “Thêm vào danh sách phát”.",
+        "foliaSectionPlaylists": "Danh sách phát",
+        "foliaSectionTags": "Thẻ",
+        "foliaTagsEmpty": "Chưa có thẻ. Gắn thẻ cho bài ở trang Khoảnh khắc của sổ ghi nhanh, thẻ sẽ hiện ở đây.",
+        "foliaTagDescription": "Thẻ",
+        "foliaReorderPlaylists": "Sắp xếp danh sách phát",
+        "foliaPlaylist": "Danh sách phát Folia",
+        "searchButton": "Tìm kiếm",
+        "navMenu": "Menu điều hướng",
+        "searchClose": "Đóng tìm kiếm",
+        "foliaTab": "Folia",
+        "onlineGroup": "Trực tuyến",
+        "onlineTabsLabel": "Các trang của {{source}}",
+        "noSourcesTitle": "Chưa bật nguồn trực tuyến nào",
+        "noSourcesBody": "Bật một nguồn trong Cài đặt → Nguồn, danh sách phát, gợi ý và album của nó sẽ hiện ở đây.",
+        "noSourcesAction": "Mở cài đặt nguồn",
+        "foliaTitle": "Danh sách phát Folia"
     },
     "animation": {
         "calm": "Êm dịu",
@@ -3947,7 +4395,8 @@ export default {
         "off": "Tắt ReplayGain",
         "track": "ReplayGain: Bài hát",
         "album": "ReplayGain: Album",
-        "auto": "ReplayGain: Cân bằng thông minh"
+        "auto": "ReplayGain: Cân bằng thông minh",
+        "subtitle": "ReplayGain"
     },
     "settings": {
         "lyricMatchPriority": "Ưu tiên khớp lời",
@@ -6293,7 +6742,231 @@ export default {
         "aiServiceProviders": "Nhà cung cấp và khóa",
         "aiServiceDesc": "Áp dụng cho mọi tính năng AI: tạo chủ đề AI và mọi chỗ dùng AI về sau.",
         "downloadingDifferentialProgress": "Đang tải phần thay đổi ({{percent}}%)",
-        "downloadingFullFallbackProgress": "Bản vá thất bại, đang tải bộ cài đầy đủ ({{percent}}%)"
+        "downloadingFullFallbackProgress": "Bản vá thất bại, đang tải bộ cài đầy đủ ({{percent}}%)",
+        "settingsPageLocalLibrary": "Thư viện nội bộ",
+        "settingsPageSources": "Nguồn",
+        "bravaisHomeFinite": "Tường trang chủ hữu hạn",
+        "bravaisHomeFiniteDesc": "Tường trang chủ hiển thị mỗi thẻ một lần, theo thứ tự quanh dải thông tin, và dừng lại khi kéo đến mép thay vì lặp lại vô tận. Trang Khám phá giữ bố cục riêng. Khi tắt, tường trang chủ lặp lại như thường; khi lọc và ở chế độ hàng loạt luôn dùng tường hữu hạn.",
+        "bravaisCollectionTilt": "Nghiêng trang bộ sưu tập",
+        "bravaisCollectionTiltDesc": "Khi trang playlist, album hoặc nghệ sĩ mở dải thông tin, bức tường và dải thông tin hơi nghiêng sang một bên. Khi tắt, các trang bộ sưu tập giữ thẳng; poster album và nghệ sĩ vẫn nghiêng.",
+        "homeOnlineTabsVisibility": "Các trang của nguồn trực tuyến",
+        "homeOnlineTabsVisibilityDesc": "Khi tắt hết, trang chủ không hiển thị nhóm trực tuyến.",
+        "showHomeTabFolia": "Hiển thị Folia",
+        "localLibraryOnlineFill": "Bổ sung trực tuyến",
+        "localLibraryOnlineFillFoot": "Chỉ bổ sung những gì tệp còn thiếu: thẻ trong tệp và chỉnh sửa của bạn không bao giờ bị kết quả trực tuyến ghi đè. Khi tắt hết, bài hát nội bộ không bao giờ lên mạng để lấy lời hay siêu dữ liệu.",
+        "localLibraryAutoMatchLyrics": "Lời bài hát",
+        "localLibraryAutoMatchLyricsDesc": "Tìm trực tuyến khi bài đang phát không có lời riêng",
+        "localLibraryAutoMatchTitle": "Tên bài",
+        "localLibraryAutoMatchArtists": "Nghệ sĩ",
+        "localLibraryAutoMatchAlbum": "Album",
+        "localLibraryAutoMatchCover": "Ảnh bìa",
+        "localLibraryAutoMatchMetadataDesc": "Bổ sung ở nền sau khi nhập nếu thẻ không có và chỉ tên tệp cho biết",
+        "localLibraryAutoMatchAlbumDesc": "Bổ sung ở nền sau khi nhập nếu thẻ không có album",
+        "localLibraryAutoMatchCoverDesc": "Ảnh bìa trực tuyến cho bài không có ảnh bìa nhúng lẫn ảnh bìa thư mục",
+        "localLibraryAutoMatchOffNote": "Khi tắt, phần khớp tự động đã bổ sung cho mục này trở về giá trị trong tệp; chỉnh sửa của bạn được giữ.",
+        "localLibraryAllOff": "Tắt hết: bài hát nội bộ không bao giờ lên mạng để lấy lời hay siêu dữ liệu.",
+        "localLibraryFillRunning": "Đang bổ sung ở nền: {{running}} đang chạy, {{queued}} đang chờ",
+        "localLibraryFillDone": "Lần bổ sung gần nhất xong lúc {{time}}",
+        "localLibraryFillStopped": "Đã dừng lúc {{time}}",
+        "localLibraryFillUnreachable": "Không kết nối được nguồn: đã dừng lúc {{time}}",
+        "localLibraryFillCoversOnly": "Đã tìm xong, vẫn đang tải ảnh bìa",
+        "localLibraryFillPaused": "Nhiều lần tìm liên tiếp thất bại: tạm dừng đến {{time}}",
+        "localLibraryFillRate": "khoảng {{rate}} bài mỗi phút",
+        "localLibraryFillRateCalculating": "đang tính tốc độ",
+        "localLibraryFillCovers": "Ảnh bìa: {{running}} đang tải, {{waiting}} đang chờ",
+        "localLibraryFillCoversFailed": "{{count}} ảnh bìa tải thất bại",
+        "localLibraryFillNever": "Chưa bổ sung ở nền kể từ khi mở ứng dụng",
+        "localLibraryFillCancel": "Dừng",
+        "localLibraryFillMissing": "Khớp tất cả mục thiếu",
+        "localLibraryFillMissingDesc": "Xếp hàng mọi bài thiếu tên, nghệ sĩ, album hoặc ảnh bìa có công tắc đang bật, kể cả bài trước đó không tìm thấy; bài đã dừng tự động tìm lời sẽ được tìm lại khi phát",
+        "localLibraryFillMissingAction": "Bắt đầu",
+        "localLibraryFillMissingSwitchesOff": "Tên, nghệ sĩ, album và ảnh bìa đều tắt: không có gì để bổ sung",
+        "localLibraryFillMissingNoSource": "Hiện không có nguồn nào khớp được bài hát nội bộ",
+        "localLibraryFillQueued": "Đã xếp {{count}} bài vào hàng bổ sung",
+        "localLibraryFillNothingMissing": "Không có bài nào thiếu mục cần bổ sung",
+        "localLibraryFillMissingFailed": "Không thể xếp hàng các bài",
+        "localLibraryRestoreAll": "Khôi phục tất cả về siêu dữ liệu tệp",
+        "localLibraryRestoreAllDesc": "Trả lại tên, nghệ sĩ, album và ảnh bìa do khớp tự động đặt; chỉnh sửa của bạn được giữ",
+        "localLibraryRestoreAllAction": "Khôi phục",
+        "localLibraryRestoreAllRunning": "Đang khôi phục…",
+        "localLibraryRestoreAllConfirm": "Mọi tên bài, nghệ sĩ và album do khớp tự động đặt sẽ trở về thẻ trong tệp, ảnh bìa trực tuyến được tự động thay sẽ trở về ảnh bìa nội bộ. Chỉnh sửa của bạn không bị động đến; kết quả khớp trực tuyến do khớp tự động lưu cũng bị xóa, còn kết quả bạn tự chọn vẫn được giữ. Không bổ sung lại ngay: chỉ khi bạn bấm \"Khớp tất cả mục thiếu\" hoặc tệp thay đổi thì phần thiếu trong tệp mới được bổ sung lại. Không thể hoàn tác.",
+        "localLibraryRestoreAllDone": "Đã khôi phục {{count}} bài",
+        "localLibraryRestoreAllNothing": "Không có bài nào bị khớp tự động thay đổi",
+        "localLibraryRestoreAllFailed": "Khôi phục thất bại",
+        "localLibraryLyrics": "Lời bài hát",
+        "localLibraryIgnoreRules": "Quy tắc bỏ qua",
+        "localLibraryIgnoreSyntax": "Quy tắc viết giống .gitignore; xem",
+        "localLibraryIgnoreSyntaxLink": "hướng dẫn thư viện nội bộ",
+        "localLibraryIgnoreFiles": "Tệp .foliaignore",
+        "localLibraryIgnoreFilesDesc": "Các tệp quy tắc lần quét gần nhất đã đọc, theo thư mục đã nhập. Lưu một tệp sẽ quét lại thư mục đó.",
+        "localLibraryIgnoreLoading": "Đang đọc…",
+        "localLibraryIgnoreNoFolders": "Chưa nhập thư mục nội bộ nào",
+        "localLibraryIgnoreNoFiles": "Lần quét gần nhất không đọc .foliaignore nào",
+        "localLibraryIgnoreNotRecorded": "Chưa liệt kê: quét lại thư mục này để liệt kê các tệp quy tắc đã có",
+        "localLibraryIgnoreEdit": "Sửa",
+        "localLibraryIgnoreClose": "Đóng",
+        "localLibraryIgnoreSave": "Lưu và quét lại",
+        "localLibraryIgnoreSaving": "Đang lưu…",
+        "localLibraryIgnoreChecking": "Đang tính các bài sẽ bị đưa ra…",
+        "localLibraryIgnorePlaceholder": "Mỗi dòng một quy tắc, ví dụ Cache/ hoặc *.tmp.mp3",
+        "localLibraryIgnoreSaved": "Đã lưu {{path}} và quét lại",
+        "localLibraryIgnoreSavedNoRescan": "Đã lưu {{path}}, nhưng việc quét lại chưa xong",
+        "localLibraryIgnoreWriteDenied": "Không được phép ghi vào thư mục này; chưa lưu gì",
+        "localLibraryIgnoreReadDenied": "Không được phép đọc thư mục này",
+        "localLibraryIgnoreUnavailable": "Không truy cập được thư mục này; hãy quét lại nó trong thư viện trước",
+        "localLibraryIgnoreReadFailed": "Không đọc được tệp",
+        "localLibraryIgnoreWriteFailed": "Không ghi được tệp",
+        "localLibraryIgnoreRemovalTitle": "Bài hát sẽ rời khỏi thư viện",
+        "localLibraryIgnoreRemovalConfirm_one": "Lưu và quét lại với các quy tắc này sẽ đưa {{count}} bài ra khỏi thư viện; {{inPlaylists}} bài trong số đó nằm trong danh sách phát và sẽ bị xóa khỏi đó. Tệp trên ổ đĩa không bị động đến.",
+        "localLibraryIgnoreRemovalConfirm_other": "Lưu và quét lại với các quy tắc này sẽ đưa {{count}} bài ra khỏi thư viện; {{inPlaylists}} bài trong số đó nằm trong danh sách phát và sẽ bị xóa khỏi đó. Tệp trên ổ đĩa không bị động đến.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_one": "Lưu và quét lại với các quy tắc này sẽ đưa {{count}} bài ra khỏi thư viện. Không bài nào nằm trong danh sách phát. Tệp trên ổ đĩa không bị động đến.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_other": "Lưu và quét lại với các quy tắc này sẽ đưa {{count}} bài ra khỏi thư viện. Không bài nào nằm trong danh sách phát. Tệp trên ổ đĩa không bị động đến.",
+        "localLibraryIgnoreRemovalAction": "Vẫn lưu",
+        "localLibraryIgnoreDiscardTitle": "Bỏ thay đổi?",
+        "localLibraryIgnoreDiscardConfirm": "Tệp .foliaignore đang mở có thay đổi chưa lưu. Những thay đổi đó sẽ mất.",
+        "localLibraryIgnoreDiscardAction": "Bỏ",
+        "localLibraryIgnoreNew": "Tạo mới trong {{folder}}",
+        "localLibraryIgnoreNewPlaceholder": "Thư mục con như Album/CD1; để trống là thư mục gốc",
+        "localLibraryIgnoreNewCreate": "Tạo .foliaignore",
+        "localLibraryIgnoreNewMissingFolder": "Lần quét gần nhất không có thư mục {{folder}}",
+        "localLibraryIgnoredFolders": "Thư mục bị bỏ qua trong ứng dụng",
+        "localLibraryIgnoredFoldersDesc": "Thư mục con đã xóa khỏi thư viện: bị bỏ qua khi quét, tệp trên đĩa không bị động đến",
+        "localLibraryIgnoredFoldersNone": "Không có",
+        "localLibraryUnignore": "Bỏ bỏ qua và quét lại",
+        "localLibraryUnignoring": "Đang quét lại…",
+        "localLibraryUnignoreDone": "Đã bỏ bỏ qua {{folder}}",
+        "localLibraryUnignoreFailed": "Không thể bỏ bỏ qua thư mục",
+        "lyricPreferredSourceSkipped": "Nguồn ưu tiên {{source}} {{reason}}; lời bài hát được khớp từ {{next}} cho đến khi nguồn đó trở lại.",
+        "crossSourceSkipNotEnabled": "chưa bật",
+        "crossSourceSkipNotConfigured": "chưa được thiết lập",
+        "crossSourceSkipRuntimeUnavailable": "không dùng được ở đây",
+        "crossSourceSkipNeedsAccount": "cần đăng nhập",
+        "crossSourceSkipMatchingOnly": "chỉ dùng để khớp",
+        "crossSourceSkipFallbackOff": "hiện không dùng được và nguồn dự phòng ẩn danh đang tắt",
+        "crossSourceSkipFallbackPaused": "hiện không dùng được và nguồn dự phòng ẩn danh đang tạm dừng",
+        "lyricSourceAnonymous": "Ẩn danh",
+        "lyricSourceAnonymousTip": "Nguồn này hiện do dự phòng ẩn danh cung cấp: không đăng nhập, lấy từ giao diện web của nền tảng, nên kết quả có thể khác khi tìm lúc đã đăng nhập.",
+        "progressBarChorusMarker": "Đánh dấu điệp khúc trên thanh tiến trình",
+        "progressBarChorusMarkerDesc": "Đánh dấu chỗ bắt đầu điệp khúc bằng một vạch mảnh trên thanh tiến trình. Chỉ hiện khi nguồn lời bài hát cho biết vị trí điệp khúc; điệp khúc đoán từ các dòng lặp lại sẽ không được đánh dấu.",
+        "playerControlSlotAction_markMoment": "Đánh dấu khoảnh khắc này",
+        "playerControlSlotsHint": "Kéo để sắp xếp hai nút bên phải và đảo nút",
+        "playerControlLayoutIsland": "Đảo nút",
+        "playerControlLayoutCount": "{{count}} / {{max}}",
+        "playerControlLayoutFull": "Đảo chứa tối đa {{max}}",
+        "playerControlLayoutIslandEmpty": "Kéo vào đây",
+        "playerControlLayoutIslandItem": "{{name}}, thứ {{position}} trên {{count}} trong đảo. Phím mũi tên trái phải để di chuyển, Delete để gỡ",
+        "playerControlLayoutRemove": "Gỡ {{name}} khỏi đảo",
+        "playerControlLayoutSlot": "{{side}}: {{name}}. Chọn cái khác",
+        "playerControlLayoutPalette": "Bảng lệnh, luôn ở cuối",
+        "playerControlLayoutPool": "Điều khiển chưa đặt",
+        "playerControlLayoutPoolEmpty": "Đã đặt hết các điều khiển",
+        "playerControlLayoutPoolItem": "{{name}}. Thêm vào cuối đảo",
+        "playerControlLayoutReset": "Đặt lại",
+        "playerControlSlotAction_addToPlaylist": "Thêm vào danh sách phát",
+        "playerControlSlotAction_subtitles": "Cài đặt phụ đề",
+        "playerControlSlotAction_lyricStyle": "Kiểu lời bài hát",
+        "alphaExportGroup": "Xuất video trong suốt",
+        "alphaExportFfmpeg": "ffmpeg",
+        "alphaExportFfmpegHint": "Xuất trong suốt dùng bản ffmpeg đầy đủ cài trên máy này",
+        "alphaExportFfmpegNote": "Khi chọn định dạng trong suốt ở \"Xuất video\" trong cửa sổ Điều khiển từ xa, Folia kết xuất lời bài hát từng khung hình ở nền và giao cho ffmpeg này mã hóa thành video có kênh alpha (không có tiếng). Tìm tự động xem PATH, winget, Scoop, Chocolatey và Program Files (Windows), Homebrew (macOS) và /usr/bin (Linux), và chỉ dùng bản đầy đủ đọc được khung hình thô và có bộ mã hóa hỗ trợ alpha. Bạn cũng có thể tự chọn tệp ffmpeg.",
+        "alphaExportSearching": "Đang tìm…",
+        "alphaExportSourceAuto": "Đã tìm thấy · {{version}}",
+        "alphaExportSourceManual": "Đã chọn · {{version}}",
+        "alphaExportSourceNone": "Không tìm thấy",
+        "alphaExportSearchAgain": "Tìm lại",
+        "alphaExportChoose": "Chọn…",
+        "alphaExportManualPath": "Tệp đã chọn",
+        "alphaExportUseSearch": "Dùng tìm tự động",
+        "alphaExportRejected": "Không dùng được tệp đã chọn: {{reason}}",
+        "alphaExportManualBroken": "Tệp đã chọn hiện không dùng được ({{reason}}); đang dùng kết quả tìm tự động.",
+        "alphaExportMissing": "Không tìm thấy ffmpeg nào xuất được video trong suốt. Hãy cài bản ffmpeg đầy đủ (ví dụ winget install Gyan.FFmpeg, brew install ffmpeg, apt install ffmpeg) rồi tìm lại, hoặc chọn tệp thực thi. Ghi cửa sổ thông thường không bị ảnh hưởng.",
+        "alphaExportFormats": "Định dạng trong suốt",
+        "alphaExportFormatsHint": "Các định dạng có alpha mà ffmpeg này ghi được",
+        "alphaExportFormatProres": "ProRes 4444",
+        "alphaExportFormatVp9": "VP9 Alpha",
+        "alphaExportFormatQtrle": "QuickTime Animation",
+        "alphaExportProblemNotFound": "tệp không tồn tại",
+        "alphaExportProblemNotRunnable": "không chạy được",
+        "alphaExportProblemNotFfmpeg": "không phải ffmpeg",
+        "alphaExportProblemNoRawvideo": "đây là bản ffmpeg rút gọn, không đọc được khung hình thô",
+        "alphaExportProblemNoAlphaEncoder": "ffmpeg này không có bộ mã hóa hỗ trợ alpha",
+        "enablePlayerPageNativeBlurUnsupported": "Cần Windows 11 22H2 trở lên; hệ thống này không hỗ trợ",
+        "latticeAutoFocusOnSongChange": "Tự động lấy nét khi đổi bài",
+        "latticeAutoFocusOnSongChangeDesc": "Khi đổi bài, đưa poster đang phát về giữa tường poster. Khi tắt, tường giữ nguyên vị trí bạn đang xem; tường radio không bị ảnh hưởng.",
+        "uiZoom": "Thu phóng giao diện",
+        "uiZoomDesc": "Thu phóng toàn bộ cửa sổ chính theo các mức cố định. Khi tỷ lệ hiển thị của Windows lớn, giao diện trông chật chội; thu nhỏ để thấy nhiều nội dung hơn. Cửa sổ điều khiển giữ nguyên kích thước.",
+        "remoteControlOpen": "Mở cửa sổ điều khiển",
+        "remoteControlOpenHint": "Cũng có thể mở từ thanh tiêu đề của ứng dụng",
+        "enableCommunityMods": "Mod cộng đồng",
+        "enableCommunityModsDesc": "Cho phép cài và chạy các mod ngoài mod nguồn chính thức; khi tắt, chỉ chạy mod nguồn có chữ ký chính thức",
+        "tuneCharacter": "Nhân vật và trang trí",
+        "tuneName_original": "Gốc",
+        "tuneName_chatgpt": "ChatGPT",
+        "tuneName_claude": "Claude",
+        "tuneName_deepseek": "DeepSeek",
+        "tuneName_gemini": "Gemini",
+        "tuneName_folia": "Folia",
+        "tuneName_kimi": "Kimi",
+        "tuneName_glm": "GLM",
+        "tuneFontCredit": "Lời bài hát dạng điểm ảnh dùng một tập con dựa trên phông Fusion Pixel Font (gộp từ Ark Pixel, Galmuri và BoutiqueBitmap9x9) theo giấy phép SIL Open Font License 1.1.",
+        "tuneFontCreditLink": "Trang phông chữ",
+        "tuneScene": "Cảnh",
+        "tuneSceneNext": "Đổi cảnh",
+        "tuneSceneHint": "Tự động chọn cảnh theo từng bài; chọn một cảnh để giữ nó cho mọi bài.",
+        "tuneKeywordColors": "Tô màu từ khóa",
+        "tuneKeywordColorsHint": "Mỗi từ khóa của giao diện dùng màu riêng trên băng lời bài hát; khi tắt, chúng có màu mực như các từ khác.",
+        "tuneScene_auto": "Tự động",
+        "tuneScene_flight": "Bay",
+        "tuneScene_hills": "Đồi",
+        "tuneScene_room": "Trong phòng",
+        "tuneScene_snow": "Tuyết",
+        "beatEffect_tuneActorBeat": "Nhảy theo nhịp",
+        "beatEffect_tuneActorBeatDesc": "Theo nhịp do beat_this nhận ra: nhân vật gật đầu hoặc dậm chân mỗi nhịp, nhảy lên ở phách mạnh của đoạn sôi động và gảy đàn đúng nhịp. Khi tắt, nhịp được đoán từ tiếng bass.",
+        "nomandBackgroundEffectAscii": "ASCII",
+        "nomandBackgroundAsciiScale": "Kích thước ký tự",
+        "nomandBackgroundAsciiMotion": "Độ đung đưa",
+        "allSettingsGroupMods": "Mod",
+        "allSettingsGroupGraphics": "Hiệu năng",
+        "allSettingsGroupDesktop": "Máy tính",
+        "allSettingsGroupStorage": "Lưu trữ",
+        "allSettingsGroupIntegration": "Tích hợp",
+        "allSettingsGroupGeneral": "Chung",
+        "allSettingsGroupInteraction": "Phím tắt",
+        "allSettingsGroupPlayback": "Phát nhạc",
+        "allSettingsGroupLyrics": "Lời bài hát",
+        "allSettingsGroupHome": "Trang chủ & Danh sách phát",
+        "allSettingsGroupPlayer": "Trình phát",
+        "allSettingsGroupAppearance": "Giao diện",
+        "allSettingsImportReloadHint": "Trang sẽ tải lại một lần sau khi ghi, để mọi cài đặt có hiệu lực.",
+        "allSettingsImportMods": "Tệp liệt kê {{n}} mod. Nhập cài đặt không cài đặt gì cả.",
+        "allSettingsImportSkipped": "{{n}} mục bị bỏ qua: bản dựng này không nhận ra chúng",
+        "allSettingsImportShowKeys": "Hiện các cài đặt trong nhóm này",
+        "allSettingsImportGroupCount": "{{n}} cài đặt",
+        "allSettingsImportPickNone": "Bỏ chọn tất cả",
+        "allSettingsImportPickAll": "Chọn tất cả",
+        "allSettingsImportSummary": "{{groups}} nhóm - {{n}} cài đặt sẽ thay đổi",
+        "allSettingsImportNothing": "Các cài đặt trong tệp này giống với những gì đang lưu ở đây.",
+        "allSettingsImportApply": "Áp dụng {{n}} cài đặt",
+        "allSettingsImportConfirmDesc": "Chỉ những nhóm bạn chọn mới được ghi. Thông tin đăng nhập, mô hình và điểm cuối không bao giờ có trong tệp này, nhưng các địa chỉ như máy chủ trình phát và liên kết lớp video thì có.",
+        "allSettingsImportConfirmTitle": "Áp dụng các cài đặt này?",
+        "allSettingsImportNothingPicked": "Không chọn gì, không có gì thay đổi",
+        "allSettingsImportApplied": "Đã ghi {{n}} cài đặt, đang tải lại...",
+        "allSettingsImportFailed": "Nhập thất bại",
+        "allSettingsImportUnreadable": "Đây không phải tệp cài đặt Folia",
+        "allSettingsDesktopStays": "Công tắc khay, hình nền, cửa sổ và mod ở lại máy đã đặt chúng: tiến trình chính giữ chúng và ghi lại khi khởi động.",
+        "allSettingsExportFailed": "Không lưu được tệp cài đặt",
+        "allSettingsExported": "Đã lưu tệp cài đặt",
+        "allSettingsFileTooLarge": "Tệp này lớn hơn 4 MB, quá lớn để là tệp cài đặt",
+        "allSettingsChooseFile": "Chọn tệp",
+        "allSettingsPreview": "Xem trước thay đổi",
+        "allSettingsImportPlaceholder": "Dán JSON của tệp cài đặt vào đây...",
+        "allSettingsCopyJson": "Sao chép JSON",
+        "allSettingsDownload": "Tải tệp",
+        "allSettingsImportTitle": "Nhập tất cả cài đặt",
+        "allSettingsImportReset": "đặt lại mặc định",
+        "allSettingsGroupVisualConfig": "Giao diện & chủ đề (mã cấu hình)",
+        "allSettingsExportTitle": "Xuất tất cả cài đặt",
+        "allSettingsTitle": "Tất cả cài đặt"
     },
     "releaseNotes": {
         "v0_7_0": {
@@ -6952,6 +7625,141 @@ export default {
                 "title": "Cải tiến khác",
                 "description": "Cài đặt AI có trang Dịch vụ AI riêng. Cửa sổ điều khiển từ xa có trang cài đặt riêng và hiển thị được hai câu lời. Ở chế độ xuyên nhấp, nút luôn ở trên nằm cạnh ổ khóa. Màu nhấn lấy từ ảnh bìa dễ nhìn hơn. Bài hát bạn tự tải lên Apple Music giờ đã phát được."
             }
+        },
+        "v0_8_4": {
+            "intro": "Chào mừng bạn đến với 0.8.4, Fresco Update SP1. Bản này sửa lỗi ứng dụng tự thoát khoảng mười giây sau khi mở trên một số mạng (khi không kết nối được GitHub và việc kiểm tra cập nhật chuyển sang các máy chủ gương). Nếu bạn bỏ qua 0.8.3, đây là nội dung của bản cập nhật lớn: NetEase giờ do một mod nguồn cộng đồng cung cấp, và lời bài hát vẫn lấy được ẩn danh từ những nền tảng bạn chưa cài; thư viện nội bộ theo thẻ trong tệp và chỉ bổ sung phần còn thiếu từ mạng; có kiểu lời bài hát mới là Tune; và dải thông tin trang chủ Bravais mở thành hai cột khi cửa sổ đủ rộng.",
+            "communitySources": {
+                "title": "NetEase thành mod cộng đồng",
+                "description": "NetEase không còn tích hợp sẵn: giờ do một mod nguồn cộng đồng cung cấp, cài bằng một lần bấm trong kho mod, và kho mod giờ cũng cài và cập nhật được mod nguồn phát hành trên GitHub. Bản cài mới bật sẵn mod cộng đồng. Nguồn Qishui tích hợp đã bị gỡ; người dùng cũ có thể giữ bản lưu trữ có chữ ký chính thức."
+            },
+            "lyricFallback": {
+                "title": "Dự phòng lời bài hát ẩn danh",
+                "description": "Khi một nền tảng chưa được cài hoặc chưa sẵn sàng, Folia lấy ẩn danh lời bài hát, thông tin bài và đoạn điệp khúc từ API web của QQ Music, KuGou và NetEase, có gắn nhãn “Ẩn danh”. Bật tắt trong Cài đặt → Nguồn. Việc khớp giờ cũng nhận ra tên khác của nghệ sĩ và tên dịch trong ngoặc."
+            },
+            "localLibrary": {
+                "title": "Thư viện nội bộ",
+                "description": "Bài hát nội bộ theo thẻ trong tệp, dữ liệu trực tuyến chỉ bổ sung phần còn thiếu. Trang mới Cài đặt → Thư viện nội bộ có công tắc bổ sung trực tuyến, quy tắc bỏ qua và theo dõi thư mục. Sửa thông tin bài ngay trên trang phát và khôi phục từ tệp bằng một lần bấm; thẻ Nội bộ được nhóm lại và khớp được lời bài hát lẫn siêu dữ liệu."
+            },
+            "tune": {
+                "title": "Kiểu lời bài hát: Tune",
+                "description": "Lời bài hát dạng pixel trôi trong một khung cảnh vẽ bằng ký tự, có một nhân vật nhỏ nghe cùng bạn: cử động theo nhạc và lời, làm vài động tác kiểu thú cưng màn hình khi rảnh, và lấy ra đạo cụ khi hát đến từ khóa. Đổi khung cảnh bằng một lần bấm ở thẻ Điều khiển; từ khóa trong lời mang màu của chủ đề."
+            },
+            "bravaisHome": {
+                "title": "Trang chủ Bravais",
+                "description": "Khi cửa sổ đủ rộng, dải thông tin giữa trang chủ mở rộng thành hai cột, gáy sách và trang mục lục, và công cụ của trang có thêm công tắc tường hữu hạn. Danh sách phát Folia có chế độ gỡ bài: nhấn X trong danh sách hoặc trên tường để bỏ bài ra."
+            },
+            "moreDetails": {
+                "title": "Thêm cải tiến khác",
+                "description": "Sửa lỗi ứng dụng tự thoát ngay sau khi mở trên một số mạng: khi máy chủ trả về mã trạng thái bất thường cho việc kiểm tra cập nhật, chợ mod hoặc nguồn nhạc, giờ chỉ yêu cầu đó thất bại chứ không làm ứng dụng thoát. Thông báo giờ hiện ở bên phải, thông báo giống nhau thay thế cái trước thay vì chồng lên. Xuất và nhập toàn bộ cài đặt. Nền dạo chơi có hiệu ứng vẽ bằng ký tự mới. Xuất video từ nguồn tần số lấy mẫu cao trên Windows không còn lỗi."
+            }
+        },
+        "v0_8_3": {
+            "intro": "Chào mừng bạn đến với 0.8.3, Fresco Update—một bản cập nhật lớn. NetEase giờ do một mod nguồn cộng đồng cung cấp, và lời bài hát vẫn lấy được ẩn danh từ những nền tảng bạn chưa cài; thư viện nội bộ theo thẻ trong tệp và chỉ bổ sung phần còn thiếu từ mạng; có kiểu lời bài hát mới là Tune; và dải thông tin trang chủ Bravais mở thành hai cột khi cửa sổ đủ rộng.",
+            "communitySources": {
+                "title": "NetEase thành mod cộng đồng",
+                "description": "NetEase không còn tích hợp sẵn: giờ do một mod nguồn cộng đồng cung cấp, cài bằng một lần bấm trong kho mod, và kho mod giờ cũng cài và cập nhật được mod nguồn phát hành trên GitHub. Bản cài mới bật sẵn mod cộng đồng. Nguồn Qishui tích hợp đã bị gỡ; người dùng cũ có thể giữ bản lưu trữ có chữ ký chính thức."
+            },
+            "lyricFallback": {
+                "title": "Dự phòng lời bài hát ẩn danh",
+                "description": "Khi một nền tảng chưa được cài hoặc chưa sẵn sàng, Folia lấy ẩn danh lời bài hát, thông tin bài và đoạn điệp khúc từ API web của QQ Music, KuGou và NetEase, có gắn nhãn “Ẩn danh”. Bật tắt trong Cài đặt → Nguồn. Việc khớp giờ cũng nhận ra tên khác của nghệ sĩ và tên dịch trong ngoặc."
+            },
+            "localLibrary": {
+                "title": "Thư viện nội bộ",
+                "description": "Bài hát nội bộ theo thẻ trong tệp, dữ liệu trực tuyến chỉ bổ sung phần còn thiếu. Trang mới Cài đặt → Thư viện nội bộ có công tắc bổ sung trực tuyến, quy tắc bỏ qua và theo dõi thư mục. Sửa thông tin bài ngay trên trang phát và khôi phục từ tệp bằng một lần bấm; thẻ Nội bộ được nhóm lại và khớp được lời bài hát lẫn siêu dữ liệu."
+            },
+            "tune": {
+                "title": "Kiểu lời bài hát: Tune",
+                "description": "Lời bài hát dạng pixel trôi trong một khung cảnh vẽ bằng ký tự, có một nhân vật nhỏ nghe cùng bạn: cử động theo nhạc và lời, làm vài động tác kiểu thú cưng màn hình khi rảnh, và lấy ra đạo cụ khi hát đến từ khóa. Đổi khung cảnh bằng một lần bấm ở thẻ Điều khiển; từ khóa trong lời mang màu của chủ đề."
+            },
+            "bravaisHome": {
+                "title": "Trang chủ Bravais",
+                "description": "Khi cửa sổ đủ rộng, dải thông tin giữa trang chủ mở rộng thành hai cột, gáy sách và trang mục lục, và công cụ của trang có thêm công tắc tường hữu hạn. Danh sách phát Folia có chế độ gỡ bài: nhấn X trong danh sách hoặc trên tường để bỏ bài ra."
+            },
+            "moreDetails": {
+                "title": "Thêm cải tiến khác",
+                "description": "Thông báo giờ hiện ở bên phải, thông báo giống nhau thay thế cái trước thay vì chồng lên. Xuất và nhập toàn bộ cài đặt. Nền dạo chơi có hiệu ứng vẽ bằng ký tự mới. Xuất video từ nguồn tần số lấy mẫu cao trên Windows không còn lỗi."
+            }
+        },
+        "v0_8_2": {
+            "intro": "Chào mừng bạn đến với 0.8.2, Severance Update SP2—bản sửa lỗi nhanh thứ hai cho 0.8.0. Từ 0.8.1, các thư mục cục bộ do phiên bản cũ nhập không đọc được sau khi mở lại ứng dụng, nên bài hát không phát được và nhập lại cũng không được lưu; giờ Folia liệt kê các thư mục đó khi khởi động, chọn lại đúng thư mục gốc là khôi phục được, danh sách phát, lời bài hát đã khớp và ghi chú đều được giữ nguyên. Dưới đây vẫn là nội dung của Severance Update: Mọi nguồn nhạc giờ đều là mod có thể bật tắt, cùng với kho mod, danh sách phát Folia trộn bài từ mọi nguồn, Khoảnh khắc để ghi chú cho bài hát, và bộ trộn stem.",
+            "sourceMods": {
+                "title": "Nguồn nhạc giờ là mod",
+                "description": "Cả mười nguồn tích hợp giờ là mod nguồn: bật hoặc tắt từng nguồn, xem dung lượng và xóa dữ liệu trong Cài đặt → Nguồn. Lần mở đầu tiên, Folia sẽ hỏi bạn dùng những nền tảng nào. Nguồn mới LX Music cho phép nhập tập lệnh nguồn tùy chỉnh."
+            },
+            "modMarket": {
+                "title": "Kho mod",
+                "description": "Duyệt, cài, cập nhật và gỡ mod trong cửa sổ Mod. Hệ thống mod được bật sẵn; mod cộng đồng của bên thứ ba cần bật công tắc trong trang Mod trước."
+            },
+            "foliaPlaylists": {
+                "title": "Danh sách phát Folia",
+                "description": "Một danh sách phát có thể chứa bài từ nhiều nguồn khác nhau. Lưu danh sách phát hoặc album của nền tảng thành danh sách phát Folia, sau này cập nhật từ bản gốc, và xuất hoặc nhập được. Các danh sách phát cục bộ cũ đã được chuyển vào đây, và các thẻ trang chủ giờ có hai cấp."
+            },
+            "moments": {
+                "title": "Khoảnh khắc",
+                "description": "Sổ ghi nhanh có thêm trang thứ tư, Khoảnh khắc: gắn thẻ cho bài, viết bình luận và để lại dấu trên dòng thời gian, hiện ngay trên thanh tiến trình. Bình luận có thể xuất và nhập."
+            },
+            "stemMixer": {
+                "title": "Bộ trộn stem",
+                "description": "Hiệu ứng âm thanh có bộ trộn stem mới: GPU tách bài hát theo thời gian thực thành trống, bass, khác và giọng hát, mỗi kênh chỉnh mức riêng, kèm cài đặt nhanh karaoke và chỉ giọng hát."
+            },
+            "moreDetails": {
+                "title": "Cải tiến khác",
+                "description": "Thanh tiến trình đánh dấu chỗ bắt đầu điệp khúc. Cửa sổ chính có thể phóng to toàn bộ. Khi đã cài ffmpeg bản đầy đủ, bạn có thể xuất video nền trong suốt. Kết quả tìm kiếm tự tải thêm khi cuộn đến cuối."
+            }
+        },
+        "v0_8_1": {
+            "intro": "Chào mừng bạn đến với 0.8.1, Severance Update SP1—bản sửa lỗi nhanh cho 0.8.0. Trình cài đặt giờ sửa được trường hợp cài vào một số thư mục khiến ứng dụng thoát ngay khi mở; khi phần mềm bảo mật như Kaspersky chặn ứng dụng, hộp thoại sẽ nêu nguyên nhân và cách khắc phục; FM cá nhân của QQ Music chuyển sang trang kế tiếp khi phát tiếp, và bài đã bị gỡ sẽ được đánh dấu kèm phiên bản khác phát được. Dưới đây vẫn là nội dung của Severance Update: Mọi nguồn nhạc giờ đều là mod có thể bật tắt, cùng với kho mod, danh sách phát Folia trộn bài từ mọi nguồn, Khoảnh khắc để ghi chú cho bài hát, và bộ trộn stem.",
+            "sourceMods": {
+                "title": "Nguồn nhạc giờ là mod",
+                "description": "Cả mười nguồn tích hợp giờ là mod nguồn: bật hoặc tắt từng nguồn, xem dung lượng và xóa dữ liệu trong Cài đặt → Nguồn. Lần mở đầu tiên, Folia sẽ hỏi bạn dùng những nền tảng nào. Nguồn mới LX Music cho phép nhập tập lệnh nguồn tùy chỉnh."
+            },
+            "modMarket": {
+                "title": "Kho mod",
+                "description": "Duyệt, cài, cập nhật và gỡ mod trong cửa sổ Mod. Hệ thống mod được bật sẵn; mod cộng đồng của bên thứ ba cần bật công tắc trong trang Mod trước."
+            },
+            "foliaPlaylists": {
+                "title": "Danh sách phát Folia",
+                "description": "Một danh sách phát có thể chứa bài từ nhiều nguồn khác nhau. Lưu danh sách phát hoặc album của nền tảng thành danh sách phát Folia, sau này cập nhật từ bản gốc, và xuất hoặc nhập được. Các danh sách phát cục bộ cũ đã được chuyển vào đây, và các thẻ trang chủ giờ có hai cấp."
+            },
+            "moments": {
+                "title": "Khoảnh khắc",
+                "description": "Sổ ghi nhanh có thêm trang thứ tư, Khoảnh khắc: gắn thẻ cho bài, viết bình luận và để lại dấu trên dòng thời gian, hiện ngay trên thanh tiến trình. Bình luận có thể xuất và nhập."
+            },
+            "stemMixer": {
+                "title": "Bộ trộn stem",
+                "description": "Hiệu ứng âm thanh có bộ trộn stem mới: GPU tách bài hát theo thời gian thực thành trống, bass, khác và giọng hát, mỗi kênh chỉnh mức riêng, kèm cài đặt nhanh karaoke và chỉ giọng hát."
+            },
+            "moreDetails": {
+                "title": "Cải tiến khác",
+                "description": "Thanh tiến trình đánh dấu chỗ bắt đầu điệp khúc. Cửa sổ chính có thể phóng to toàn bộ. Khi đã cài ffmpeg bản đầy đủ, bạn có thể xuất video nền trong suốt. Kết quả tìm kiếm tự tải thêm khi cuộn đến cuối."
+            }
+        },
+        "v0_8_0": {
+            "intro": "Chào mừng bạn đến với 0.8.0, Severance Update—một bản cập nhật lớn. Mọi nguồn nhạc giờ đều là mod có thể bật tắt, cùng với kho mod, danh sách phát Folia trộn bài từ mọi nguồn, Khoảnh khắc để ghi chú cho bài hát, và bộ trộn stem.",
+            "sourceMods": {
+                "title": "Nguồn nhạc giờ là mod",
+                "description": "Cả mười nguồn tích hợp giờ là mod nguồn: bật hoặc tắt từng nguồn, xem dung lượng và xóa dữ liệu trong Cài đặt → Nguồn. Lần mở đầu tiên, Folia sẽ hỏi bạn dùng những nền tảng nào. Nguồn mới LX Music cho phép nhập tập lệnh nguồn tùy chỉnh."
+            },
+            "modMarket": {
+                "title": "Kho mod",
+                "description": "Duyệt, cài, cập nhật và gỡ mod trong cửa sổ Mod. Hệ thống mod được bật sẵn; mod cộng đồng của bên thứ ba cần bật công tắc trong trang Mod trước."
+            },
+            "foliaPlaylists": {
+                "title": "Danh sách phát Folia",
+                "description": "Một danh sách phát có thể chứa bài từ nhiều nguồn khác nhau. Lưu danh sách phát hoặc album của nền tảng thành danh sách phát Folia, sau này cập nhật từ bản gốc, và xuất hoặc nhập được. Các danh sách phát cục bộ cũ đã được chuyển vào đây, và các thẻ trang chủ giờ có hai cấp."
+            },
+            "moments": {
+                "title": "Khoảnh khắc",
+                "description": "Sổ ghi nhanh có thêm trang thứ tư, Khoảnh khắc: gắn thẻ cho bài, viết bình luận và để lại dấu trên dòng thời gian, hiện ngay trên thanh tiến trình. Bình luận có thể xuất và nhập."
+            },
+            "stemMixer": {
+                "title": "Bộ trộn stem",
+                "description": "Hiệu ứng âm thanh có bộ trộn stem mới: GPU tách bài hát theo thời gian thực thành trống, bass, khác và giọng hát, mỗi kênh chỉnh mức riêng, kèm cài đặt nhanh karaoke và chỉ giọng hát."
+            },
+            "moreDetails": {
+                "title": "Cải tiến khác",
+                "description": "Thanh tiến trình đánh dấu chỗ bắt đầu điệp khúc. Cửa sổ chính có thể phóng to toàn bộ. Khi đã cài ffmpeg bản đầy đủ, bạn có thể xuất video nền trong suốt. Kết quả tìm kiếm tự tải thêm khi cuộn đến cuối."
+            }
         }
     },
     "export": {
@@ -7246,7 +8054,44 @@ export default {
         "localInfoSkippedCount": "Đã bỏ qua {{count}} mục dùng thông tin nội bộ",
         "useLocalInfoForSelected": "Dùng thông tin nội bộ ({{count}})",
         "coverCacheFailed": "Đã lưu siêu dữ liệu nhưng không thể lưu đệm ảnh bìa. URL trực tuyến vẫn sẽ được dùng khi khả dụng.",
-        "lyricsNotAppliedOtherSaved": "Chưa áp dụng lời bài hát; các lựa chọn khác đã được lưu."
+        "lyricsNotAppliedOtherSaved": "Chưa áp dụng lời bài hát; các lựa chọn khác đã được lưu.",
+        "matchLyricsAction": "Khớp lời bài hát",
+        "matchMetadataAction": "Khớp siêu dữ liệu",
+        "titleLabel": "Tiêu đề",
+        "fieldSourcesLabel": "Nguồn của tiêu đề, nghệ sĩ, album và ảnh bìa",
+        "infoGroupLabel": "Thông tin",
+        "fieldSourcesHeading": "Nguồn",
+        "fieldSourceTagsHint": "Thẻ tệp: đọc từ thẻ ghi trong tệp âm thanh",
+        "fieldSourceFileHint": "Tệp: ảnh nhúng trong tệp âm thanh, hoặc ảnh bìa trong cùng thư mục",
+        "fieldSourceFilenameHint": "Tên tệp: tệp không có thẻ này; đọc từ tên tệp",
+        "fieldSourceOnlineHint": "Điền trực tuyến: do tự động khớp điền từ kết quả trực tuyến; “Khôi phục siêu dữ liệu tệp” sẽ gỡ nó",
+        "fieldSourceManualHint": "Thủ công: chọn trong cửa sổ khớp hoặc tự sửa; tự động khớp và khôi phục đều không thay đổi",
+        "fieldSourceEmptyHint": "Không có: tệp không có và chưa được điền",
+        "fieldSourceTags": "Thẻ tệp",
+        "fieldSourceFile": "Tệp",
+        "fieldSourceFilename": "Tên tệp",
+        "fieldSourceOnline": "Điền trực tuyến",
+        "fieldSourceManual": "Thủ công",
+        "fieldSourceEmpty": "Không có",
+        "lyricOriginFile": "Tệp lời",
+        "lyricOriginUpload": "Bạn tự nhập",
+        "lyricOriginEmbedded": "Nhúng trong tệp",
+        "lyricOriginOnline": "Tự động khớp",
+        "lyricOriginManual": "Bạn tự khớp",
+        "lyricOriginMod": "Từ mod",
+        "lyricOriginSearchStopped": "Không tìm thấy · đã dừng tự động tìm",
+        "lyricOriginSearchStoppedHint": "Hai lần liên tiếp không tìm thấy lời cho bài này, nên sẽ không tự tìm trực tuyến khi phát nữa. Tìm hoặc chọn lời trong “Khớp lời bài hát”, hoặc chạy “Tự động khớp lời bài hát tốt nhất”, để tiếp tục; đổi tên bài, nghệ sĩ, tệp hoặc thêm nguồn mới cũng sẽ tiếp tục, bật “Tự chọn lời bài hát tốt nhất” cũng vậy.",
+        "restoreToFileMetadata": "Khôi phục siêu dữ liệu tệp",
+        "restoreToFileMetadataHint": "Đưa tiêu đề, nghệ sĩ, album và ảnh bìa về giá trị trong tệp nếu đã bị tự khớp thay đổi; chỉnh sửa thủ công được giữ nguyên",
+        "restoreToFileMetadataNothing": "Tự khớp chưa thay đổi gì của bài hát này",
+        "restoreToFileMetadataDone": "Đã khôi phục về siêu dữ liệu tệp",
+        "restoreToFileMetadataFailed": "Không thể khôi phục siêu dữ liệu tệp",
+        "deletePlaylistMessage": "Chỉ xóa danh sách phát này; các bài hát không bị ảnh hưởng. Không thể hoàn tác.",
+        "folderUnreadable": "Hiện không đọc được thư mục “{{folder}}”.",
+        "folderScanEmpty": "Không đọc được tệp nào trong “{{folder}}”.",
+        "folderUnavailableNote": "Các bài hát đã có trong thư viện được giữ nguyên. Nếu thật sự muốn làm trống một thư mục, hãy gỡ thư mục đó khỏi thư viện.",
+        "playlistExportSkipped_one": "{{count}} bài không phải tệp nội bộ nên không được xuất.",
+        "playlistExportSkipped_other": "{{count}} bài không phải tệp nội bộ nên không được xuất."
     },
     "localCollectionCover": {
         "menuLabel": "Đặt ảnh bìa",
@@ -7945,7 +8790,20 @@ export default {
         "save": "Lưu",
         "recording": "Đang ghi hình",
         "startingSoon": "Sắp bắt đầu",
-        "openSettings": "Cài đặt điều khiển từ xa"
+        "openSettings": "Cài đặt điều khiển từ xa",
+        "startRendering": "Xuất trong suốt",
+        "rowFormat": "Định dạng",
+        "rowBackground": "Nền",
+        "exportOpaque": "Không trong suốt",
+        "exportTransparent": "Trong suốt",
+        "opaqueNote": "Ghi cửa sổ, có tiếng",
+        "tools": "Công cụ",
+        "formatProres": "ProRes",
+        "formatVp9": "VP9",
+        "formatQtrle": "Animation",
+        "rendering": "Đang kết xuất",
+        "alphaNeedsFfmpeg": "Trong suốt cần ffmpeg",
+        "alphaNeedsFfmpegHint": "Xuất trong suốt cần bản ffmpeg đầy đủ cài trên máy này. Chọn trong Cài đặt → Điều khiển từ xa → Xuất video trong suốt."
     },
     "aiHelp": {
         "openButton": "Cần trợ giúp?",
@@ -8139,7 +8997,11 @@ export default {
                 "toolsPanel": "Bảng công cụ",
                 "toolsQuick": "Thao tác nhanh",
                 "toolsVolume": "Âm lượng",
-                "toolsAppearance": "Giao diện không gian"
+                "toolsAppearance": "Giao diện không gian",
+                "homeSpine": "Gáy sách",
+                "homeContents": "Trang mục lục",
+                "pageTools": "Công cụ trang",
+                "obi": "Dải đăng nhập"
             },
             "audioEqualizer": {
                 "panel": "Hiệu ứng âm thanh",
@@ -8817,7 +9679,10 @@ export default {
                 "filterSearch": "Biểu tượng kính lúp để tìm kiếm trực tuyến (trên trang chủ có thể nhấn /): toàn bộ thanh thông tin chuyển thành khung tìm kiếm, nhấn gửi để tới trang kết quả.",
                 "toolsQuick": "Nút góc dưới bên phải là công cụ giao diện. Hàng trên cùng chứa các thao tác nhanh: định vị bài đang phát, xáo trộn hàng đợi, tạo chủ đề cho bài hát, chuyển tới Lattice.",
                 "toolsVolume": "Ở giữa là âm lượng, đồng bộ với thanh phát nhạc; nhấp biểu tượng bên trái để tắt tiếng.",
-                "toolsAppearance": "Dưới cùng là giao diện không gian: độ trong suốt đổi qua ba mức, cùng tông màu poster và bật / tắt đèn. Vuốt nút sang trái để mở trực tiếp bảng lệnh."
+                "toolsAppearance": "Dưới cùng là giao diện không gian: độ trong suốt đổi qua ba mức, cùng tông màu poster và bật / tắt đèn. Vuốt nút sang trái để mở trực tiếp bảng lệnh.",
+                "homeBook": "Khi cửa sổ đủ rộng (từ 1100px trở lên), thanh thông tin trang chủ mở ra như một cuốn sách: gáy sách bên trái chứa các thẻ, tài khoản và công cụ ứng dụng; trang mục lục bên phải chứa phân mục, lối tắt và công cụ của trang này. Ở cửa sổ hẹp hơn, nó trở về dải hẹp 120px với hầu hết các mục như cũ, phần lớn chỉ còn biểu tượng.",
+                "homePageTools": "Cuối trang mục lục là “Công cụ trang”: “Lọc trang này” và “Tường hữu hạn” đứng đầu nếu trang có, sau đó là thao tác riêng của thẻ — thư mục, nhập thư mục, làm mới cho Nội bộ; tạo danh sách phát, nhập danh sách phát… cho Folia. Tối đa bốn mục có dòng riêng; phần còn lại nằm trong “⋯”.",
+                "dockObi": "Khi chưa đăng nhập, ảnh đại diện được thay bằng một dải vắt ngang gáy sách và trang mục lục: “Kết nối dịch vụ trực tuyến”, bên dưới là nền tảng hiện tại và “chưa đăng nhập”. Dải này mở cùng cửa sổ đăng nhập, xuất hiện ở thẻ nguồn trực tuyến và thẻ Folia, và trở lại thành ảnh đại diện sau khi bạn đăng nhập."
             },
             "queueShuffle": {
                 "noMode": "Folia không có chế độ phát ngẫu nhiên truyền thống và nút lặp lại không chuyển sang chế độ này. Để nghe ngẫu nhiên, chỉ cần xáo trộn hàng đợi hiện tại.",
@@ -9278,7 +10143,9 @@ export default {
                 "expand": "Ô vuông tối ở đầu phải của dải: “Mở rộng toàn trang”.",
                 "canvas": "Khi mở rộng toàn trang, cả tờ giấy nghiêng: dải của trang này chạy ngang phía trên, mỗi bài là một thẻ sổ tay, vẫn nhóm theo nguồn, và đầu nhóm có thêm “Chọn nhóm này”; cột bên phải là danh sách nhảy tới và các thao tác, hai trang còn lại gấp thành dải mỏng ở góc dưới bên trái. Esc bỏ chọn trước, rồi quay lại bảng bên.",
                 "drag": "Kéo thẻ để sắp xếp lại. Thẻ chỉ di chuyển trong nhóm của nó, và bám vào vị trí gần nhất khi thả. Trên màn hình cảm ứng, nhấn giữ thẻ đến khi nó nhấc lên rồi kéo.",
-                "select": "Kéo một khung ở chỗ trống để chọn các thẻ bên trong; {{mod}}-nhấn một thẻ để thêm hoặc bỏ chọn. Một bảng nổi bên cạnh các thẻ đã chọn: thêm vào hàng đợi, thêm vào danh sách phát, bỏ ra, bỏ chọn. Khi mục chọn đến từ nhiều nguồn, thêm vào danh sách phát sẽ bị mờ."
+                "select": "Kéo một khung ở chỗ trống để chọn các thẻ bên trong; {{mod}}-nhấn một thẻ để thêm hoặc bỏ chọn. Một bảng nổi bên cạnh các thẻ đã chọn: thêm vào hàng đợi, thêm vào danh sách phát, bỏ ra, bỏ chọn. Khi mục chọn đến từ nhiều nguồn, thêm vào danh sách phát sẽ bị mờ.",
+                "handleDrag": "Giữ tay nắm (hoặc giữ và kéo lên / xuống) để di chuyển; thả ở độ cao phù hợp thì lưu vào cài đặt “Độ cao thẻ bên cạnh”, lần sau vẫn ở đó.",
+                "tabCycle": "Có thể đổi trang mà không cần bấm thẻ: khi sổ ghi nhanh đang mở, Tab sang trang kế tiếp, Shift + Tab về trang trước, xoay vòng bốn trang Sổ ghi nhanh, Lịch sử phát, Hàng đợi và Khoảnh khắc."
             }
         }
     },
@@ -9586,4 +10453,486 @@ export default {
         "offerConfirm": "Bắt đầu kiểm tra",
         "offerLater": "Để sau"
     },
+    "songNotes": {
+        "title": "Khoảnh khắc",
+        "hint": "Gắn thẻ bài hát, viết bình luận, đánh dấu trên dòng thời gian. Xóa bài khỏi sổ ghi nhanh vẫn giữ bình luận của bài.",
+        "idleHint": "Không có gì đang phát. Mở một bài bạn vừa bình luận, hoặc phát một bài để viết về nó.",
+        "recent": "Bình luận gần đây",
+        "empty": "Chưa có bình luận. Phát một bài rồi viết vài dòng, gắn thẻ, hoặc dùng \"Đánh dấu khoảnh khắc này\" trong bảng lệnh (cũng có thể đặt làm nút bên phải viên điều khiển phát) để đánh dấu một khoảnh khắc.",
+        "viewing": "Đang xem",
+        "backToPlaying": "Quay lại bài đang phát",
+        "tags": "Thẻ",
+        "addTag": "Thẻ",
+        "tagPlaceholder": "Nhập thẻ, Enter để thêm",
+        "removeTag": "Bỏ thẻ \"{{tag}}\"",
+        "timeline": "Ghi chú trên dòng thời gian",
+        "seekTo": "Nhảy đến {{at}}",
+        "sortLabel": "Sắp xếp",
+        "sortWritten": "Theo lúc viết",
+        "sortTimeline": "Theo dòng thời gian",
+        "commentCount_one": "{{count}} bình luận",
+        "commentCount_other": "{{count}} bình luận",
+        "timedCount_one": "{{count}} mốc",
+        "timedCount_other": "{{count}} mốc",
+        "tagsOnly_one": "Chỉ có thẻ · {{count}}",
+        "tagsOnly_other": "Chỉ có thẻ · {{count}}",
+        "markOnly": "Đánh dấu tại {{at}}",
+        "markOnlyShort": "(chỉ đánh dấu)",
+        "listLabel": "Bình luận",
+        "untimedGroup": "Không gắn mốc thời gian",
+        "noComments": "Bài này chưa có bình luận. Viết bình luận đầu tiên bên dưới.",
+        "edit": "Sửa",
+        "edited": "đã sửa",
+        "delete": "Xóa",
+        "confirmDelete": "Bấm lần nữa để xóa",
+        "composerLabel": "Viết bình luận",
+        "composerPlaceholder": "Viết gì đó…",
+        "composerHint": "Enter để lưu · Shift + Enter để xuống dòng",
+        "pinAt": "Tại",
+        "pinHint": "Gắn bình luận này vào vị trí lúc bạn bấm Lưu",
+        "pinUnavailable": "Chỉ bài đang phát mới gắn được mốc thời gian",
+        "submit": "Lưu",
+        "pinNow": "Đánh dấu khoảnh khắc này",
+        "pinPlaceholder": "Thêm một dòng (không bắt buộc)",
+        "pinKeys": "Enter để lưu · Esc chỉ giữ dấu",
+        "pinDiscard": "Bỏ",
+        "markedAt": "Đã đánh dấu tại {{at}}",
+        "overviewRemoveHint": "Xóa bình luận ở trang Khoảnh khắc",
+        "tooManyComments": "Bài này đã đủ số bình luận tối đa ({{count}})",
+        "tooManyTags": "Bài này đã đủ số thẻ tối đa ({{count}})",
+        "stageSong": "Bài từ trình phát ngoài không thể bình luận",
+        "catalogNumber": "Số {{number}}",
+        "untagged": "Chưa gắn thẻ",
+        "searchPlaceholder": "Tìm tên bài, nghệ sĩ, thẻ, bình luận",
+        "searchEmpty": "Không tìm thấy. Thử từ khác.",
+        "playGroup": "Phát nhóm này",
+        "collectGroup": "Thêm nhóm này vào sổ ghi nhanh",
+        "manageTag": "Sửa thẻ",
+        "tagEditorTitle": "Sửa thẻ #{{tag}}",
+        "renameTag": "Đổi tên",
+        "mergeAsk": "Đã có thẻ #{{tag}}. Gộp vào thẻ đó?",
+        "merge": "Gộp",
+        "cancel": "Hủy",
+        "moveTagEarlier": "Chuyển lên trước",
+        "moveTagLater": "Chuyển ra sau",
+        "deleteTag": "Xóa thẻ",
+        "confirmDeleteTag": "Bấm lần nữa để xóa (bình luận vẫn giữ)",
+        "tagRenamed": "Đã đổi tên thành #{{tag}}",
+        "tagMerged": "Đã gộp vào #{{tag}}",
+        "tagDeleted": "Đã xóa thẻ #{{tag}}",
+        "batchTag": "Gắn thẻ",
+        "batchTagTitle_one": "Gắn thẻ cho {{count}} bài",
+        "batchTagTitle_other": "Gắn thẻ cho {{count}} bài",
+        "batchTagPlaceholder": "Nhập thẻ, Enter để gắn",
+        "batchTagApply": "Gắn",
+        "batchTagExisting": "Thẻ của bạn",
+        "batchTagPresent": "Thẻ trên các bài này (bấm để gỡ)",
+        "removeTagFromSelection": "Gỡ #{{tag}} khỏi các bài đã chọn",
+        "taggedSongs_one": "Đã gắn #{{tag}} cho {{count}} bài",
+        "taggedSongs_other": "Đã gắn #{{tag}} cho {{count}} bài",
+        "taggedSkipped_one": " ({{count}} bài chưa gắn được: bài từ trình phát bên ngoài, hoặc đã đủ thẻ)",
+        "taggedSkipped_other": " ({{count}} bài chưa gắn được: bài từ trình phát bên ngoài, hoặc đã đủ thẻ)",
+        "tagNoneTaken_one": "Không gắn được thẻ cho {{count}} bài: bài từ trình phát bên ngoài, hoặc đã đủ thẻ",
+        "tagNoneTaken_other": "Không gắn được thẻ cho {{count}} bài: bài từ trình phát bên ngoài, hoặc đã đủ thẻ",
+        "untaggedSongs_one": "Đã gỡ #{{tag}} khỏi {{count}} bài",
+        "untaggedSongs_other": "Đã gỡ #{{tag}} khỏi {{count}} bài",
+        "alreadyTagged": "Các bài này đã có #{{tag}}",
+        "removeFromTag": "Gỡ khỏi thẻ này",
+        "openComments": "Bình luận và thẻ",
+        "tagCommandDescription_one": "Xem {{count}} bài có thẻ này trong Khoảnh khắc của sổ ghi nhanh",
+        "tagCommandDescription_other": "Xem {{count}} bài có thẻ này trong Khoảnh khắc của sổ ghi nhanh",
+        "transferLabel": "Khoảnh khắc (bình luận và thẻ của bài hát)",
+        "transferHint": "Xuất thành một tệp rồi nhập trên thiết bị khác. Khi nhập chỉ thêm những gì còn thiếu; bình luận và thẻ hiện có giữ nguyên. Tệp xuất từ mod Music Notes cũng dùng được.",
+        "exportFile": "Xuất tệp",
+        "importFile": "Nhập tệp…",
+        "exporting": "Đang xuất…",
+        "importing": "Đang nhập…",
+        "exportDone_one": "Đã xuất khoảnh khắc của {{count}} bài",
+        "exportDone_other": "Đã xuất khoảnh khắc của {{count}} bài",
+        "exportDoneSkipped_one": "Đã xuất khoảnh khắc của {{count}} bài; {{skipped}} bài không được ghi (bài cục bộ không còn trong thư viện, hoặc bài từ nguồn không xác định)",
+        "exportDoneSkipped_other": "Đã xuất khoảnh khắc của {{count}} bài; {{skipped}} bài không được ghi (bài cục bộ không còn trong thư viện, hoặc bài từ nguồn không xác định)",
+        "exportEmpty": "Chưa có khoảnh khắc nào để xuất",
+        "exportFailed": "Xuất thất bại: không đọc được dữ liệu khoảnh khắc",
+        "importModLabel": "Nhập từ mod Music Notes",
+        "importModHint_one": "Mod trên thiết bị này có ghi chú cho {{count}} bài. Ghi chú thành bình luận, dấu mốc thành bình luận có thời điểm, thẻ được giữ nguyên; chỉ thêm những gì còn thiếu.",
+        "importModHint_other": "Mod trên thiết bị này có ghi chú cho {{count}} bài. Ghi chú thành bình luận, dấu mốc thành bình luận có thời điểm, thẻ được giữ nguyên; chỉ thêm những gì còn thiếu.",
+        "importModButton": "Nhập",
+        "importConfirmTitle": "Nhập khoảnh khắc",
+        "importConfirmBody": "Bài hát: {{songs}} · Bình luận: {{comments}} · Thẻ: {{tags}}. Những gì đã có sẽ không thêm lại.",
+        "importConfirmUnmatched_one": "{{count}} bài cục bộ không có trong thư viện và sẽ không được nhập: {{titles}}",
+        "importConfirmUnmatched_other": "{{count}} bài cục bộ không có trong thư viện và sẽ không được nhập: {{titles}}",
+        "importConfirmInvalid_one": "{{count}} bản ghi không đọc được và đã bỏ qua.",
+        "importConfirmInvalid_other": "{{count}} bản ghi không đọc được và đã bỏ qua.",
+        "importConfirmLookup": "Mod chỉ lưu tên của bài trực tuyến, nên khi nhập sẽ tra thông tin từ từng nguồn. Việc này có thể mất một lúc.",
+        "importEmpty": "Không có bài nào để nhập",
+        "importDone": "Đã nhập: {{added}} bài mới, {{merged}} bài được bổ sung, {{comments}} bình luận, {{tags}} thẻ mới",
+        "importDoneOverLimit": "Đã nhập: {{added}} bài mới, {{merged}} bài được bổ sung, {{comments}} bình luận, {{tags}} thẻ mới; {{over}} mục vượt giới hạn nên không thêm",
+        "importNothing": "Không có gì mới để thêm: mọi thứ đã có sẵn",
+        "importFailed": "Nhập thất bại; không có gì thay đổi",
+        "fileErrorNotJson": "Đây không phải tệp JSON",
+        "fileErrorUnknownFormat": "Không nhận ra tệp: không phải tệp khoảnh khắc của Folia, cũng không phải tệp xuất của Music Notes",
+        "fileErrorNewerVersion": "Tệp này do Folia mới hơn ghi. Hãy cập nhật Folia trước",
+        "fileErrorDamaged": "Tệp bị hỏng, không đọc được",
+        "fileErrorTooLarge": "Tệp quá lớn",
+        "fileErrorUnreadable": "Không đọc được tệp",
+        "modHint_one": "Mod Music Notes có ghi chú cho {{count}} bài, có thể nhập vào đây.",
+        "modHint_other": "Mod Music Notes có ghi chú cho {{count}} bài, có thể nhập vào đây.",
+        "modHintImport": "Nhập",
+        "modHintDismiss": "Không hiện lại",
+        "exportTooLarge": "Quá nhiều khoảnh khắc để đọc lại từ một tệp nên không xuất",
+        "importModUnreadable": "Không đọc được dữ liệu của mod Music Notes",
+        "fileErrorModNewerVersion": "Tệp này từ phiên bản mới hơn của mod Music Notes, phiên bản Folia này chưa đọc được",
+        "saveFailed": "Chưa lưu được bình luận (bộ nhớ cục bộ không dùng được hoặc đã đầy)"
+    },
+    "foliaTransfer": {
+        "playViaPartlyFailedNote": "Chưa hỏi được {{source}} về {{count}} bài (hết thời gian hoặc lỗi); các bài này giữ nguyên.",
+        "savedViaPartly": "Đã lưu thành danh sách phát Folia “{{name}}”: {{count}} bài, {{swapped}} bài nay phát qua {{source}}, {{kept}} bài giữ nguồn gốc ({{failed}} bài trong đó chưa hỏi được)",
+        "noPlaylistCreated": "Không có danh sách phát nào được tạo.",
+        "nothingSavable": "Không bài nào trong {{count}} bài ở đây có thể đưa vào danh sách phát",
+        "saved_one": "Đã lưu thành playlist Folia “{{name}}” ({{count}} bài)",
+        "refreshedNoNewDetached": "“{{name}}” không có bài mới; {{detached}} bài không còn trong bản gốc vẫn được giữ",
+        "refreshedAddedDetached": "Đã cập nhật “{{name}}”: thêm {{count}} bài; {{detached}} bài không còn trong bản gốc vẫn được giữ",
+        "playViaRetryNote": "Lần cập nhật từ bản gốc tiếp theo sẽ thử lại.",
+        "savedNotAsked": "Đã lưu thành playlist Folia “{{name}}”: {{count}} bài, tất cả giữ nguồn gốc — không hỏi được {{source}} ({{reason}})",
+        "savedVia": "Đã lưu thành playlist Folia “{{name}}”: {{count}} bài, {{swapped}} bài nay phát qua {{source}}, {{kept}} bài giữ nguồn gốc",
+        "saveAction": "Lưu thành danh sách phát Folia",
+        "refreshAction": "Cập nhật từ bản gốc",
+        "saveTitle": "Lưu thành danh sách phát Folia",
+        "refreshTitle": "Cập nhật từ bản gốc",
+        "saveConfirm": "Lưu",
+        "refreshConfirm": "Cập nhật",
+        "fileOriginNotice": "Nguồn gốc của danh sách phát này được ghi trong tệp đã nhập; Folia chưa kiểm tra. Cập nhật sẽ đọc danh sách phát “{{name}}” (ID: {{id}}) từ {{source}} và thêm các bài mới. Bạn chỉ được hỏi lần này.",
+        "fileOriginConfirm": "Xác nhận và cập nhật",
+        "nameLabel": "Tên danh sách phát",
+        "playViaLabel": "Phát qua",
+        "playViaKeep": "Giữ nguồn gốc ({{source}})",
+        "playViaTarget": "Phát qua {{source}}",
+        "playViaHint": "Chỉ đổi những bài có bản tương ứng chính xác; số còn lại giữ nguồn gốc.",
+        "refreshHint": "Bài mới trong bản gốc sẽ được thêm vào. Bài không còn ở đó và bài bạn tự thêm vẫn nằm trong danh sách phát này.",
+        "fromPlaylist": "Từ danh sách phát “{{name}}” của {{source}}",
+        "fromAlbum": "Từ album “{{name}}” của {{source}}",
+        "savedAt": "đã lưu {{time}}",
+        "refreshedAt": "cập nhật lần cuối {{time}}",
+        "playedVia": "do {{source}} phát",
+        "targetNotRegistered": "chưa được cài hoặc chưa bật",
+        "targetSwitchedOff": "đã tắt",
+        "targetNotConfigured": "chưa thiết lập xong: hãy hoàn tất trong Cài đặt → Nguồn trước",
+        "targetUnsupported": "không thể đối chiếu bài hát của nguồn này",
+        "targetFailed": "hết thời gian hoặc lỗi",
+        "playViaNotAsked": "Không hỏi được {{source}} ({{reason}}).",
+        "saved": "Đã lưu thành danh sách phát Folia “{{name}}” ({{count}} bài)",
+        "savedNothing": "Không có bài hát nào để lưu",
+        "duplicatesNote": "{{count}} bài lặp trong bản gốc chỉ được lưu một lần.",
+        "originEmpty": "Bản gốc trả về rỗng; “{{name}}” được giữ nguyên",
+        "refreshedAdded": "Đã cập nhật “{{name}}”: thêm {{count}} bài",
+        "refreshedNoNew": "“{{name}}” không có bài mới từ bản gốc",
+        "swappedNote": "{{count}} bài nay do {{source}} phát.",
+        "originSourceMissing": "{{source}} chưa được cài hoặc chưa bật nên không thể đọc bản gốc",
+        "originSourceOff": "{{source}} đã bị tắt nên không thể đọc bản gốc",
+        "originReadFailed": "Không thể đọc bản gốc từ {{source}}",
+        "originReadFailedNote": "Có thể bạn chưa đăng nhập, hoặc bản gốc không còn tồn tại. Không có gì bị thay đổi.",
+        "nothingWritten": "Không có gì bị thay đổi.",
+        "failed": "Không thể hoàn tất",
+        "reading": "Đang đọc bản gốc từ {{source}}…",
+        "readingProgress": "Đang đọc bản gốc… {{loaded}} / {{total}} bài",
+        "readingCount": "Đang đọc bản gốc… {{loaded}} bài",
+        "asking": "Đang hỏi {{source}} về bài hát tương ứng… (tối đa khoảng một phút)",
+        "writing": "Đang lưu…",
+        "swappedFrom": "Vốn là bài hát của {{source}}; nay phát từ nguồn khác",
+        "swappedFromUnknown": "Đã đổi từ nguồn khác khi lưu danh sách phát này"
+    },
+    "foliaPlaylistFile": {
+        "exportTitle": "Xuất danh sách phát",
+        "exportDescription": "\"{{name}}\" · tổng cộng {{count}} bài",
+        "formatLabel": "Định dạng lưu",
+        "formatJson": "Tệp danh sách phát Folia (JSON)",
+        "formatJsonNote": "Đầy đủ: cả {{count}} bài, gồm bài của mọi nguồn, thời điểm thêm và nơi danh sách xuất phát. Folia có thể đọc lại.",
+        "formatJsonNoteSkips": "Ghi {{count}} bài, gồm bài của mọi nguồn, thời điểm thêm và nơi danh sách xuất phát. Còn {{skipped}} bài không có tệp trong thư viện nên không ghi được.",
+        "formatM3u": "Danh sách phát M3U8",
+        "formatM3uNoteAll": "Chỉ chứa được tệp cục bộ: cả {{count}} bài cục bộ đều được ghi. Trình phát khác cũng mở được.",
+        "formatM3uNoteSkips": "Chỉ chứa được tệp cục bộ: ghi {{count}} bài cục bộ và bỏ {{skipped}} bài còn lại vì không phải tệp cục bộ.",
+        "formatM3uNoteNone": "Danh sách phát này không có tệp cục bộ nào, nên tệp M3U8 sẽ trống.",
+        "exportConfirm": "Xuất",
+        "exportSkippedNote": "{{count}} bài không có tệp trong thư viện nên không được xuất.",
+        "exportFailed": "Xuất danh sách phát thất bại.",
+        "importTitle": "Nhập danh sách phát",
+        "reading": "Đang đọc tệp…",
+        "writing": "Đang ghi danh sách phát…",
+        "close": "Đóng",
+        "untitled": "Danh sách phát đã nhập",
+        "detectedJson": "Định dạng: tệp danh sách phát Folia (JSON)",
+        "detectedM3u": "Định dạng: danh sách phát M3U / M3U8 (chỉ tệp cục bộ)",
+        "nameLabel": "Tên danh sách phát",
+        "summary": "Tệp có {{total}} bài; sẽ nhập {{count}} bài",
+        "songCount": "{{count}} bài",
+        "localMatched": "tìm thấy {{matched}} bài trong thư viện",
+        "unavailableNote": "Nguồn của {{count}} bài hiện không dùng được trên thiết bị này. Chúng vẫn được nhập và sẽ phát được khi nguồn dùng được.",
+        "localUnmatched": "{{count}} bài cục bộ không có tệp tương ứng trong thư viện và sẽ không được nhập.",
+        "localUnmatchedNamed": "{{count}} bài cục bộ không có tệp tương ứng trong thư viện và sẽ không được nhập: {{titles}}",
+        "duplicateNote": "{{count}} bài xuất hiện nhiều lần trong tệp; mỗi bài chỉ giữ một mục.",
+        "invalidNote": "{{count}} mục trong tệp không đọc được và đã bị bỏ qua.",
+        "mismatchedIdNote": "{{count}} mục trực tuyến trong tệp có id không khớp với nguồn của nó (bài hiển thị có thể không phải bài sẽ phát) và không được nhập.",
+        "m3uSummary": "Tệp có {{total}} đường dẫn; {{count}} đường dẫn khớp với bài trong thư viện",
+        "m3uSkipped": "{{count}} đường dẫn không khớp, hoặc khớp nhiều hơn một bài, và sẽ không được nhập.",
+        "nothingToImport": "Không có gì để nhập.",
+        "nothingWritten": "Chưa ghi gì cả.",
+        "favoriteLabel": "Đây là \"Bài hát đã thích\" đã xuất",
+        "existingLabel": "Đã có một danh sách phát cùng tên",
+        "asNew": "Tạo danh sách phát mới",
+        "asNewNote": "Hai danh sách phát sẽ trùng tên.",
+        "mergeInto": "Thêm vào \"{{name}}\"",
+        "mergeNote": "Bài đã có sẵn không được thêm lần nữa; bài mới nằm ở cuối.",
+        "importConfirm": "Nhập",
+        "imported": "Đã nhập danh sách phát \"{{name}}\": tổng cộng {{count}} bài",
+        "errorNotJson": "JSON trong tệp này không đầy đủ hoặc bị hỏng nên không đọc được.",
+        "errorNotFoliaPlaylist": "Đây là tệp JSON nhưng không phải tệp danh sách phát Folia.",
+        "errorNewerVersion": "Tệp danh sách phát này do phiên bản Folia mới hơn xuất ra, phiên bản này không đọc được. Hãy cập nhật Folia trước.",
+        "errorDamaged": "Tệp danh sách phát Folia này không đầy đủ hoặc bị hỏng.",
+        "errorTooLarge": "Tệp quá lớn, hoặc chứa hơn {{max}} bài.",
+        "errorUnknownFormat": "Tệp này không phải tệp danh sách phát Folia (JSON) cũng không phải danh sách phát M3U / M3U8.",
+        "errorUnreadable": "Không đọc được tệp này."
+    },
+    "foliaPlaylistOrder": {
+        "changed": "Các danh sách đã thay đổi. Hãy mở lại trình chỉnh sửa để tải thứ tự mới nhất.",
+        "sortNotice": "Xếp tất cả {{count}} danh sách (kể cả đang giữ) theo tên từ A đến Z? Không thể hoàn tác sau khi lưu.",
+        "sortTitle": "Sắp xếp mọi danh sách theo tên?",
+        "sort": "Sắp xếp theo tên",
+        "selectedCount": "Đã chọn {{count}}",
+        "finishStaging": "Hãy chèn lại các danh sách đang giữ trước khi lưu.",
+        "listEmpty": "Mọi danh sách đang được giữ. Hãy chèn lại.",
+        "stageHint": "Đặt các danh sách đã chọn vào đây, rồi chèn lại theo nhóm.",
+        "insertHint": "Kéo cả nhóm vào giữa hai danh sách, hoặc dùng nút chèn ở cuối hàng.",
+        "insertBefore": "Chèn các danh sách đang giữ trước “{{title}}”",
+        "dragCount": "Di chuyển {{count}} danh sách",
+        "dragSong": "Kéo danh sách này hoặc các danh sách đã chọn",
+        "songCount": "{{count}} danh sách",
+        "list": "Thứ tự danh sách phát",
+        "edit": "Sắp xếp danh sách phát"
+    },
+    "foliaPlaylist": {
+        "rejectedNote": "{{count}} bài không thêm được",
+        "clearScratchpad": "Xóa sổ ghi nhanh",
+        "noneAdded": "Không bài nào có thể đưa vào danh sách phát",
+        "allDuplicates": "Đã có trong “{{name}}” ({{duplicates}})",
+        "addedSome": "Đã thêm {{added}} bài vào “{{name}}”; {{duplicates}} bài đã có sẵn",
+        "added": "Đã thêm {{added}} bài vào “{{name}}”",
+        "created": "Đã tạo “{{name}}”",
+        "navidromeUnconfigured": "Chưa thiết lập Navidrome",
+        "localMissing": "Tệp không có trong thư viện",
+        "sourceMissing": "Nguồn chưa được cài",
+        "sourceOff": "Nguồn đã tắt"
+    },
+    "localPlaylistOrder": {
+        "edit": "Sắp xếp lại bài hát",
+        "list": "Thứ tự bài hát",
+        "songCount_one": "{{count}} bài hát",
+        "songCount_other": "{{count}} bài hát",
+        "dragSong": "Kéo để di chuyển bài hát này hoặc các bài hát đã chọn",
+        "dragCount": "Di chuyển {{count}}",
+        "insertBefore": "Chèn nhóm bài hát tạm giữ trước {{title}}",
+        "insertStart": "Chèn vào đầu",
+        "insertEnd": "Chèn vào cuối",
+        "stageTitle": "Khu tạm giữ",
+        "dragGroup": "Kéo cả nhóm vào danh sách",
+        "insertHint": "Kéo cả nhóm vào giữa hai bài hát hoặc dùng nút chèn ở cuối dòng.",
+        "stageHint": "Đưa các bài hát đã chọn vào đây, rồi chèn cả nhóm vào vị trí mong muốn.",
+        "listEmpty": "Tất cả bài hát đang tạm giữ. Hãy chèn chúng trở lại.",
+        "finishStaging": "Chèn lại các bài hát đang tạm giữ vào danh sách trước khi lưu.",
+        "unsaved": "Đã đổi thứ tự, chưa lưu",
+        "selectAll": "Chọn tất cả",
+        "selectedCount": "Đã chọn {{count}}",
+        "stageSelected": "Tạm giữ",
+        "sort": "Sắp xếp theo tên",
+        "sortTitle": "Sắp xếp toàn bộ danh sách phát theo tên bài hát?",
+        "sortNotice": "Sắp xếp toàn bộ {{count}} bài hát, kể cả các bài đang tạm giữ, theo tên từ A đến Z? Sau khi lưu sẽ không thể hoàn tác.",
+        "undo": "Hoàn tác",
+        "redo": "Làm lại",
+        "changed": "Danh sách phát đã thay đổi. Hãy mở lại trình chỉnh sửa để tải thứ tự mới nhất.",
+        "failed": "Không thể lưu thứ tự. Hãy thử lại.",
+        "saving": "Đang lưu…"
+    },
+    "sourcesSettings": {
+        "groupList": "Nguồn",
+        "groupNotices": "Tiếp quản và thay thế",
+        "groupInstall": "Cài đặt",
+        "groupOther": "Nguồn khác",
+        "searchStates": "Bật, chỉ để khớp, tắt",
+        "listFoot": "Nguồn đã tắt không có trong bộ chuyển, cửa sổ đăng nhập, tìm kiếm và nguồn lời bài hát; bài hát của nó vẫn ở trong hàng đợi và danh sách phát, và trở lại khi bật lại. \"Chỉ để khớp\" chỉ tìm lời và thông tin cho bài hát cục bộ, như chưa đăng nhập. Cục tẩy là xóa dữ liệu: đăng xuất và xóa bộ nhớ đệm cùng dữ liệu mod, có hỏi trước; tắt thì không xóa dữ liệu.",
+        "empty": "Không đọc được nguồn nào.",
+        "stateEnabled": "Bật",
+        "stateMatching": "Chỉ để khớp",
+        "stateDisabled": "Tắt",
+        "matchOnlyUnknown": "Chưa từng chạy trên máy này: hãy bật một lần để biết nó có thể chỉ dùng để khớp không",
+        "tierHost": "Có sẵn trong ứng dụng (chưa thành mod)",
+        "tierBuiltin": "Mod tích hợp",
+        "tierOverride": "Bản thay thế",
+        "tierUser": "Mod bên thứ ba",
+        "tierTakeover": "Mod tiếp quản",
+        "runHost": "Phần trong tiến trình chính vẫn chạy như thường",
+        "runHostHidden": "Chỉ ẩn trong giao diện; phần trong tiến trình chính vẫn chạy như thường",
+        "run_starting": "Đang khởi động",
+        "run_stopped": "Không chạy",
+        "run_mod-off": "Mod của nó đang tắt ở trang Mod; mục này tạm chưa có tác dụng",
+        "runFailed": "Không khởi động được: {{error}}",
+        "usage": "Dữ liệu {{data}} · bộ nhớ đệm {{cache}}",
+        "hostNote": "Nền tảng này chưa thành mod nguồn; ứng dụng tự đăng ký nó. Tắt nó hoặc chỉ giữ để khớp chỉ thay đổi chỗ nó xuất hiện: phần của nó trong tiến trình chính không bị ảnh hưởng và vẫn chạy như thường. Xóa dữ liệu chỉ có khi nó thành mod; muốn xóa đăng nhập bây giờ, hãy bật lại trước rồi đăng xuất trong cửa sổ đăng nhập.",
+        "selfSignedNote": "Khi kết nối tới máy chủ do bạn tự nhập (ví dụ NAS ở nhà), nguồn này chấp nhận chứng chỉ tự ký của máy chủ đó.",
+        "clearData": "Xóa dữ liệu",
+        "clearDataTip": "Xóa dữ liệu của {{name}}…",
+        "clearDone": "Đã xóa dữ liệu của {{name}}; lần chạy tới nó ở trạng thái chưa đăng nhập.",
+        "clearPartial": "Dữ liệu của {{name}} chỉ được xóa một phần; phần còn lại có trong nhật ký chạy.",
+        "clearFailed": "Dữ liệu của {{name}} chưa được xóa: {{reason}}",
+        "externalMissing": "{{name}} · chưa cài",
+        "externalInstall": "Cài mod được đề xuất",
+        "externalInstalling": "Đang cài…",
+        "externalFindMods": "Tìm mod nguồn nhạc trong chợ mod",
+        "externalInstalledOff": "Mod được đề xuất cho {{name}} đã được cài nhưng chưa bật; có thể bật nó ở trang Quản lý Mod.",
+        "switchFailed": "{{name}} chưa được chuyển: {{reason}}",
+        "noticeActionFailed": "\"{{name}}\" chưa được đổi: {{reason}}",
+        "actionAssignClaim": "Để nó tiếp quản…",
+        "actionConfirmOverride": "Xác nhận thay thế…",
+        "notice_claim-unconfirmed": "\"{{mod}}\" muốn tiếp quản {{source}} nhưng bạn chưa xác nhận, nên nó đang chạy dưới tên riêng. Sau khi xác nhận, nó dùng đăng nhập bạn đã có trên nền tảng đó.",
+        "notice_claim-taken": "\"{{mod}}\" cũng muốn tiếp quản {{source}}, nhưng {{source}} hiện do \"{{other}}\" giữ, nên nó không được tải.",
+        "notice_claim-signature-invalid": "Tệp của \"{{mod}}\" đã thay đổi sau khi ký, nên nó không thể tiếp quản nguồn khác và chỉ chạy dưới tên riêng.",
+        "notice_claim-unknown-source": "{{source}} mà \"{{mod}}\" muốn tiếp quản không có trong bảng tin cậy của các nguồn tích hợp; không thể tiếp quản.",
+        "notice_claim-outside-row": "Dữ liệu cũ mà \"{{mod}}\" muốn tiếp quản vượt quá những gì {{source}} có; không thể tiếp quản.",
+        "notice_claim-not-official": "{{source}} mà \"{{mod}}\" muốn tiếp quản không còn được tích hợp: chỉ bản lưu trữ có chữ ký chính thức mới được tiếp quản và dùng thông tin đăng nhập cũ, nên \"{{mod}}\" chạy dưới tên riêng của nó.",
+        "notice_override-unconfirmed": "Thư mục mod có v{{version}} của \"{{mod}}\" (ký chính thức, mới hơn bản tích hợp); sau khi xác nhận nó sẽ thay bản tích hợp.",
+        "notice_override-not-verified": "v{{version}} của \"{{mod}}\" trong thư mục mod không qua kiểm tra chữ ký chính thức; vẫn dùng bản tích hợp.",
+        "notice_override-not-newer": "v{{version}} của \"{{mod}}\" trong thư mục mod không mới hơn bản tích hợp; vẫn dùng bản tích hợp.",
+        "notice_override-host-range": "v{{version}} của \"{{mod}}\" trong thư mục mod cần phiên bản Folia khác; vẫn dùng bản tích hợp.",
+        "notice_override-superseded": "v{{version}} của \"{{mod}}\" không được tải: bản tích hợp đã được thay bằng \"{{other}}\".",
+        "notice_bundled-source-missing": "Bản cài đặt cho biết có {{source}}, nhưng thiếu bản tích hợp của nó; bản cài có thể bị hỏng, hãy cài lại Folia. Vì vậy \"{{mod}}\" không được tải.",
+        "notice_shadowed": "\"{{mod}}\" tích hợp hiện được thay bằng \"{{other}}\".",
+        "notice_override-running": "\"{{mod}}\" đang chạy v{{version}} từ thư mục mod thay cho bản tích hợp.",
+        "installLabel": "Cài mod nguồn",
+        "installHint": "Mod nguồn đã cài được quản lý cùng các mod khác; bạn cũng có thể thả tệp zip vào danh sách mod.",
+        "installZipLabel": "Cài mod nguồn từ tệp zip",
+        "installZipHint": "Khi mod cộng đồng đang tắt, chỉ cài được mod nguồn có chữ ký chính thức.",
+        "installZipButton": "Chọn tệp zip",
+        "installButton": "Mở Mod",
+        "navidromeLabel": "Navidrome",
+        "navidromeHint": "Máy chủ nhạc do bạn tự dựng, không phải mod nguồn. Hãy kết nối trong Cài đặt → Kết nối & Tích hợp.",
+        "navidromeButton": "Kết nối",
+        "openFromLyrics": "Mở trong Nguồn",
+        "groupFallback": "Dự phòng ẩn danh",
+        "fallbackToggle": "Dự phòng lời bài hát và thông tin ẩn danh",
+        "fallbackHint": "Khi một nền tảng chưa được cài hoặc chưa sẵn sàng, lấy lời bài hát, thông tin bài hát và điệp khúc một cách ẩn danh từ giao diện web của nền tảng; dữ liệu gửi đi là tên bài hát, nghệ sĩ, thời lượng và ID bài hát trên nền tảng",
+        "fallbackStatus_source": "Do nguồn cung cấp",
+        "fallbackStatus_fallback": "Đang dùng dự phòng",
+        "fallbackStatus_switched-off": "Bạn đã tắt nền tảng này",
+        "fallbackStatus_paused": "Tạm dừng đến {{time}} (bị giới hạn tần suất hoặc không kết nối được)",
+        "fallbackStatus_not-in-build": "Bản này không kèm",
+        "fallbackStatus_waiting": "Chưa bắt đầu (đang chờ các nguồn khởi động và hoàn tất thiết lập ban đầu)",
+        "errors": {
+            "source-cannot-match-only": "Nguồn này không thể chỉ dùng để khớp",
+            "source-not-found": "Không tìm thấy nguồn",
+            "source-not-a-mod": "Nó chưa thành mod nguồn nên chưa thể xóa dữ liệu ở đây",
+            "no-electron-bridge": "Chỉ ứng dụng máy tính làm được",
+            "mod-content-unverifiable": "Không đọc được tệp của mod",
+            "claim-signature-invalid": "Chữ ký không khớp với tệp",
+            "claim-not-official": "chỉ bản lưu trữ có chữ ký chính thức mới được tiếp quản",
+            "mod-does-not-claim": "Mod này không khai báo tiếp quản nó",
+            "source-is-carried": "Bản cài có sẵn nguồn này; mod khác không thể tiếp quản",
+            "mod-system-disabled": "Hệ thống mod đang tắt nên chưa thể xóa lúc này",
+            "unknown": "Không rõ lý do"
+        }
+    },
+    "sourcesOnboarding": {
+        "title": "Bạn nghe nhạc trên những nền tảng nào?",
+        "description": "Đánh dấu các nền tảng bạn dùng. Nền tảng không đánh dấu sẽ bị ẩn, và nền tảng đã tắt không chạy nền; không chọn nền tảng nào thì nhạc cục bộ vẫn phát.",
+        "nameSeparator": ", ",
+        "noticeSeparator": ": ",
+        "matchingNote_one": "{{names}} vẫn chạy nền dù không đánh dấu, chỉ để tìm lời bài hát và thông tin cho bài hát cục bộ.",
+        "matchingNote_other": "{{names}} vẫn chạy nền dù không đánh dấu, chỉ để tìm lời bài hát và thông tin cho bài hát cục bộ.",
+        "settingsHint": "Có thể đổi sau tại Tùy chọn → Nguồn.",
+        "navidromeNote": "Navidrome là máy chủ nhạc do bạn tự dựng. Nó không có trong danh sách này; hãy kết nối trong Cài đặt.",
+        "navidromeButton": "Kết nối trong Cài đặt",
+        "externalTag": "Mod bên thứ ba",
+        "moreSources": "Xem thêm mod nguồn nhạc"
+    },
+    "localFolderAccess": {
+        "title": "Chọn lại thư mục cục bộ",
+        "description": "Một thay đổi bảo mật trong bản cập nhật này đã vô hiệu quyền truy cập thư mục mà các phiên bản cũ đã lưu, nên tạm thời không phát được bài hát trong các thư mục dưới đây. Hãy chọn lại từng thư mục, đúng thư mục như trước, để khôi phục; danh sách phát, lời bài hát đã khớp và ghi chú đều được giữ nguyên.",
+        "songCount_one": "{{count}} bài hát",
+        "songCount_other": "{{count}} bài hát",
+        "pick": "Chọn lại",
+        "result": {
+            "restored": "Đã khôi phục",
+            "scanning": "Đang xử lý…",
+            "mismatch": "Thư mục đó không chứa các bài hát này. Hãy chọn thư mục gốc",
+            "failed": "Không khôi phục được. Hãy thử lại",
+            "retry": "Hãy bấm \"Chọn lại\" thêm một lần"
+        },
+        "laterHint": "Trang này chỉ hiện một lần. Sau này, bấm \"Nhập lại\" trên thư mục cục bộ để chọn lại.",
+        "later": "Để sau",
+        "done": "Xong",
+        "mismatch": "Không tìm thấy bài hát của \"{{folder}}\" trong thư mục đã chọn. Hãy chọn thư mục gốc.",
+        "clickAgain": "Bấm thêm một lần để chọn thư mục của \"{{folder}}\"."
+    },
+    "externalSources": {
+        "sourceNames": {
+            "netease": "NetEase Cloud Music"
+        },
+        "title": "Folia không còn tích hợp {{name}}",
+        "description": "Từ phiên bản này Folia không còn đi kèm {{name}}. Tiếp theo:",
+        "onboardingDescription": "{{name}} được chọn ở trang khởi đầu chưa được cài. Tiếp theo:",
+        "removeTitle": "Gỡ {{name}}",
+        "removeBody": "Không dùng {{name}} nữa và xóa phiên đăng nhập cùng dữ liệu nó để lại trên máy này. Các bài của nó trong danh sách phát, hàng đợi và sổ ghi nhanh vẫn được giữ.",
+        "removeAction": "Xóa và gỡ",
+        "removing": "Đang xóa…",
+        "removeFailed": "Chưa xóa được: {{reason}}",
+        "removedToast": "Đã xóa phiên đăng nhập và dữ liệu {{name}} để lại trên máy này",
+        "removedPartlyToast": "Dữ liệu của {{name}} mới chỉ xóa được một phần; phần còn lại được ghi trong nhật ký chạy.",
+        "installTitle": "Tải mod được đề xuất",
+        "thirdPartyTag": "Mod bên thứ ba",
+        "installAction": "Tải và bật",
+        "installing": "Đang cài…",
+        "installFailed": "Chưa cài được: {{reason}}",
+        "notListed": "Danh mục của chợ mod chưa có mod này. Hãy thử lại sau, hoặc mở chợ mod để xem các mod nguồn nhạc khác.",
+        "marketTitle": "Tìm thêm trong chợ mod",
+        "marketBody": "Xem các mod nguồn nhạc khác.",
+        "marketAction": "Mở chợ mod",
+        "close": "Đã hiểu",
+        "laterHint": "Sau này cũng có thể cài trong Cài đặt → Nguồn.",
+        "askAgainHint": "Nếu đóng bây giờ, bạn sẽ được nhắc lại ở lần mở sau.",
+        "closeWhileInstallingHint": "Có thể đóng cửa sổ này: việc cài đặt vẫn tiếp tục ở chế độ nền, và bạn sẽ được báo kết quả.",
+        "downloading": "Đang tải mod được đề xuất cho {{name}}…",
+        "installedToast": "Mod được đề xuất cho {{name}} đã được cài và bật",
+        "installFailedToast": "Không cài được mod được đề xuất cho {{name}}: {{reason}}"
+    },
+    "qishuiRetired": {
+        "title": "Qishui Music tích hợp đã bị gỡ bỏ",
+        "description": "Thư viện bên thứ ba mà nguồn Qishui Music dựa vào đã bị tác giả xóa và chúng tôi không thể duy trì nguồn này nữa, nên phiên bản này gỡ bỏ nguồn Qishui Music tích hợp. Các bài Qishui trong danh sách phát, hàng đợi và sổ ghi nhanh vẫn được giữ lại. Tiếp theo:",
+        "keepTitle": "Giữ Qishui cũ (không còn được duy trì)",
+        "keepBody": "Cài bản lưu trữ Qishui có chữ ký chính thức từ kho mod; bản này dùng tiếp thông tin đăng nhập Qishui đã lưu trên máy. Bản lưu trữ đã sửa lỗi gần đây khiến không bài nào phát được. Đây là lần cập nhật cuối cùng: nếu Qishui lại thay đổi dịch vụ và bản này hỏng, sẽ không được sửa nữa.",
+        "keepAction": "Cài và bật",
+        "keepInstalling": "Đang cài từ kho mod…",
+        "keepFailed": "Chưa cài được bản lưu trữ: {{reason}}. Thông tin đăng nhập Qishui trên máy này được giữ lại; lần khởi động Folia sau bạn sẽ được hỏi lại.",
+        "smtcTitle": "Cài mod SMTC Bridge",
+        "smtcBody": "Mod cộng đồng, chỉ dành cho Windows. Tiếp tục phát trong ứng dụng Qishui Music chính thức; Folia đọc bài đang phát từ phiên phương tiện của hệ thống và hiển thị lời bài hát trong Chế độ Sân khấu.",
+        "smtcAction": "Xem trong kho mod",
+        "awesomeTitle": "Tìm mod nguồn trong Awesome-Folia",
+        "awesomeBody": "Mục Awesome-Folia trong kho mod liệt kê các mod nguồn do tác giả bên thứ ba duy trì. Hãy tự khám phá.",
+        "awesomeAction": "Mở Awesome-Folia",
+        "signedOutHint": "Nếu không giữ bản cũ, thông tin đăng nhập Qishui trên máy này sẽ bị xóa.",
+        "close": "Đã hiểu"
+    },
+    "localLibrarySettings": {
+        "folderReadDenied": "Không có quyền đọc \"{{folder}}\"",
+        "folderMatch": {
+            "filled": "Đã bổ sung",
+            "nothingToFill": "Không cần bổ sung: tệp đã đủ",
+            "nothingNew": "Đã tìm thấy nhưng không có gì để bổ sung",
+            "notFound": "Không tìm thấy",
+            "failed": "Thất bại",
+            "coverFailed": "tải ảnh bìa thất bại",
+            "skipped": "Đã bỏ qua, lần này không bổ sung gì",
+            "passedOver": "Đã bỏ qua: nhạc không lời, đã khớp thủ công hoặc đặt không tự động khớp",
+            "notReady": "Chưa đọc xong thẻ của tệp; hãy thử lại sau",
+            "switchesOff": "Các công tắc bổ sung trực tuyến cho tên, nghệ sĩ, album và ảnh bìa đều tắt nên không khớp gì.",
+            "noSource": "Hiện không có nguồn nào khớp được bài hát nội bộ nên không khớp gì.",
+            "openSettings": "Mở cài đặt thư viện nội bộ"
+        }
+    }
 } as const;

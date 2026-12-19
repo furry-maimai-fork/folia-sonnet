@@ -248,7 +248,12 @@ export default {
                 "v3": "夜色正好",
                 "v4": "晚安时间"
             }
-        }
+        },
+        "saveAllToPlaylist": "整本存成歌单…",
+        "tipOpenKey": "单击卡片",
+        "tipOpen": "看这首的评论",
+        "tipTagKey": "组头",
+        "tipTag": "整理标签"
     },
     "libraryBravais": {
         "suiteName": "Bravais 墙面",
@@ -302,7 +307,8 @@ export default {
             "album": "专辑",
             "artist": "歌手",
             "folder": "文件夹",
-            "feed": "电台"
+            "feed": "电台",
+            "tag": "标签"
         }
     },
     "wallTools": {
@@ -385,7 +391,8 @@ export default {
             "navidrome-random": "随机音乐",
             "navidrome-favorites": "收藏"
         },
-        "pageTools": "本页工具"
+        "pageTools": "本页工具",
+        "finiteWall": "有限墙模式"
     },
     "libraryRhine": {
         "rendererRhine": "莱茵生命",
@@ -503,7 +510,16 @@ export default {
         "noPlaylists": "没有可以加入的歌单",
         "actionFailed": "没有成功",
         "actionStale": "这一项已经不在原处，请再试一次",
-        "actionUnsupported": "这个集合不支持这个操作"
+        "actionUnsupported": "这个集合不支持这个操作",
+        "deleteMode": "移除歌曲",
+        "deleteModeTitle": "移除模式",
+        "deleteModeHint": "按 × 把歌移出这张歌单，文件和曲库不受影响",
+        "deleteModeCount": "已移出 {{count}} 首，退出移除模式时保存",
+        "deleteModeUndo": "撤销",
+        "deleteModeRedo": "重做",
+        "deleteModeDone": "完成",
+        "deleteModeRemoveItem": "把「{{title}}」移出歌单",
+        "deleteModeSaved": "已从歌单移出 {{count}} 首"
     },
     "libraryBravaisAccount": {
         "notSignedIn": "未登录",
@@ -659,7 +675,15 @@ export default {
         "themeSourceCover": "主题生成已切换为封面取色",
         "aiThemeUpdatedCustomPreferred": "AI 主题已更新，自定义主题仍为首选",
         "aiThemeGeneratedCustomPreferred": "AI 主题已生成，但当前仍优先使用自定义主题",
-        "metaphorReset": "隐喻参数已重置"
+        "metaphorReset": "隐喻参数已重置",
+        "progressBarChorusMarkerOn": "进度条已显示副歌标记",
+        "progressBarChorusMarkerOff": "进度条副歌标记已关闭",
+        "themeModOverride": "模组「{{mod}}」把自己的主题盖在了歌曲主题上",
+        "lyricFallbackOn": "已开启匿名歌词与信息保底",
+        "lyricFallbackOff": "已关闭匿名歌词与信息保底",
+        "visualizerSwitchedTitle": "歌词",
+        "tuneReset": "调谐参数已重置",
+        "themeTitle": "主题"
     },
     "status": {
         "playerChromeAlwaysHidden": "UI 将始终隐藏",
@@ -789,7 +813,11 @@ export default {
         "connecting": "连接中",
         "disconnected": "连接失败",
         "randomVisualizerModePerSongOn": "已开启每首歌随机歌词动画",
-        "randomVisualizerModePerSongOff": "已关闭每首歌随机歌词动画"
+        "randomVisualizerModePerSongOff": "已关闭每首歌随机歌词动画",
+        "accountLimited": "账号受限",
+        "songSourceMissingTag": "音源未启用",
+        "songSourceNotEnabled": "这首歌的音源没有启用，启用后才能播放",
+        "matchingLyrics": "正在匹配歌词..."
     },
     "commandPalette": {
         "placeholder": "输入命令或搜索内容...",
@@ -2347,11 +2375,196 @@ export default {
             "settings-toggle-shuffle-round-no-repeat": {
                 "title": "一轮不重复洗牌",
                 "description": "打开或关闭：洗牌时这一轮听过的歌排到后面，列表循环时整轮听完自动重洗"
+            },
+            "stem-mixer-toggle": {
+                "title": "分轨调音台",
+                "description": "开启或关闭实时四轨分离的调音台"
+            },
+            "stem-mixer-karaoke": {
+                "title": "分轨调音台：伴奏",
+                "description": "去掉正在放的歌里的人声"
+            },
+            "stem-mixer-vocals": {
+                "title": "分轨调音台：只听人声",
+                "description": "只留下正在放的歌里的人声"
+            },
+            "stem-mixer-reset": {
+                "title": "分轨调音台：原样",
+                "description": "四条音轨都回到 1.0×"
+            },
+            "settings-sources": {
+                "title": "音源设置",
+                "description": "打开在线音源：逐个启用、只用于匹配或停用"
+            },
+            "settings-alpha-video-export": {
+                "title": "透明视频导出",
+                "description": "选择透明视频导出用的 ffmpeg，查看它能写哪些透明格式"
+            },
+            "settings-ui-zoom": {
+                "title": "界面缩放设置",
+                "description": "跳到主窗口整体缩放的设置"
+            },
+            "ui-zoom-toggle": {
+                "title": "界面缩放",
+                "description": "开关主窗口按选定挡位整体缩放"
+            },
+            "ui-zoom-in": {
+                "title": "放大界面",
+                "description": "主窗口整体放大一挡"
+            },
+            "ui-zoom-out": {
+                "title": "缩小界面",
+                "description": "主窗口整体缩小一挡"
+            },
+            "desktop-toggle-community-mods": {
+                "title": "社区模组",
+                "description": "切换是否允许安装和运行官方音源模组以外的模组"
+            },
+            "home-folia": {
+                "title": "打开 Folia 歌单",
+                "description": "打开首页的 Folia 页签"
+            },
+            "grid-reorder-playlist": {
+                "title": "调整歌曲顺序",
+                "description": "编辑当前 Folia 歌单的歌曲顺序"
+            },
+            "grid-save-to-folia": {
+                "title": "存成 Folia 歌单",
+                "description": "把这张平台歌单或专辑存成 Folia 歌单，可以选择改由别的音源播放"
+            },
+            "grid-refresh-from-origin": {
+                "title": "从原歌单更新",
+                "description": "重新读一遍原歌单，把新增的歌加进这张 Folia 歌单"
+            },
+            "library-wall-home-finite-toggle": {
+                "title": "首页只用有限墙",
+                "description": "首页墙按顺序只排一遍、不循环重复，拖到尽头就停住"
+            },
+            "library-wall-collection-tilt-toggle": {
+                "title": "集合页倾斜",
+                "description": "开启或关闭歌单、专辑、歌手页墙面的倾斜"
+            },
+            "mods-market": {
+                "title": "打开模组市场",
+                "description": "浏览、安装和更新模组"
+            },
+            "mods-check-updates": {
+                "title": "检查模组更新",
+                "description": "重新读取模组市场，列出有更新的模组"
+            },
+            "song-notes-mark-moment": {
+                "title": "记下这个时刻",
+                "description": "在正在播的这首的当前位置留一道时间轴标记"
+            },
+            "song-notes-write": {
+                "title": "写评论",
+                "description": "打开速记簿的「时刻」页，给正在播的这首写评论"
+            },
+            "settings-toggle-progress-chorus-marker": {
+                "title": "进度条副歌标记",
+                "description": "切换进度条上标出副歌起点的细刻度，只在歌词来源给出副歌位置时显示"
+            },
+            "settings-all-settings": {
+                "title": "全部设置",
+                "description": "把全部可移植设置保存为一个文件，或导入一个"
+            },
+            "settings-local-library": {
+                "title": "本地曲库设置",
+                "description": "打开本地曲库设置：在线补全、本地歌词优先级、文件夹监视和忽略规则"
+            },
+            "settings-local-library-ignore": {
+                "title": "本地文件夹忽略规则",
+                "description": "查看和编辑已导入文件夹的 .foliaignore，把应用里忽略的子文件夹放回来"
+            },
+            "local-library-auto-match-lyrics-toggle": {
+                "title": "在线补全本地歌词",
+                "description": "开启或关闭：本地歌没有歌词时在线找"
+            },
+            "local-library-auto-match-title-toggle": {
+                "title": "在线补全本地歌名",
+                "description": "开启或关闭：用在线匹配补上文件里缺的歌名"
+            },
+            "local-library-auto-match-artists-toggle": {
+                "title": "在线补全本地歌手",
+                "description": "开启或关闭：用在线匹配补上文件里缺的歌手"
+            },
+            "local-library-auto-match-album-toggle": {
+                "title": "在线补全本地专辑",
+                "description": "开启或关闭：用在线匹配补上文件里缺的专辑"
+            },
+            "local-library-auto-match-cover-toggle": {
+                "title": "在线补全本地封面",
+                "description": "开启或关闭：没有自带封面的本地歌用在线封面"
+            },
+            "local-library-fill-missing": {
+                "title": "为缺失项匹配全部",
+                "description": "把缺歌名、歌手、专辑或封面（开关开着的）的本地歌都排进后台补全"
+            },
+            "local-library-restore-all": {
+                "title": "全部还原为文件元数据",
+                "description": "打开确认：把自动匹配改写的歌名、歌手、专辑和封面改回文件里的"
+            },
+            "settings-visualizer-background": {
+                "title": "背景设置",
+                "description": "打开背景设置页：背景类型和各背景的效果参数"
+            },
+            "lyric-fallback-toggle": {
+                "title": "匿名歌词与信息保底",
+                "description": "开启或关闭：没有装某个平台或平台没就绪时，匿名取歌词、歌曲信息和副歌"
+            },
+            "playback-edit-local-song-info": {
+                "title": "为当前歌曲匹配元数据",
+                "description": "打开当前本地歌曲的元数据匹配窗口，修改标题、歌手、专辑或封面"
+            },
+            "playback-restore-file-metadata": {
+                "title": "还原当前歌曲的元数据到文件",
+                "description": "把被自动匹配改掉的标题、歌手、专辑和封面换回文件里的；手动改过的不动"
+            },
+            "playback-match-lyrics": {
+                "title": "为当前歌曲匹配歌词",
+                "description": "打开当前歌曲的歌词匹配窗口，在各个歌词源里搜索并保存选中的一份"
+            },
+            "visualizer-tune": {
+                "title": "切换到可视化：调谐",
+                "description": "切换到调谐：字符画场景里漂过的像素歌词，有个小角色陪你听"
+            },
+            "background-nomand-dithering": {
+                "title": "背景切换到漫游：像素画",
+                "description": "把漫游的图片画成主题色的像素抖动"
+            },
+            "background-nomand-fluted-glass": {
+                "title": "背景切换到漫游：纹理玻璃",
+                "description": "隔着一层纹理玻璃看漫游的图片"
+            },
+            "background-nomand-paper-texture": {
+                "title": "背景切换到漫游：纸张纹理",
+                "description": "把漫游的图片印在有纹理的纸上"
+            },
+            "background-nomand-halftone-dots": {
+                "title": "背景切换到漫游：半调网点",
+                "description": "把漫游的图片印成半调网点"
+            },
+            "background-nomand-lens-distortion": {
+                "title": "背景切换到漫游：镜头畸变",
+                "description": "让漫游的图片透过镜头弯曲，带色散"
+            },
+            "background-nomand-ascii": {
+                "title": "背景切换到漫游：字符画",
+                "description": "把漫游的图片画成会轻轻摆动的字符"
             }
         },
         "pickerKeepOpen": "选择后保持打开",
         "pickerKeepOpenHint": "选择可视化后保持命令面板打开，方便连着试几种",
-        "searchHistoryRow": "最近搜索 · {{source}}"
+        "searchHistoryRow": "最近搜索 · {{source}}",
+        "searchProviderTitle": "搜索{{provider}}",
+        "searchProviderDescription": "在{{provider}}里搜索歌曲",
+        "sourceEnableTitle": "启用{{source}}",
+        "sourceEnableDescription": "打开{{source}}：重新出现在切换器、登录窗口和搜索里",
+        "sourceMatchingTitle": "{{source}}只用于匹配",
+        "sourceMatchingDescription": "{{source}}只参加歌词和歌曲信息匹配，不出现在切换器和搜索里",
+        "sourceDisableTitle": "停用{{source}}",
+        "sourceDisableDescription": "关掉{{source}}：它什么都不运行；数据和歌单里它的歌都留着",
+        "sourceSwitched": "{{source}}：{{state}}"
     },
     "ui": {
         "visualizerRandom": "随机",
@@ -2742,7 +2955,45 @@ export default {
         "consoleSpectrum": "实时频谱",
         "consoleSpectrumNative": "原生输出",
         "consoleSpectrumWeb": "原生播放时可用",
-        "visualizerMetaphor": "隐喻"
+        "visualizerMetaphor": "隐喻",
+        "syncing": "同步中…",
+        "reset": "重置",
+        "themeModOverride": "主题来自模组「{{mod}}」",
+        "themeModOverrideRelease": "换回歌曲主题",
+        "stemMixer": {
+            "title": "分轨调音台",
+            "hint": "鼓、贝斯、其他、人声各自调强度",
+            "toggle": "分轨调音台",
+            "stem": {
+                "drums": "鼓",
+                "bass": "贝斯",
+                "other": "其他",
+                "vocals": "人声"
+            },
+            "preset": {
+                "reset": "原样",
+                "karaoke": "伴奏",
+                "vocals": "只听人声"
+            },
+            "status": {
+                "off": "开启后在 GPU 上实时分离正在放的歌，没分到的地方放原曲。",
+                "waiting": "等待播放",
+                "separating": "正在分离",
+                "ready": "分轨已生效",
+                "failed": "这首无法分离，正在放原曲",
+                "notFollowing": "播放的音源和分离的对不上，正在放原曲",
+                "tooLong": "这首超过 20 分钟，不分离"
+            },
+            "block": {
+                "automix": "智能过渡开启时不可用：两者都要接管同一路播放。",
+                "automixAction": "关闭智能过渡",
+                "hifi": "HiFi 播放时不可用：声音不经过这里。",
+                "external": "外部播放器播放时不可用：声音不经过这里。",
+                "noGpu": "这台设备用不了：需要 WebGPU 和内置的分轨模型。",
+                "tooSlow": "这台设备的 GPU 分离太慢，本次运行已停用。"
+            }
+        },
+        "visualizerTune": "调谐"
     },
     "panel": {
         "cover": "封面",
@@ -2751,7 +3002,10 @@ export default {
         "playlist": "播放列表",
         "videoQuality": "画质",
         "account": "音质",
-        "aiDirector": "AI 导演"
+        "aiDirector": "AI 导演",
+        "localSongEditTitle": "编辑歌曲信息（标题）",
+        "localSongEditArtists": "编辑歌曲信息（歌手）",
+        "localSongEditAlbum": "编辑歌曲信息（专辑）"
     },
     "settingsErrorBoundary": {
         "title": "设置页出了点问题（已拦下，应用没崩）",
@@ -3043,12 +3297,185 @@ export default {
             "storage-usage-failed": "无法统计该模组占用的空间",
             "cache-clear-failed": "清空缓存失败",
             "cache-clear-partial": "缓存未能全部清空：模组正在使用其中部分文件，停用模组后再试",
-            "export-mod-style-not-started": "这个歌词样式所属的模组没有启动，所以没有导出"
+            "export-mod-style-not-started": "这个歌词样式所属的模组没有启动，所以没有导出",
+            "community-off": "这是社区模组，打开「设置 → 模组 → 社区模组」后才能启用",
+            "install-community-off": "这个包不是官方签名的音源模组。要装社区模组，先打开「设置 → 模组 → 社区模组」",
+            "community-unavailable": "没能切换社区模组",
+            "host-range-expired": "这个模组声明只支持 Folia {{range}}，当前版本超出了这个范围。可以在详情里手动尝试加载",
+            "no-expired-range": "没有可以放行的版本声明过期的模组",
+            "range-override-failed": "没能放行：{{value}}",
+            "uninstall-not-user-mod": "只有用户模组目录里的模组能在这里卸载",
+            "uninstall-trash-failed": "没能把模组文件夹移到回收站，模组已经停用，可以打开模组目录手动删除",
+            "uninstall-failed": "卸载失败：{{value}}",
+            "market-mod-not-found": "模组市场里没有这个模组",
+            "market-checksum-mismatch": "下载的安装包校验不符，已丢弃",
+            "market-digest-mismatch": "安装包的内容与市场登记的不一致，已拒绝",
+            "market-id-mismatch": "安装包里的模组与市场登记的不是同一个，已拒绝",
+            "market-version-mismatch": "安装包的版本与市场登记的不一致，已拒绝",
+            "market-signature": "安装包的签名不符合市场登记的渠道（{{value}}），已拒绝",
+            "market-signature-invalid": "安装包的签名校验失败（{{value}}），已拒绝",
+            "market-http": "模组市场返回了错误（HTTP {{value}}）",
+            "market-offline": "连不上模组市场",
+            "market-timeout": "连接模组市场超时",
+            "market-too-large": "安装包超出大小限制",
+            "market-catalog-format": "模组市场的目录格式无法识别",
+            "market-readme-url": "这份说明不在模组市场上",
+            "export-codec-unavailable": "当前使用的 ffmpeg 不支持这个透明格式",
+            "export-unavailable": "现在无法导出",
+            "export-ffmpeg-failed": "ffmpeg 编码失败",
+            "export-page-not-ready": "渲染窗口没有准备好",
+            "market-release-unreachable": "GitHub 和公共代理都没能下载到作者的 Release（{{value}}）",
+            "market-release-reserved": "这是内置音源的 id，不能用外部 Release 安装",
+            "market-release-replaces-signed": "已安装的是 Folium 签名的版本，不会用外部 Release 覆盖；要换成作者的版本，请先卸载"
         },
         "warnings": {
             "export-alpha-unavailable": "当前平台未保留 Alpha 通道，视频为不透明底。请改用「主题背景色」+ 纯文字动画，或在 Windows 上导出。",
             "export-alpha-not-guaranteed": "当前平台可能不保留 Alpha 通道，请核对导出文件，或在 Windows 上导出以保证透明背景。"
-        }
+        },
+        "openWindow": "打开",
+        "windowTitle": "模组",
+        "marketRowDesc": "已安装的模组和模组市场：安装、更新、卸载",
+        "updatesTag": "{{count}} 个更新",
+        "view": {
+            "searchPlaceholder": "搜索模组，可用 @installed、@updates 等筛选",
+            "clearSearch": "清空搜索",
+            "filterMenu": "筛选",
+            "sortMenu": "排序",
+            "more": "更多操作",
+            "filter": {
+                "installed": "已安装",
+                "updates": "有更新",
+                "enabled": "已启用",
+                "disabled": "已停用",
+                "builtin": "内置",
+                "source": "音源",
+                "beta": "先行测试",
+                "awesome": "Awesome-Folia",
+                "expired": "版本声明过期"
+            },
+            "sort": {
+                "updated": "最近更新",
+                "name": "名称"
+            },
+            "section": {
+                "updates": "有更新",
+                "expired": "版本声明过期",
+                "installed": "已安装",
+                "awesome": "Awesome-Folia · 外部作品"
+            },
+            "categoryOther": "其他",
+            "noResults": "没有找到匹配的模组",
+            "refreshMarket": "刷新模组市场",
+            "updateAll": "全部更新",
+            "reloadMods": "重新加载模组",
+            "autoCheck": "自动检查模组更新",
+            "openSite": "在浏览器中打开模组市场",
+            "marketLoading": "正在读取模组市场…",
+            "marketUnavailable": "暂时连不上模组市场，点这里重试。已安装的模组不受影响。",
+            "marketStale": "暂时连不上模组市场，显示的是上次读到的目录。",
+            "install": "安装",
+            "update": "更新",
+            "updateTo": "更新到 v{{version}}",
+            "uninstall": "卸载",
+            "enable": "启用",
+            "disable": "停用",
+            "tryLoad": "仍然尝试加载",
+            "tryLoadAll": "全部尝试加载",
+            "revokeForced": "撤销强制加载",
+            "needsFolia": "需要更新 Folia",
+            "enableCommunity": "打开社区模组后安装",
+            "communityShort": "社区模组",
+            "openRepository": "前往仓库",
+            "installed": "已安装「{{name}}」",
+            "updated": "已更新「{{name}}」",
+            "uninstalled": "已卸载 {{id}}，它的文件夹在回收站里",
+            "phase": {
+                "download": "正在下载…",
+                "verify": "正在校验…",
+                "install": "正在安装…",
+                "done": "已完成",
+                "error": "失败"
+            },
+            "back": "返回列表",
+            "repository": "源码仓库",
+            "reportIssue": "反馈问题",
+            "reportToAuthor": "向作者反馈",
+            "marketPage": "市场页面",
+            "homepage": "主页",
+            "feedbackHint": "模组的问题请向作者反馈，不要提交到 Folia 的仓库。",
+            "noFeedback": "这个模组没有登记反馈地址。",
+            "markExternal": "外部链接",
+            "markForced": "强制加载",
+            "markExpired": "版本声明过期",
+            "betaNote": "先行测试模组只通过了安全审查，功能可能不完整，甚至无法工作。",
+            "expiredNote": "这个模组声明只支持 Folia {{range}}，当前版本超出了这个范围，所以没有加载。可以手动尝试加载；出问题时请向作者反馈。",
+            "expiredInstallNote": "这个模组声明只支持 Folia {{range}}，已经过期。仍然可以安装，装好后可以手动尝试加载。",
+            "needsFoliaNote": "这个模组需要 Folia {{range}}，请先更新 Folia。",
+            "rangeOverriddenDetail": "它声明只支持 Folia {{range}}，是你手动放行加载的。可以在「更多操作」里撤销。",
+            "tabReadme": "说明",
+            "tabSettings": "设置",
+            "tabPermissions": "权限与兼容",
+            "tabRuntime": "运行状态",
+            "tabVersion": "版本信息",
+            "loading": "正在读取…",
+            "noReadme": "这个模组没有附带说明。",
+            "permissionsHeading": "权限",
+            "noPermissions": "没有申请任何权限。",
+            "hasMain": "带有后台（Node.js）部分，以应用的完整权限运行。",
+            "embedHeading": "可以嵌入的网站",
+            "experimentalHeading": "选用的实验接口",
+            "experimentalHint": "实验接口以后可能改变，这类模组更容易在 Folia 更新后失效。",
+            "compatHeading": "兼容",
+            "foliaRange": "声明支持的 Folia 版本：{{range}}",
+            "foliaAny": "没有限定 Folia 版本。",
+            "foliumVersion": "使用 Folium {{version}} 接口",
+            "installedVersion": "已安装版本",
+            "marketVersion": "市场版本",
+            "where": "安装位置",
+            "channel": "渠道",
+            "originOfficial": "官方",
+            "originCommunity": "社区",
+            "signedAt": "签名时间",
+            "updatedAt": "更新时间",
+            "key": "签名密钥",
+            "digest": "签名摘要",
+            "sha256": "安装包 SHA-256",
+            "copy": "复制",
+            "tierBuiltin": "随应用内置",
+            "tierOverride": "覆盖内置模组",
+            "tierUser": "用户模组目录",
+            "tierRepo": "开发目录",
+            "tierResources": "应用资源目录",
+            "permissions": {
+                "filesystem_data": "在自己的数据目录里存取文件",
+                "playback_read": "读取正在播放的歌曲和进度",
+                "playback_control": "控制播放（播放、暂停、切歌、音量等）",
+                "playback_queue": "替换整个播放队列",
+                "equalizer_control": "改写音效设置",
+                "visualizer_renderQuality": "改写歌词画布的渲染质量",
+                "visualizer_mode": "切换歌词动画样式",
+                "visualizer_tuning": "改写内置歌词样式的选项",
+                "visualizer_beatEffects": "开关、调整动感效果",
+                "visualizer_background": "切换播放页背景",
+                "visualizer_animationIntensity": "调整动画强度",
+                "theme_write": "盖上自己的主题",
+                "render_export": "导出视频",
+                "net_fetch": "访问网络",
+                "net_embed": "嵌入网页",
+                "stageLayers": "在播放页上叠加图层",
+                "platform_netease_read": "用你的网易云账号读取数据",
+                "platform_netease_write": "用你的网易云账号改动内容"
+            },
+            "releaseNote": "从作者的 GitHub Release（{{tag}}，{{size}}）下载安装。这个文件没有经过 Folium 审查或签名，启用前会再问你一次；问题请向作者反馈。",
+            "releaseManual": "到 GitHub 手动下载，再把 zip 拖进模组列表安装"
+        },
+        "signatureBuiltin": "内置",
+        "signatureBuiltinDetail": "随应用安装的内置模组：不带签名文件，也不校验签名，来源由安装包保证。",
+        "kindSource": "音源",
+        "communityOffMark": "需要打开社区模组",
+        "sourceSwitchHint": "它提供的音源可以逐个启用、只用于匹配或停用。",
+        "sourceSwitchOpen": "打开设置 · 音源",
+        "themeWriteHint": "可以把自己的主题盖在歌曲主题上；你一选主题就会撤下。"
     },
     "account": {
         "syncData": "同步数据",
@@ -3132,7 +3559,8 @@ export default {
         "syncInterrupted": "加载中断",
         "syncInterruptedProgress": "加载中断 {{loaded}} / {{total}}",
         "syncFailedHint": "还有歌曲没加载成功（{{error}}）。点击从中断处继续加载",
-        "shufflePlay": "随机播放"
+        "shufflePlay": "随机播放",
+        "lastUsed": "上次用的"
     },
     "search": {
         "placeholder": "搜索歌曲...",
@@ -3328,7 +3756,10 @@ export default {
         "submit": "提交",
         "submitting": "提交中…",
         "formErrorUnknown": "登录失败，请检查填写内容后重试",
-        "formLoggedInRefreshFailed": "登录成功，但读取账号失败。请重试或重新打开登录窗口。"
+        "formLoggedInRefreshFailed": "登录成功，但读取账号失败。请重试或重新打开登录窗口。",
+        "noSourceEnabled": "没有启用的音源，可以在「设置 → 音源」里启用。",
+        "noSourceInstall": "还没有可用的音源。可以安装音源模组，或在「设置 → 音源」里启用。",
+        "installSourceMod": "安装音源模组"
     },
     "failure": {
         "unreachable": "无法连接{{provider}}",
@@ -3690,7 +4121,24 @@ export default {
         "latticeRadioBackdropQueueWord": "播放队列",
         "searchHistory": "搜索历史",
         "searchHistoryClear": "清空",
-        "searchHistoryRemove": "从历史中删除“{{query}}”"
+        "searchHistoryRemove": "从历史中删除“{{query}}”",
+        "foliaEmpty": "还没有歌单。新建一张，或者在任何来源的歌上用「加入歌单」。",
+        "foliaSectionPlaylists": "歌单",
+        "foliaSectionTags": "标签",
+        "foliaTagsEmpty": "还没有标签。在速记簿「时刻」页给歌打上标签，这里就会出现。",
+        "foliaTagDescription": "标签",
+        "foliaReorderPlaylists": "调整歌单顺序",
+        "foliaPlaylist": "Folia 歌单",
+        "searchButton": "搜索",
+        "navMenu": "导航菜单",
+        "searchClose": "收起搜索",
+        "foliaTab": "Folia",
+        "onlineGroup": "在线",
+        "onlineTabsLabel": "{{source}} 的页签",
+        "noSourcesTitle": "还没有启用在线音源",
+        "noSourcesBody": "在「设置 → 音源」里启用一个，它的歌单、推荐和专辑就会出现在这里。",
+        "noSourcesAction": "打开音源设置",
+        "foliaTitle": "Folia 歌单"
     },
     "animation": {
         "calm": "平静",
@@ -3959,7 +4407,8 @@ export default {
         "off": "ReplayGain 已关闭",
         "track": "ReplayGain: 单曲模式",
         "album": "ReplayGain: 专辑模式",
-        "auto": "ReplayGain: 智能平衡"
+        "auto": "ReplayGain: 智能平衡",
+        "subtitle": "ReplayGain"
     },
     "settings": {
         "lyricMatchPriority": "歌词匹配优先级",
@@ -6397,7 +6846,231 @@ export default {
         "aiServiceProviders": "服务商与密钥",
         "aiServiceDesc": "这一份接口设置对所有 AI 功能生效：AI 主题生成，以及之后用到 AI 的地方都读它。",
         "downloadingDifferentialProgress": "正在增量下载({{percent}}%)",
-        "downloadingFullFallbackProgress": "增量更新失败，正在完整下载({{percent}}%)"
+        "downloadingFullFallbackProgress": "增量更新失败，正在完整下载({{percent}}%)",
+        "settingsPageLocalLibrary": "本地曲库",
+        "settingsPageSources": "音源",
+        "bravaisHomeFinite": "首页只用有限墙",
+        "bravaisHomeFiniteDesc": "首页墙不再无限循环重复：每张卡片只出现一次，按顺序围着信息条排开，拖到尽头就停住。探索页的版面照旧。关掉后首页照常无限循环；过滤和批量时始终是有限墙。",
+        "bravaisCollectionTilt": "集合页倾斜",
+        "bravaisCollectionTiltDesc": "歌单、专辑与歌手页张开信息条时，墙面连同信息条微微倾斜。关掉后集合页保持端正，专辑与歌手海报仍会倾斜。",
+        "homeOnlineTabsVisibility": "在线音源的页签",
+        "homeOnlineTabsVisibilityDesc": "全部关掉时，首页不显示在线这一组。",
+        "showHomeTabFolia": "显示 Folia",
+        "localLibraryOnlineFill": "在线补全",
+        "localLibraryOnlineFillFoot": "只补文件里没有的：文件标签里已有的、你手动改过的都不会被在线结果覆盖。全部关闭后，本地歌不会联网获取歌词和元数据。",
+        "localLibraryAutoMatchLyrics": "歌词",
+        "localLibraryAutoMatchLyricsDesc": "播放时没有本地歌词就在线找",
+        "localLibraryAutoMatchTitle": "歌名",
+        "localLibraryAutoMatchArtists": "歌手",
+        "localLibraryAutoMatchAlbum": "专辑",
+        "localLibraryAutoMatchCover": "封面",
+        "localLibraryAutoMatchMetadataDesc": "文件标签里没有、只能从文件名推出时，导入后在后台补上",
+        "localLibraryAutoMatchAlbumDesc": "文件标签里没有专辑时，导入后在后台补上",
+        "localLibraryAutoMatchCoverDesc": "没有内嵌封面、也没有文件夹封面时用在线封面",
+        "localLibraryAutoMatchOffNote": "关掉后，自动匹配补上的这一项会改回文件里的值；手动改过的不受影响。",
+        "localLibraryAllOff": "全部关闭：本地歌不会联网获取歌词和元数据。",
+        "localLibraryFillRunning": "正在后台补全：进行中 {{running}} 首，排队 {{queued}} 首",
+        "localLibraryFillDone": "上次补全完成于 {{time}}",
+        "localLibraryFillStopped": "已停止于 {{time}}",
+        "localLibraryFillUnreachable": "音源连不上，已停止于 {{time}}",
+        "localLibraryFillCoversOnly": "搜索已做完，还在下载封面",
+        "localLibraryFillPaused": "连续多首搜索失败，先暂停，{{time}} 继续",
+        "localLibraryFillRate": "每分钟约 {{rate}} 首",
+        "localLibraryFillRateCalculating": "速度计算中",
+        "localLibraryFillCovers": "封面下载：{{running}} 张在下，{{waiting}} 张排队",
+        "localLibraryFillCoversFailed": "{{count}} 张封面没下载成功",
+        "localLibraryFillNever": "这次启动后还没有在后台补全过",
+        "localLibraryFillCancel": "停止",
+        "localLibraryFillMissing": "为缺失项匹配全部",
+        "localLibraryFillMissingDesc": "曲库里缺歌名、歌手、专辑或封面（开关开着的）的歌都排进后台，以前没找到的也再找一次；已经停止自动搜歌词的歌，播放时也会重新搜",
+        "localLibraryFillMissingAction": "开始匹配",
+        "localLibraryFillMissingSwitchesOff": "歌名、歌手、专辑、封面都关着，没有要补的项",
+        "localLibraryFillMissingNoSource": "现在没有能匹配本地歌的音源",
+        "localLibraryFillQueued": "已把 {{count}} 首歌排进补全队列",
+        "localLibraryFillNothingMissing": "没有缺项要补的歌",
+        "localLibraryFillMissingFailed": "没能排进补全队列",
+        "localLibraryRestoreAll": "全部还原为文件元数据",
+        "localLibraryRestoreAllDesc": "自动匹配改写的歌名、歌手、专辑和封面改回文件里的；手动改过的保留",
+        "localLibraryRestoreAllAction": "还原",
+        "localLibraryRestoreAllRunning": "正在还原…",
+        "localLibraryRestoreAllConfirm": "曲库里所有被自动匹配改写的歌名、歌手和专辑都改回文件标签里的值，自动换成的在线封面改回本地封面。手动改过的不动；自动匹配存下的在线匹配结果一并清掉，手动选的匹配保留。还原后不会马上重新补全：等你下次点「为缺失项匹配全部」或文件有变化，才会再补文件里缺的项。这一步不能撤销。",
+        "localLibraryRestoreAllDone": "已还原 {{count}} 首歌",
+        "localLibraryRestoreAllNothing": "没有被自动匹配改写过的歌",
+        "localLibraryRestoreAllFailed": "还原失败",
+        "localLibraryLyrics": "歌词",
+        "localLibraryIgnoreRules": "忽略规则",
+        "localLibraryIgnoreSyntax": "规则的写法和 .gitignore 一样，详见",
+        "localLibraryIgnoreSyntaxLink": "本地音乐库管理文档",
+        "localLibraryIgnoreFiles": ".foliaignore 文件",
+        "localLibraryIgnoreFilesDesc": "上次扫描读到的规则文件，按导入的文件夹列出。保存后会重新扫描那个文件夹。",
+        "localLibraryIgnoreLoading": "正在读取…",
+        "localLibraryIgnoreNoFolders": "还没有导入本地文件夹",
+        "localLibraryIgnoreNoFiles": "上次扫描没有读到 .foliaignore",
+        "localLibraryIgnoreNotRecorded": "还没有记录：重扫这个文件夹后才能列出里面已有的规则文件",
+        "localLibraryIgnoreEdit": "编辑",
+        "localLibraryIgnoreClose": "收起",
+        "localLibraryIgnoreSave": "保存并重新扫描",
+        "localLibraryIgnoreSaving": "正在保存…",
+        "localLibraryIgnoreChecking": "正在计算会移出的歌…",
+        "localLibraryIgnorePlaceholder": "每行一条规则，例如 Cache/ 或 *.tmp.mp3",
+        "localLibraryIgnoreSaved": "已保存 {{path}} 并重新扫描",
+        "localLibraryIgnoreSavedNoRescan": "已保存 {{path}}，但重新扫描没有完成",
+        "localLibraryIgnoreWriteDenied": "没有得到写入这个文件夹的权限，没有保存",
+        "localLibraryIgnoreReadDenied": "没有得到读取这个文件夹的权限",
+        "localLibraryIgnoreUnavailable": "读不到这个文件夹，先在曲库里重新扫描它",
+        "localLibraryIgnoreReadFailed": "读取失败",
+        "localLibraryIgnoreWriteFailed": "写入失败",
+        "localLibraryIgnoreRemovalTitle": "会有歌移出曲库",
+        "localLibraryIgnoreRemovalConfirm_one": "按这些规则保存并重新扫描后，将从曲库移出 {{count}} 首歌，其中 {{inPlaylists}} 首在歌单里，会从歌单中删除。磁盘上的文件不会动。",
+        "localLibraryIgnoreRemovalConfirm_other": "按这些规则保存并重新扫描后，将从曲库移出 {{count}} 首歌，其中 {{inPlaylists}} 首在歌单里，会从歌单中删除。磁盘上的文件不会动。",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_one": "按这些规则保存并重新扫描后，将从曲库移出 {{count}} 首歌，它们都不在歌单里。磁盘上的文件不会动。",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_other": "按这些规则保存并重新扫描后，将从曲库移出 {{count}} 首歌，它们都不在歌单里。磁盘上的文件不会动。",
+        "localLibraryIgnoreRemovalAction": "仍然保存",
+        "localLibraryIgnoreDiscardTitle": "放弃修改？",
+        "localLibraryIgnoreDiscardConfirm": "正在编辑的 .foliaignore 有还没保存的修改，继续会丢掉它们。",
+        "localLibraryIgnoreDiscardAction": "放弃修改",
+        "localLibraryIgnoreNew": "在 {{folder}} 里新建",
+        "localLibraryIgnoreNewPlaceholder": "子文件夹，如 Album/CD1；留空是根目录",
+        "localLibraryIgnoreNewCreate": "新建 .foliaignore",
+        "localLibraryIgnoreNewMissingFolder": "上次扫描里没有 {{folder}} 这个文件夹",
+        "localLibraryIgnoredFolders": "在应用里忽略的文件夹",
+        "localLibraryIgnoredFoldersDesc": "在曲库里删掉的子文件夹：扫描时跳过，磁盘上的文件不动",
+        "localLibraryIgnoredFoldersNone": "没有",
+        "localLibraryUnignore": "取消忽略并重新扫描",
+        "localLibraryUnignoring": "正在重新扫描…",
+        "localLibraryUnignoreDone": "已取消忽略 {{folder}}",
+        "localLibraryUnignoreFailed": "取消忽略失败",
+        "lyricPreferredSourceSkipped": "首选来源{{source}}{{reason}}，在它回来之前按{{next}}匹配歌词。",
+        "crossSourceSkipNotEnabled": "未启用",
+        "crossSourceSkipNotConfigured": "没有配置好",
+        "crossSourceSkipRuntimeUnavailable": "在这里用不了",
+        "crossSourceSkipNeedsAccount": "需要登录",
+        "crossSourceSkipMatchingOnly": "只用于匹配",
+        "crossSourceSkipFallbackOff": "现在用不了，匿名保底也关着",
+        "crossSourceSkipFallbackPaused": "现在用不了，匿名保底暂停中",
+        "lyricSourceAnonymous": "匿名",
+        "lyricSourceAnonymousTip": "这个来源现在由匿名保底提供：不登录，从平台网页接口取，结果可能和登录后搜到的不一样。",
+        "progressBarChorusMarker": "进度条副歌标记",
+        "progressBarChorusMarkerDesc": "在进度条上用一道细刻度标出副歌开始的位置。只在歌词来源给出副歌位置时显示，按重复歌词猜出的副歌不标。",
+        "playerControlSlotAction_markMoment": "记下这个时刻",
+        "playerControlSlotsHint": "拖着摆放右侧两个按钮和按钮浮岛",
+        "playerControlLayoutIsland": "按钮浮岛",
+        "playerControlLayoutCount": "{{count}} / {{max}}",
+        "playerControlLayoutFull": "浮岛最多放 {{max}} 个",
+        "playerControlLayoutIslandEmpty": "拖到这里",
+        "playerControlLayoutIslandItem": "{{name}}，浮岛第 {{position}} 个，共 {{count}} 个。左右方向键挪位置，Delete 拿下",
+        "playerControlLayoutRemove": "从浮岛拿下{{name}}",
+        "playerControlLayoutSlot": "{{side}}：{{name}}。换一个",
+        "playerControlLayoutPalette": "命令面板，固定在最后",
+        "playerControlLayoutPool": "没摆出来的控件",
+        "playerControlLayoutPoolEmpty": "控件都摆上去了",
+        "playerControlLayoutPoolItem": "{{name}}。加到浮岛末尾",
+        "playerControlLayoutReset": "恢复默认",
+        "playerControlSlotAction_addToPlaylist": "添加到歌单",
+        "playerControlSlotAction_subtitles": "字幕调节",
+        "playerControlSlotAction_lyricStyle": "歌词样式",
+        "alphaExportGroup": "透明视频导出",
+        "alphaExportFfmpeg": "ffmpeg",
+        "alphaExportFfmpegHint": "透明导出用本机安装的完整版 ffmpeg",
+        "alphaExportFfmpegNote": "妙控窗的「导出视频」里选透明格式时，Folia 在后台逐帧渲染歌词并交给这个 ffmpeg 编码，得到带 Alpha 通道的视频（没有声音）。自动查找会依次看 PATH、winget、Scoop、Chocolatey、Program Files（Windows），Homebrew（macOS）和 /usr/bin（Linux），只用能读原始画面、带透明编码器的完整版。也可以手动选择 ffmpeg 可执行文件。",
+        "alphaExportSearching": "正在查找…",
+        "alphaExportSourceAuto": "自动找到 · {{version}}",
+        "alphaExportSourceManual": "手动选择 · {{version}}",
+        "alphaExportSourceNone": "未找到",
+        "alphaExportSearchAgain": "重新查找",
+        "alphaExportChoose": "选择…",
+        "alphaExportManualPath": "手动选择的文件",
+        "alphaExportUseSearch": "改回自动查找",
+        "alphaExportRejected": "选择的文件不能用：{{reason}}",
+        "alphaExportManualBroken": "手动选择的文件现在不能用（{{reason}}），已改用自动查找的结果。",
+        "alphaExportMissing": "没有找到能导出透明视频的 ffmpeg。请安装完整版 ffmpeg（例如 winget install Gyan.FFmpeg、brew install ffmpeg、apt install ffmpeg）后点重新查找，或手动选择可执行文件。普通的窗口录制不受影响。",
+        "alphaExportFormats": "透明格式",
+        "alphaExportFormatsHint": "这个 ffmpeg 能写的带 Alpha 格式",
+        "alphaExportFormatProres": "ProRes 4444",
+        "alphaExportFormatVp9": "VP9 Alpha",
+        "alphaExportFormatQtrle": "QuickTime Animation",
+        "alphaExportProblemNotFound": "文件不存在",
+        "alphaExportProblemNotRunnable": "无法运行",
+        "alphaExportProblemNotFfmpeg": "不是 ffmpeg",
+        "alphaExportProblemNoRawvideo": "这个 ffmpeg 是精简版，读不了原始画面",
+        "alphaExportProblemNoAlphaEncoder": "这个 ffmpeg 没有带透明的编码器",
+        "enablePlayerPageNativeBlurUnsupported": "需要 Windows 11 22H2 或更高版本，当前系统不支持",
+        "latticeAutoFocusOnSongChange": "切歌时自动聚焦",
+        "latticeAutoFocusOnSongChangeDesc": "切歌时把正在播放的海报拉回海报墙中央。关闭后，浏览到别处时墙不会被切歌拉回去；电台墙不受影响。",
+        "uiZoom": "界面缩放",
+        "uiZoomDesc": "按固定挡位缩放整个主窗口。系统缩放调得大时界面会显得挤，缩小一些能看到更多内容。妙控窗保持原来的大小。",
+        "remoteControlOpen": "打开妙控窗",
+        "remoteControlOpenHint": "也可以通过应用标题栏打开妙控窗",
+        "enableCommunityMods": "社区模组",
+        "enableCommunityModsDesc": "允许安装和运行官方音源模组以外的模组；关着时只运行官方签名的音源模组",
+        "tuneCharacter": "角色与场景装饰",
+        "tuneName_original": "原版",
+        "tuneName_chatgpt": "ChatGPT",
+        "tuneName_claude": "Claude",
+        "tuneName_deepseek": "DeepSeek",
+        "tuneName_gemini": "Gemini",
+        "tuneName_folia": "Folia",
+        "tuneName_kimi": "Kimi",
+        "tuneName_glm": "GLM",
+        "tuneFontCredit": "像素歌词用的是基于 Fusion Pixel Font 的子集（合并了 Ark Pixel、Galmuri、BoutiqueBitmap9x9），按 SIL Open Font License 1.1 授权。",
+        "tuneFontCreditLink": "字体主页",
+        "tuneScene": "场景",
+        "tuneSceneNext": "切换场景",
+        "tuneSceneHint": "「自动」按歌曲挑场景；选定一个以后每首歌都用它。",
+        "tuneKeywordColors": "关键字着色",
+        "tuneKeywordColorsHint": "主题里的关键字在歌词横幅上各用自己的颜色；关掉后和别的字一样是墨色。",
+        "tuneScene_auto": "自动",
+        "tuneScene_flight": "飞行",
+        "tuneScene_hills": "山丘",
+        "tuneScene_room": "屋里",
+        "tuneScene_snow": "雪地",
+        "beatEffect_tuneActorBeat": "角色随拍",
+        "beatEffect_tuneActorBeatDesc": "跟着 beat_this 识别的节拍：小角色每拍点头或踏步，高能段在重拍上跳起来，拿着吉他时按拍扫弦。关掉以后改按低音的起音估拍子。",
+        "nomandBackgroundEffectAscii": "字符画",
+        "nomandBackgroundAsciiScale": "字符尺寸",
+        "nomandBackgroundAsciiMotion": "摆动幅度",
+        "allSettingsGroupMods": "模组",
+        "allSettingsGroupGraphics": "性能与动效",
+        "allSettingsGroupDesktop": "桌面",
+        "allSettingsGroupStorage": "存储与备份",
+        "allSettingsGroupIntegration": "连接与集成",
+        "allSettingsGroupGeneral": "通用",
+        "allSettingsGroupInteraction": "快捷操作",
+        "allSettingsGroupPlayback": "播放控制",
+        "allSettingsGroupLyrics": "歌词",
+        "allSettingsGroupHome": "主页与歌单",
+        "allSettingsGroupPlayer": "播放页",
+        "allSettingsGroupAppearance": "外观",
+        "allSettingsImportReloadHint": "写入后页面会重新加载一次，所有设置才会生效。",
+        "allSettingsImportMods": "文件列出了 {{n}} 个模组。导入设置不会安装任何模组。",
+        "allSettingsImportSkipped": "{{n}} 个条目被跳过：当前版本不认识它们",
+        "allSettingsImportShowKeys": "显示这个分组里的设置",
+        "allSettingsImportGroupCount": "{{n}} 项设置",
+        "allSettingsImportPickNone": "全不选",
+        "allSettingsImportPickAll": "全选",
+        "allSettingsImportSummary": "{{groups}} 个分组 · {{n}} 项设置将被更改",
+        "allSettingsImportNothing": "这个文件里的设置与当前存储的一致。",
+        "allSettingsImportApply": "应用 {{n}} 项设置",
+        "allSettingsImportConfirmDesc": "只写入你选择的分组。凭据、模型和终结点不会出现在这个文件里，但播放器地址、视频层链接这类地址会。",
+        "allSettingsImportConfirmTitle": "采用这些设置吗？",
+        "allSettingsImportNothingPicked": "未选择任何分组，设置没有改动",
+        "allSettingsImportApplied": "已写入 {{n}} 项设置，正在重新加载...",
+        "allSettingsImportFailed": "导入失败",
+        "allSettingsImportUnreadable": "这不是 Folia 设置文件",
+        "allSettingsDesktopStays": "托盘、壁纸、窗口和模组开关留在设置它们的机器上：这些值由主进程持有，启动时会写回。",
+        "allSettingsExportFailed": "无法保存设置文件",
+        "allSettingsExported": "设置文件已保存",
+        "allSettingsFileTooLarge": "这个文件超过 4 MB，不是设置文件应有的体积",
+        "allSettingsChooseFile": "选择文件",
+        "allSettingsPreview": "预览更改",
+        "allSettingsImportPlaceholder": "在此处粘贴设置文件的 JSON...",
+        "allSettingsCopyJson": "复制 JSON",
+        "allSettingsDownload": "下载文件",
+        "allSettingsImportTitle": "导入全部设置",
+        "allSettingsImportReset": "恢复默认",
+        "allSettingsGroupVisualConfig": "外观与主题（配置码）",
+        "allSettingsExportTitle": "导出全部设置",
+        "allSettingsTitle": "全部设置"
     },
     "releaseNotes": {
         "v0_7_0": {
@@ -7056,6 +7729,141 @@ export default {
                 "title": "更多改进",
                 "description": "AI 设置独立成「AI 服务」页。遥控窗口有了自己的设置页，可显示两句歌词。点击穿透时锁旁边能切换置顶。封面取色的强调色更耐看。Apple Music 自己上传的歌能播放了。"
             }
+        },
+        "v0_8_4": {
+            "intro": "欢迎来到 0.8.4「Fresco Update SP1」：修复了一些网络环境下启动十秒左右就闪退的问题（连不上 GitHub、更新检查改问镜像时触发）。还没看过 0.8.3 的话，下面是这次重大更新的内容：网易云改由社区音源模组提供，没装的平台也能匿名取到歌词；本地曲库以文件标签为准、在线只补缺；新增歌词样式「调谐」；Bravais 首页信息条在宽窗口里变成两栏。",
+            "communitySources": {
+                "title": "网易云成了社区模组",
+                "description": "网易云不再内置，改由社区音源模组提供，在模组市场一键安装，市场还能直接安装和更新 GitHub 上发布的音源模组。全新安装默认打开社区模组。内置的汽水音源已移除，老用户可以保留官方签名的存档版。"
+            },
+            "lyricFallback": {
+                "title": "匿名歌词保底",
+                "description": "没装某个平台或平台还没就绪时，从 QQ 音乐、酷狗、网易云的网页接口匿名取歌词、歌曲信息和副歌，结果标「匿名」。在「设置 → 音源」开关。匹配也认得歌手别名和标题里的译名了。"
+            },
+            "localLibrary": {
+                "title": "本地曲库",
+                "description": "本地歌以文件标签为准，在线数据只补缺。新增「设置 → 本地曲库」：在线补全开关、忽略规则、文件夹监视。播放页可以编辑歌曲信息、一键还原成文件里的，本地页签按对象分组，能直接匹配歌词和元数据。"
+            },
+            "tune": {
+                "title": "歌词样式：调谐",
+                "description": "字符画场景里漂着像素歌词，有个小角色陪你听：随音乐和歌词做动作，闲着时做些桌宠小动作，唱到关键字会拿出道具。控制页签里能一键切换场景，歌词关键字按主题配色。"
+            },
+            "bravaisHome": {
+                "title": "Bravais 首页",
+                "description": "窗口够宽时，首页中间的信息条加宽成「书背 + 目录页」两栏，本页工具里多了有限墙模式开关。Folia 歌单有了移除模式，列表和墙上都能按 X 把歌移出。"
+            },
+            "moreDetails": {
+                "title": "更多改进",
+                "description": "修复部分网络下启动后闪退：更新检查、模组市场和音源的请求碰到服务器回异常状态码时，只算这次请求失败，不再让应用退出。提示改到右侧，同类提示原地替换、不再刷屏。可以导出和导入全部设置。漫游背景新增字符画效果。修复 Windows 上高采样率音源导出视频失败。"
+            }
+        },
+        "v0_8_3": {
+            "intro": "欢迎来到 0.8.3「Fresco Update」：这是一次重大更新。网易云改由社区音源模组提供，没装的平台也能匿名取到歌词；本地曲库以文件标签为准、在线只补缺；新增歌词样式「调谐」；Bravais 首页信息条在宽窗口里变成两栏。",
+            "communitySources": {
+                "title": "网易云成了社区模组",
+                "description": "网易云不再内置，改由社区音源模组提供，在模组市场一键安装，市场还能直接安装和更新 GitHub 上发布的音源模组。全新安装默认打开社区模组。内置的汽水音源已移除，老用户可以保留官方签名的存档版。"
+            },
+            "lyricFallback": {
+                "title": "匿名歌词保底",
+                "description": "没装某个平台或平台还没就绪时，从 QQ 音乐、酷狗、网易云的网页接口匿名取歌词、歌曲信息和副歌，结果标「匿名」。在「设置 → 音源」开关。匹配也认得歌手别名和标题里的译名了。"
+            },
+            "localLibrary": {
+                "title": "本地曲库",
+                "description": "本地歌以文件标签为准，在线数据只补缺。新增「设置 → 本地曲库」：在线补全开关、忽略规则、文件夹监视。播放页可以编辑歌曲信息、一键还原成文件里的，本地页签按对象分组，能直接匹配歌词和元数据。"
+            },
+            "tune": {
+                "title": "歌词样式：调谐",
+                "description": "字符画场景里漂着像素歌词，有个小角色陪你听：随音乐和歌词做动作，闲着时做些桌宠小动作，唱到关键字会拿出道具。控制页签里能一键切换场景，歌词关键字按主题配色。"
+            },
+            "bravaisHome": {
+                "title": "Bravais 首页",
+                "description": "窗口够宽时，首页中间的信息条加宽成「书背 + 目录页」两栏，本页工具里多了有限墙模式开关。Folia 歌单有了移除模式，列表和墙上都能按 X 把歌移出。"
+            },
+            "moreDetails": {
+                "title": "更多改进",
+                "description": "提示改到右侧，同类提示原地替换、不再刷屏。可以导出和导入全部设置。漫游背景新增字符画效果。修复 Windows 上高采样率音源导出视频失败。"
+            }
+        },
+        "v0_8_2": {
+            "intro": "欢迎来到 0.8.2「Severance Update SP2」：这是 0.8.0 的第二个热修复版本。0.8.1 起，旧版本导入的本地文件夹在重启后读不到、歌放不了，重新导入也存不住；现在启动时会列出这些文件夹，逐个选回原来的文件夹就能恢复，歌单、歌词匹配和评论都会保留。以下仍是 Severance Update 带来的内容：音源都变成了可以开关的模组，新增模组市场、能混放各家歌曲的 Folia 歌单、给歌写评论的「时刻」，以及分轨调音台。",
+            "sourceMods": {
+                "title": "音源都是模组了",
+                "description": "十家内置音源都改成了音源模组，在「设置 → 音源」逐家开关、看占用、清除数据。第一次打开时会问你用哪些平台。新增洛雪音源，可以导入自定义源脚本。"
+            },
+            "modMarket": {
+                "title": "模组市场",
+                "description": "在模组窗口里浏览、安装、更新和卸载模组。模组系统默认开启，第三方的社区模组要先在模组页打开开关。"
+            },
+            "foliaPlaylists": {
+                "title": "Folia 歌单",
+                "description": "一张歌单里能放不同来源的歌。平台歌单和专辑可以存成 Folia 歌单，之后从原歌单更新，也能导出、导入。原来的本地歌单已经并进来，首页页签分成了两级。"
+            },
+            "moments": {
+                "title": "时刻",
+                "description": "速记簿多了第四页「时刻」：给歌打标签、写评论、在时间轴上留记号，记号会显示在进度条上。评论可以导出和导入。"
+            },
+            "stemMixer": {
+                "title": "分轨调音台",
+                "description": "音频效果器里新增分轨调音台，用显卡实时把歌分成鼓、贝斯、其他、人声四轨，各自调强度，一键切成伴奏或只听人声。"
+            },
+            "moreDetails": {
+                "title": "更多改进",
+                "description": "进度条标出副歌起点。主窗口可以整体缩放。装了完整版 ffmpeg 时能导出带透明通道的视频。搜索结果滚到底自动加载更多。"
+            }
+        },
+        "v0_8_1": {
+            "intro": "欢迎来到 0.8.1「Severance Update SP1」：这是 0.8.0 的热修复版本。安装器会修好装在某些目录时一启动就退出的问题；启动被卡巴斯基等安全软件拦下时，弹窗会说明原因和办法；QQ 音乐的私人 FM 续歌时会往后翻页，下架的歌会标出来并帮你找能放的其他版本。以下仍是 Severance Update 带来的内容：音源都变成了可以开关的模组，新增模组市场、能混放各家歌曲的 Folia 歌单、给歌写评论的「时刻」，以及分轨调音台。",
+            "sourceMods": {
+                "title": "音源都是模组了",
+                "description": "十家内置音源都改成了音源模组，在「设置 → 音源」逐家开关、看占用、清除数据。第一次打开时会问你用哪些平台。新增洛雪音源，可以导入自定义源脚本。"
+            },
+            "modMarket": {
+                "title": "模组市场",
+                "description": "在模组窗口里浏览、安装、更新和卸载模组。模组系统默认开启，第三方的社区模组要先在模组页打开开关。"
+            },
+            "foliaPlaylists": {
+                "title": "Folia 歌单",
+                "description": "一张歌单里能放不同来源的歌。平台歌单和专辑可以存成 Folia 歌单，之后从原歌单更新，也能导出、导入。原来的本地歌单已经并进来，首页页签分成了两级。"
+            },
+            "moments": {
+                "title": "时刻",
+                "description": "速记簿多了第四页「时刻」：给歌打标签、写评论、在时间轴上留记号，记号会显示在进度条上。评论可以导出和导入。"
+            },
+            "stemMixer": {
+                "title": "分轨调音台",
+                "description": "音频效果器里新增分轨调音台，用显卡实时把歌分成鼓、贝斯、其他、人声四轨，各自调强度，一键切成伴奏或只听人声。"
+            },
+            "moreDetails": {
+                "title": "更多改进",
+                "description": "进度条标出副歌起点。主窗口可以整体缩放。装了完整版 ffmpeg 时能导出带透明通道的视频。搜索结果滚到底自动加载更多。"
+            }
+        },
+        "v0_8_0": {
+            "intro": "欢迎来到 0.8.0「Severance Update」：这是一次重大更新。音源都变成了可以开关的模组，新增模组市场、能混放各家歌曲的 Folia 歌单、给歌写评论的「时刻」，以及分轨调音台。",
+            "sourceMods": {
+                "title": "音源都是模组了",
+                "description": "十家内置音源都改成了音源模组，在「设置 → 音源」逐家开关、看占用、清除数据。第一次打开时会问你用哪些平台。新增洛雪音源，可以导入自定义源脚本。"
+            },
+            "modMarket": {
+                "title": "模组市场",
+                "description": "在模组窗口里浏览、安装、更新和卸载模组。模组系统默认开启，第三方的社区模组要先在模组页打开开关。"
+            },
+            "foliaPlaylists": {
+                "title": "Folia 歌单",
+                "description": "一张歌单里能放不同来源的歌。平台歌单和专辑可以存成 Folia 歌单，之后从原歌单更新，也能导出、导入。原来的本地歌单已经并进来，首页页签分成了两级。"
+            },
+            "moments": {
+                "title": "时刻",
+                "description": "速记簿多了第四页「时刻」：给歌打标签、写评论、在时间轴上留记号，记号会显示在进度条上。评论可以导出和导入。"
+            },
+            "stemMixer": {
+                "title": "分轨调音台",
+                "description": "音频效果器里新增分轨调音台，用显卡实时把歌分成鼓、贝斯、其他、人声四轨，各自调强度，一键切成伴奏或只听人声。"
+            },
+            "moreDetails": {
+                "title": "更多改进",
+                "description": "进度条标出副歌起点。主窗口可以整体缩放。装了完整版 ffmpeg 时能导出带透明通道的视频。搜索结果滚到底自动加载更多。"
+            }
         }
     },
     "export": {
@@ -7350,7 +8158,43 @@ export default {
         "localInfoSkippedCount": "已跳过 {{count}} 首本地信息歌曲",
         "useLocalInfoForSelected": "使用本地信息（{{count}}）",
         "coverCacheFailed": "元数据已保存，但封面缓存失败；在线地址可用时仍会继续显示封面。",
-        "lyricsNotAppliedOtherSaved": "歌词未应用，其他选择已保存。"
+        "lyricsNotAppliedOtherSaved": "歌词未应用，其他选择已保存。",
+        "matchLyricsAction": "匹配歌词",
+        "matchMetadataAction": "匹配元数据",
+        "titleLabel": "标题",
+        "fieldSourcesLabel": "标题、歌手、专辑和封面的来源",
+        "infoGroupLabel": "信息",
+        "fieldSourcesHeading": "来源",
+        "fieldSourceTagsHint": "文件标签：读自音频文件里写的标签",
+        "fieldSourceFileHint": "文件：音频文件内嵌的封面，或同一文件夹里的封面图",
+        "fieldSourceFilenameHint": "文件名：文件里没有这一项，是从文件名里读出来的",
+        "fieldSourceOnlineHint": "在线补全：由自动匹配从在线结果填上；「还原为文件元数据」能撤掉它",
+        "fieldSourceManualHint": "手动：在匹配窗口里选的或手动改的，自动匹配和还原都不会动它",
+        "fieldSourceEmptyHint": "无：文件里没有，也还没有补上",
+        "fieldSourceTags": "文件标签",
+        "fieldSourceFile": "文件",
+        "fieldSourceFilename": "文件名",
+        "fieldSourceOnline": "在线补全",
+        "fieldSourceManual": "手动",
+        "fieldSourceEmpty": "无",
+        "lyricOriginFile": "歌词文件",
+        "lyricOriginUpload": "手动导入",
+        "lyricOriginEmbedded": "文件内嵌",
+        "lyricOriginOnline": "自动匹配",
+        "lyricOriginManual": "手动匹配",
+        "lyricOriginMod": "模组提供",
+        "lyricOriginSearchStopped": "未找到 · 已停止自动搜索",
+        "lyricOriginSearchStoppedHint": "连续两次没有搜到这首歌的歌词，播放时不再自动联网搜索。在「匹配歌词」里点搜索或选定歌词、或运行「自动匹配最佳歌词」后恢复；改了歌名、歌手、换了文件或多开了音源也会恢复；打开「自动使用最佳歌词」也会恢复。",
+        "restoreToFileMetadata": "还原为文件元数据",
+        "restoreToFileMetadataHint": "把被自动匹配改掉的标题、歌手、专辑和封面换回文件里的；手动改过的不动",
+        "restoreToFileMetadataNothing": "这首歌没有被自动匹配改过的信息",
+        "restoreToFileMetadataDone": "已还原为文件元数据",
+        "restoreToFileMetadataFailed": "还原文件元数据失败",
+        "deletePlaylistMessage": "只删这张歌单，里面的歌不受影响。删除后不能恢复。",
+        "folderUnreadable": "文件夹“{{folder}}”现在读不到。",
+        "folderScanEmpty": "文件夹“{{folder}}”里一个文件都没读到。",
+        "folderUnavailableNote": "曲库里已有的歌没有动。确实要清空一个文件夹，请把它从曲库移除。",
+        "playlistExportSkipped": "有 {{count}} 首不是本地文件，没有导出。"
     },
     "localCollectionCover": {
         "menuLabel": "设置封面",
@@ -8049,7 +8893,20 @@ export default {
         "save": "保存",
         "recording": "录制中",
         "startingSoon": "即将开始",
-        "openSettings": "遥控窗口设置"
+        "openSettings": "遥控窗口设置",
+        "startRendering": "导出透明视频",
+        "rowFormat": "格式",
+        "rowBackground": "背景",
+        "exportOpaque": "不透明",
+        "exportTransparent": "透明",
+        "opaqueNote": "录制窗口，含声音",
+        "tools": "工具",
+        "formatProres": "ProRes",
+        "formatVp9": "VP9",
+        "formatQtrle": "Animation",
+        "rendering": "渲染中",
+        "alphaNeedsFfmpeg": "透明需要 ffmpeg",
+        "alphaNeedsFfmpegHint": "透明导出需要本机安装的完整版 ffmpeg。可在 设置 → 妙控窗 → 透明视频导出 中选择。"
     },
     "aiHelp": {
         "openButton": "遇到问题？",
@@ -8243,7 +9100,11 @@ export default {
                 "toolsPanel": "工具面板",
                 "toolsQuick": "一次性动作",
                 "toolsVolume": "音量",
-                "toolsAppearance": "墙面外观"
+                "toolsAppearance": "墙面外观",
+                "homeSpine": "书背",
+                "homeContents": "目录页",
+                "pageTools": "本页工具",
+                "obi": "腰封"
             },
             "audioEqualizer": {
                 "panel": "音频效果器",
@@ -8921,7 +9782,10 @@ export default {
                 "filterSearch": "放大镜才是搜索在线平台（首页上也可以按 /）：整条信息条换成带框的搜索框，提交之后去搜索页看结果。",
                 "toolsQuick": "右下角那颗是墙面工具。顶上一排图标是一次性动作：定位正在播放、打乱队列、为当前歌曲生成主题、播放队列、前往 Lattice、前往播放页；指针停在图标上能看到名字和快捷键。",
                 "toolsVolume": "中间是音量，和播放条上的是同一份；点左边的图标静音。",
-                "toolsAppearance": "最下面是墙面外观：透光在三档之间轮换，还有海报叠色和开灯 / 关灯。向左滑这颗按钮，直接打开命令面板。"
+                "toolsAppearance": "最下面是墙面外观：透光在三档之间轮换，还有海报叠色和开灯 / 关灯。向左滑这颗按钮，直接打开命令面板。",
+                "homeBook": "窗口够宽（1100px 以上）时，首页的信息条像一本摊开的书：左边一条书背，放页签、账户和 app 工具；右边一页目录，放这一页的分区、直达和本页工具。窗口窄了，它退回一道 120px 的窄缝，东西大多还在，多数只剩图标。",
+                "homePageTools": "目录页最底下是「本页工具」：这一页有「过滤当前页」「有限墙模式」的话，它们排在最前，后面是这一页签自己的动作——本地是目录、导入文件夹、刷新，Folia 是新建歌单、导入歌单这些。最多四项成行，排不下的在「⋯」里。",
+                "dockObi": "还没登录时，头像换成一条横跨书背和目录页的腰封：「连接在线平台」，下面一行写着当前平台和「未登录」。点它打开同一个登录窗口；在线音源和 Folia 页签上都有它，登录之后它收起，换回书背上的头像。"
             },
             "queueShuffle": {
                 "noMode": "Folia 不提供传统的随机播放模式，循环按钮也不会切到随机。想随机听，就打乱当前队列。",
@@ -9382,7 +10246,9 @@ export default {
                 "expand": "信息条右端那颗墨色的方钮是「展开整页」。",
                 "canvas": "展开整页之后整张纸斜着铺开：这一页的信息条横在上面，每首歌是一张笔记本卡，仍旧按来源分组，组头多一颗「选中本组」；右边一列是跳到栏和操作提示，另外两页收成细纸带压在左下角。Esc 先取消选择，没有选择时收回侧栏。",
                 "drag": "拖动卡片整理顺序。只能在自己那一组里挪，松手时吸附到最近的位置。触屏上先按住卡片，拿起来了再拖。",
-                "select": "在空白处拖出一个框，框住的卡片就选中了；按住 {{mod}} 点卡片可以逐张加减。选中的卡片旁边浮出一块板：入队、加入歌单、移出、取消选择。选中的来自不同来源时，加入歌单是灰的。"
+                "select": "在空白处拖出一个框，框住的卡片就选中了；按住 {{mod}} 点卡片可以逐张加减。选中的卡片旁边浮出一块板：入队、加入歌单、移出、取消选择。选中的来自不同来源时，加入歌单是灰的。",
+                "handleDrag": "标签按住不放（或按住往上 / 往下划）可以拖动，挪到合适的高度松手就存进设置里的「悬浮标签高度」，下次还在这。",
+                "tabCycle": "不用点页签也能换页：速记簿开着时按 Tab 换到下一页，Shift + Tab 回到上一页，速记簿、播放历史、播放队列、时刻四页轮着走。"
             }
         }
     },
@@ -9594,4 +10460,485 @@ export default {
         "offerConfirm": "开始检测",
         "offerLater": "以后再说"
     },
+    "songNotes": {
+        "title": "时刻",
+        "hint": "给歌打标签、写评论、在时间轴上留记号。从速记簿移除一首歌，它的评论还在。",
+        "idleHint": "现在没在播歌。点一首最近评论过的看看，或放一首歌再来写。",
+        "recent": "最近评论",
+        "empty": "还没有评论。放一首歌，在这里写几句、打个标签，或用命令面板的「记下这个时刻」（也能放进播放胶囊右侧的按钮）记下一个时刻。",
+        "viewing": "在看",
+        "backToPlaying": "回到正在播放",
+        "tags": "标签",
+        "addTag": "标签",
+        "tagPlaceholder": "输入标签，Enter 加上",
+        "removeTag": "去掉标签「{{tag}}」",
+        "timeline": "时间轴注释",
+        "seekTo": "跳到 {{at}}",
+        "sortLabel": "排序",
+        "sortWritten": "按写的时间",
+        "sortTimeline": "按时间轴",
+        "commentCount_one": "{{count}} 条",
+        "commentCount_other": "{{count}} 条",
+        "timedCount_one": "{{count}} 处",
+        "timedCount_other": "{{count}} 处",
+        "tagsOnly_one": "只有标签 · {{count}} 个",
+        "tagsOnly_other": "只有标签 · {{count}} 个",
+        "markOnly": "标记在 {{at}}",
+        "markOnlyShort": "（只留了标记）",
+        "listLabel": "评论",
+        "untimedGroup": "没挂时刻的",
+        "noComments": "这首还没写过评论。在下面写第一条吧。",
+        "edit": "编辑",
+        "edited": "改过",
+        "delete": "删除",
+        "confirmDelete": "再点一次删除",
+        "composerLabel": "写评论",
+        "composerPlaceholder": "写点什么……",
+        "composerHint": "Enter 记下 · Shift + Enter 换行",
+        "pinAt": "挂在",
+        "pinHint": "这条评论挂在按下「记下」那一刻的位置",
+        "pinUnavailable": "只有正在播的这首能挂时刻",
+        "submit": "记下",
+        "pinNow": "记下这个时刻",
+        "pinPlaceholder": "写一句（可以不写）",
+        "pinKeys": "Enter 保存 · Esc 只留标记，不写字",
+        "pinDiscard": "不记了",
+        "markedAt": "已在 {{at}} 留了标记",
+        "overviewRemoveHint": "评论到「时刻」页里删",
+        "tooManyComments": "这首歌的评论满了（最多 {{count}} 条）",
+        "tooManyTags": "这首歌的标签满了（最多 {{count}} 个）",
+        "stageSong": "外部播放器的歌不能写评论",
+        "catalogNumber": "No. {{number}}",
+        "untagged": "未加标签",
+        "searchPlaceholder": "搜歌名、歌手、标签、评论",
+        "searchEmpty": "没有搜到。换个词试试。",
+        "playGroup": "播放这一组",
+        "collectGroup": "这一组加入速记簿",
+        "manageTag": "整理标签",
+        "tagEditorTitle": "整理标签 #{{tag}}",
+        "renameTag": "改名",
+        "mergeAsk": "已经有标签 #{{tag}}，合并过去？",
+        "merge": "合并",
+        "cancel": "取消",
+        "moveTagEarlier": "往前挪",
+        "moveTagLater": "往后挪",
+        "deleteTag": "删除标签",
+        "confirmDeleteTag": "再点一次删除（评论不受影响）",
+        "tagRenamed": "已改名为 #{{tag}}",
+        "tagMerged": "已合并到 #{{tag}}",
+        "tagDeleted": "已删除标签 #{{tag}}",
+        "batchTag": "打标签",
+        "batchTagTitle_one": "给 {{count}} 首打标签",
+        "batchTagTitle_other": "给 {{count}} 首打标签",
+        "batchTagPlaceholder": "输入标签，Enter 打上",
+        "batchTagApply": "打上",
+        "batchTagExisting": "已有的标签",
+        "batchTagPresent": "这些歌上的标签（点了去掉）",
+        "removeTagFromSelection": "从选中的歌上去掉 #{{tag}}",
+        "taggedSongs_one": "给 {{count}} 首打上了 #{{tag}}",
+        "taggedSongs_other": "给 {{count}} 首打上了 #{{tag}}",
+        "taggedSkipped_one": "（{{count}} 首没打上：外部播放器的歌，或标签已满）",
+        "taggedSkipped_other": "（{{count}} 首没打上：外部播放器的歌，或标签已满）",
+        "tagNoneTaken_one": "{{count}} 首都没打上：外部播放器的歌，或标签已满",
+        "tagNoneTaken_other": "{{count}} 首都没打上：外部播放器的歌，或标签已满",
+        "untaggedSongs_one": "从 {{count}} 首上去掉了 #{{tag}}",
+        "untaggedSongs_other": "从 {{count}} 首上去掉了 #{{tag}}",
+        "alreadyTagged": "这些歌都已经有 #{{tag}} 了",
+        "removeFromTag": "移出这个标签",
+        "openComments": "看评论与标签",
+        "tagCommandDescription_one": "在速记簿「时刻」里看带这个标签的 {{count}} 首",
+        "tagCommandDescription_other": "在速记簿「时刻」里看带这个标签的 {{count}} 首",
+        "transferLabel": "时刻（歌的评论与标签）",
+        "transferHint": "导出成一个文件，在别的设备上导入。导入只添加缺少的，已有的评论和标签不动。也认「音乐笔记」模组导出的文件。",
+        "exportFile": "导出文件",
+        "importFile": "导入文件…",
+        "exporting": "正在导出…",
+        "importing": "正在导入…",
+        "exportDone_one": "已导出 {{count}} 首歌的时刻",
+        "exportDone_other": "已导出 {{count}} 首歌的时刻",
+        "exportDoneSkipped_one": "已导出 {{count}} 首歌的时刻；{{skipped}} 首没有写进去（曲库里已经没有的本地歌，或认不出来源的歌）",
+        "exportDoneSkipped_other": "已导出 {{count}} 首歌的时刻；{{skipped}} 首没有写进去（曲库里已经没有的本地歌，或认不出来源的歌）",
+        "exportEmpty": "还没有可以导出的时刻",
+        "exportFailed": "导出失败：读不出时刻的数据",
+        "importModLabel": "从「音乐笔记」模组导入",
+        "importModHint_one": "这台设备上的模组里有 {{count}} 首歌的笔记。正文变成评论，书签变成带时刻的评论，标签照搬；只添加缺少的。",
+        "importModHint_other": "这台设备上的模组里有 {{count}} 首歌的笔记。正文变成评论，书签变成带时刻的评论，标签照搬；只添加缺少的。",
+        "importModButton": "导入",
+        "importConfirmTitle": "导入时刻",
+        "importConfirmBody": "歌 {{songs}} 首 · 评论 {{comments}} 条 · 标签 {{tags}} 个。已经有的不会重复添加。",
+        "importConfirmUnmatched_one": "{{count}} 首本地歌在曲库里找不到，不导入：{{titles}}",
+        "importConfirmUnmatched_other": "{{count}} 首本地歌在曲库里找不到，不导入：{{titles}}",
+        "importConfirmInvalid_one": "{{count}} 条记录读不出来，已跳过。",
+        "importConfirmInvalid_other": "{{count}} 条记录读不出来，已跳过。",
+        "importConfirmLookup": "模组只记了在线歌的名字，导入时会向各音源补齐歌的信息，可能要一会儿。",
+        "importEmpty": "这里面没有能导入的歌",
+        "importDone": "已导入：新添 {{added}} 首歌，补充 {{merged}} 首，评论 {{comments}} 条，新标签 {{tags}} 个",
+        "importDoneOverLimit": "已导入：新添 {{added}} 首歌，补充 {{merged}} 首，评论 {{comments}} 条，新标签 {{tags}} 个；{{over}} 条超出上限，没有添加",
+        "importNothing": "没有要添加的：里面的都已经有了",
+        "importFailed": "导入失败，什么都没有改",
+        "fileErrorNotJson": "这不是 JSON 文件",
+        "fileErrorUnknownFormat": "认不出这个文件：不是 Folia 的时刻文件，也不是「音乐笔记」模组导出的",
+        "fileErrorNewerVersion": "这个文件是更新版本的 Folia 写的，请先更新 Folia",
+        "fileErrorDamaged": "文件内容不对，读不出来",
+        "fileErrorTooLarge": "文件太大了",
+        "fileErrorUnreadable": "读不了这个文件",
+        "modHint_one": "「音乐笔记」模组里有 {{count}} 首歌的笔记，可以导入到这里。",
+        "modHint_other": "「音乐笔记」模组里有 {{count}} 首歌的笔记，可以导入到这里。",
+        "modHintImport": "去导入",
+        "modHintDismiss": "不再提示",
+        "exportTooLarge": "时刻太多，超出了一个文件能读回来的上限，没有导出",
+        "importModUnreadable": "读不出「音乐笔记」模组的数据",
+        "fileErrorModNewerVersion": "这是更新版本的「音乐笔记」模组导出的文件，这一版 Folia 还读不了",
+        "saveFailed": "评论没存上（本机存储打不开或已满）"
+    },
+    "foliaTransfer": {
+        "playViaPartlyFailedNote": "有 {{count}} 首没能向 {{source}} 问成（超时或出错），这些保持原样。",
+        "savedViaPartly": "已存成 Folia 歌单「{{name}}」：共 {{count}} 首，{{swapped}} 首改由 {{source}} 播放，{{kept}} 首保持原来的来源（其中 {{failed}} 首没问成）",
+        "noPlaylistCreated": "没有新建歌单。",
+        "nothingSavable": "这里的 {{count}} 首都不能放进歌单",
+        "saved_one": "已存成 Folia 歌单「{{name}}」，共 {{count}} 首",
+        "refreshedNoNewDetached": "「{{name}}」没有新歌；{{detached}} 首已不在原歌单里，仍留在这张歌单中",
+        "refreshedAddedDetached": "已更新「{{name}}」：加了 {{count}} 首；{{detached}} 首已不在原歌单里，仍留在这张歌单中",
+        "playViaRetryNote": "下次「从原歌单更新」时会再试。",
+        "savedNotAsked": "已存成 Folia 歌单「{{name}}」：共 {{count}} 首，都按原来的来源——没能向 {{source}} 询问（{{reason}}）",
+        "savedVia": "已存成 Folia 歌单「{{name}}」：共 {{count}} 首，{{swapped}} 首改由 {{source}} 播放，{{kept}} 首保持原来的来源",
+        "saveAction": "存成 Folia 歌单",
+        "refreshAction": "从原歌单更新",
+        "saveTitle": "存成 Folia 歌单",
+        "refreshTitle": "从原歌单更新",
+        "saveConfirm": "存成歌单",
+        "refreshConfirm": "更新",
+        "fileOriginNotice": "这张歌单的出处是读入的文件写的，Folia 没有核对过。更新会向「{{source}}」读取歌单「{{name}}」（ID：{{id}}），并把里面的新歌加进来。确认一次之后不再询问。",
+        "fileOriginConfirm": "确认并更新",
+        "nameLabel": "歌单名",
+        "playViaLabel": "改由……播放",
+        "playViaKeep": "不换，按原来的来源（{{source}}）",
+        "playViaTarget": "改由 {{source}} 播放",
+        "playViaHint": "只换能精确对应上的歌，其余的保持原来的来源。",
+        "refreshHint": "原歌单里新增的歌会加进来；原歌单里已经没有的歌、你自己加的歌都留在这张歌单里。",
+        "fromPlaylist": "来自 {{source}} 的歌单「{{name}}」",
+        "fromAlbum": "来自 {{source}} 的专辑「{{name}}」",
+        "savedAt": "转存于 {{time}}",
+        "refreshedAt": "上次更新 {{time}}",
+        "playedVia": "改由 {{source}} 播放",
+        "targetNotRegistered": "没有安装或没有启用",
+        "targetSwitchedOff": "已停用",
+        "targetNotConfigured": "还没配置好：先到「设置 → 音源」里把它配置完",
+        "targetUnsupported": "它不能对应这个来源的歌",
+        "targetFailed": "询问超时或出错",
+        "playViaNotAsked": "没能向 {{source}} 询问（{{reason}}）。",
+        "saved": "已存成 Folia 歌单「{{name}}」，共 {{count}} 首",
+        "savedNothing": "没有可以存的歌",
+        "duplicatesNote": "原歌单里重复的 {{count}} 首只存了一条。",
+        "originEmpty": "原歌单读回来是空的，「{{name}}」没有改动",
+        "refreshedAdded": "已更新「{{name}}」：加了 {{count}} 首",
+        "refreshedNoNew": "「{{name}}」没有新歌，已和原歌单对过",
+        "swappedNote": "{{count}} 首改由 {{source}} 播放。",
+        "originSourceMissing": "{{source}} 没有安装或没有启用，读不到原歌单",
+        "originSourceOff": "{{source}} 已停用，读不到原歌单",
+        "originReadFailed": "没能从 {{source}} 读到原歌单",
+        "originReadFailedNote": "可能是没有登录，或者原歌单已经不存在。什么都没有改动。",
+        "nothingWritten": "什么都没有改动。",
+        "failed": "没能完成",
+        "reading": "正在从 {{source}} 读原歌单…",
+        "readingProgress": "正在读原歌单… {{loaded}} / {{total}} 首",
+        "readingCount": "正在读原歌单… 已读 {{loaded}} 首",
+        "asking": "正在向 {{source}} 询问对应的歌曲…（最多约一分钟）",
+        "writing": "正在保存…",
+        "swappedFrom": "原来是 {{source}} 的歌，转存时换成了现在这个来源",
+        "swappedFromUnknown": "转存时换过来源"
+    },
+    "foliaPlaylistFile": {
+        "exportTitle": "导出歌单",
+        "exportDescription": "「{{name}}」· 共 {{count}} 首",
+        "formatLabel": "保存格式",
+        "formatJson": "Folia 歌单文件（JSON）",
+        "formatJsonNote": "完整保存：全部 {{count}} 首，含各个来源的歌、加入时间和出处。之后可以在 Folia 里读回来。",
+        "formatJsonNoteSkips": "写进 {{count}} 首，含各个来源的歌、加入时间和出处；另有 {{skipped}} 首在曲库里找不到文件，写不进去。",
+        "formatM3u": "M3U8 播放列表",
+        "formatM3uNoteAll": "只装得下本地文件：{{count}} 首本地歌都会写进去。别的播放器也能打开。",
+        "formatM3uNoteSkips": "只装得下本地文件：写进 {{count}} 首本地歌，其余 {{skipped}} 首不是本地文件的会丢掉。",
+        "formatM3uNoteNone": "这张歌单里没有本地文件，M3U8 里什么都装不下。",
+        "exportConfirm": "导出",
+        "exportSkippedNote": "有 {{count}} 首在曲库里找不到文件，没有导出。",
+        "exportFailed": "歌单导出失败。",
+        "importTitle": "导入歌单",
+        "reading": "正在读取文件…",
+        "writing": "正在写入歌单…",
+        "close": "关闭",
+        "untitled": "导入的歌单",
+        "detectedJson": "格式：Folia 歌单文件（JSON）",
+        "detectedM3u": "格式：M3U / M3U8 播放列表（只含本地文件）",
+        "nameLabel": "歌单名",
+        "summary": "文件里有 {{total}} 首，将导入 {{count}} 首",
+        "songCount": "{{count}} 首",
+        "localMatched": "在曲库里认出 {{matched}} 首",
+        "unavailableNote": "{{count}} 首的来源在这台设备上现在不可用。它们照样会导入，来源可用之后就能播放。",
+        "localUnmatched": "{{count}} 首本地歌在曲库里找不到对应的文件，不会导入。",
+        "localUnmatchedNamed": "{{count}} 首本地歌在曲库里找不到对应的文件，不会导入：{{titles}}",
+        "duplicateNote": "{{count}} 首在文件里重复出现，只留一条。",
+        "invalidNote": "文件里有 {{count}} 条读不出来，已略过。",
+        "mismatchedIdNote": "文件里有 {{count}} 条在线歌的 id 和它的来源对不上（显示的和实际会播的可能不是同一首），没有导入。",
+        "m3uSummary": "文件里有 {{total}} 条路径，{{count}} 条对上了曲库里的歌",
+        "m3uSkipped": "{{count}} 条路径没对上或对上不止一首，不会导入。",
+        "nothingToImport": "没有能导入的歌。",
+        "nothingWritten": "没有写入任何东西。",
+        "favoriteLabel": "这是导出的「我喜欢的音乐」",
+        "existingLabel": "已经有一张同名的歌单",
+        "asNew": "新建一张歌单",
+        "asNewNote": "两张歌单会同名。",
+        "mergeInto": "并入「{{name}}」",
+        "mergeNote": "已经在里面的歌不重复加；并进去的歌排在最后。",
+        "importConfirm": "导入",
+        "imported": "已导入歌单「{{name}}」，共 {{count}} 首",
+        "errorNotJson": "这个文件的 JSON 内容不完整或已损坏，读不出来。",
+        "errorNotFoliaPlaylist": "这是一个 JSON 文件，但不是 Folia 歌单文件。",
+        "errorNewerVersion": "这个歌单文件是更新版本的 Folia 导出的，这一版读不了。请先更新 Folia。",
+        "errorDamaged": "这个 Folia 歌单文件的内容不完整或已损坏。",
+        "errorTooLarge": "文件太大，或者里面的歌超过 {{max}} 首。",
+        "errorUnknownFormat": "认不出这个文件：既不是 Folia 歌单文件（JSON），也不是 M3U / M3U8 播放列表。",
+        "errorUnreadable": "读不了这个文件。"
+    },
+    "foliaPlaylistOrder": {
+        "changed": "歌单有增减，请重新打开编辑器以载入最新顺序。",
+        "sortNotice": "将全部 {{count}} 张歌单（含暂存区）按名称从 A 到 Z 排列吗？保存后无法撤销",
+        "sortTitle": "按名称排序全部歌单？",
+        "sort": "按名称排序",
+        "selectedCount": "已选 {{count}} 张",
+        "finishStaging": "暂存区里还有歌单，插回列表后才能保存。",
+        "listEmpty": "歌单都在暂存区里，把它们插回来。",
+        "stageHint": "选中歌单后放进这里，再整组插回想要的位置。",
+        "insertHint": "拖动整组到两张歌单之间，或点列表行尾的插入键。",
+        "insertBefore": "将暂存的歌单插在「{{title}}」前",
+        "dragCount": "移动 {{count}} 张",
+        "dragSong": "拖动这张歌单或已选歌单",
+        "songCount": "{{count}} 张",
+        "list": "歌单顺序",
+        "edit": "调整歌单顺序"
+    },
+    "foliaPlaylist": {
+        "rejectedNote": "有 {{count}} 首没能放进去",
+        "clearScratchpad": "清空速记簿",
+        "noneAdded": "这些歌都放不进歌单",
+        "allDuplicates": "这 {{duplicates}} 首都已在「{{name}}」里",
+        "addedSome": "加了 {{added}} 首到「{{name}}」，{{duplicates}} 首已在歌单里",
+        "added": "加了 {{added}} 首到「{{name}}」",
+        "created": "已新建「{{name}}」",
+        "navidromeUnconfigured": "未配置 Navidrome",
+        "localMissing": "曲库里没有这个文件",
+        "sourceMissing": "音源未安装",
+        "sourceOff": "音源已停用"
+    },
+    "localPlaylistOrder": {
+        "edit": "调整歌曲顺序",
+        "list": "歌曲顺序",
+        "songCount": "{{count}} 首",
+        "dragSong": "拖动这首歌或已选歌曲",
+        "dragCount": "移动 {{count}} 首",
+        "insertBefore": "将暂存的歌插在《{{title}}》前",
+        "insertStart": "插到开头",
+        "insertEnd": "插到末尾",
+        "stageTitle": "暂存区",
+        "dragGroup": "拖动整组到列表里",
+        "insertHint": "拖动整组到两首歌之间，或点列表行尾的插入键。",
+        "stageHint": "选中歌曲后放进这里，再整组插回想要的位置。",
+        "listEmpty": "歌曲都在暂存区里，把它们插回来。",
+        "finishStaging": "暂存区里还有歌，插回列表后才能保存。",
+        "unsaved": "顺序已改动，尚未保存",
+        "selectAll": "全选",
+        "selectedCount": "已选 {{count}} 首",
+        "stageSelected": "放入暂存区",
+        "sort": "按标题排序",
+        "sortTitle": "按标题排序整个歌单？",
+        "sortNotice": "将全部 {{count}} 首歌（含暂存区）按标题从 A 到 Z 排列吗？保存后无法撤销",
+        "undo": "撤销",
+        "redo": "重做",
+        "changed": "歌单已变更，请重新打开编辑器以载入最新顺序。",
+        "failed": "保存失败，请重试。",
+        "saving": "正在保存…"
+    },
+    "sourcesSettings": {
+        "groupList": "音源",
+        "groupNotices": "接管与覆盖",
+        "groupInstall": "安装",
+        "groupOther": "其它来源",
+        "searchStates": "启用、只用于匹配、停用",
+        "listFoot": "停用的音源不在切换器、登录窗口、搜索和歌词来源里出现，队列和歌单里它的歌留着，重新启用就回来。「只用于匹配」只给本地歌配歌词和信息，按未登录对待。橡皮擦是清除数据：登出并删掉缓存和模组数据，会先确认；停用不删数据。",
+        "empty": "没有读到音源。",
+        "stateEnabled": "启用",
+        "stateMatching": "只用于匹配",
+        "stateDisabled": "停用",
+        "matchOnlyUnknown": "还没在这台电脑上运行过，启用一次后才知道能否只用于匹配",
+        "tierHost": "应用自带（未迁成模组）",
+        "tierBuiltin": "内置模组",
+        "tierOverride": "覆盖副本",
+        "tierUser": "第三方模组",
+        "tierTakeover": "接管的模组",
+        "runHost": "主进程里的部分照常运行",
+        "runHostHidden": "只在界面里隐藏，主进程里的部分照常运行",
+        "run_starting": "启动中",
+        "run_stopped": "没有运行",
+        "run_mod-off": "模组页里关着它的模组，这里暂不生效",
+        "runFailed": "没能启动：{{error}}",
+        "usage": "数据 {{data}} · 缓存 {{cache}}",
+        "hostNote": "这个平台还没迁成音源模组，由应用自己注册。停用和只用于匹配只改它在界面里出不出现：它在主进程里的部分不受影响，照常运行。清除数据要等它迁成模组后才有；现在要清掉登录，请先切回启用，再在登录窗口里退出。",
+        "selfSignedNote": "连接你自己填写的服务器（例如家里的 NAS）时，它会接受那台服务器的自签证书。",
+        "clearData": "清除数据",
+        "clearDataTip": "清除{{name}}的数据…",
+        "clearDone": "已清除{{name}}的数据；它再运行时是未登录的状态。",
+        "clearPartial": "{{name}}的数据只清除了一部分，没删掉的写在运行日志里。",
+        "clearFailed": "{{name}}的数据没有清除：{{reason}}",
+        "externalMissing": "{{name}} · 未安装",
+        "externalInstall": "安装推荐模组",
+        "externalInstalling": "正在安装…",
+        "externalFindMods": "去模组市场找音源模组",
+        "externalInstalledOff": "{{name}}的推荐模组已装好，还没启用，可以在模组页里启用它。",
+        "switchFailed": "{{name}}没有切换：{{reason}}",
+        "noticeActionFailed": "「{{name}}」没有改成：{{reason}}",
+        "actionAssignClaim": "交给它接管…",
+        "actionConfirmOverride": "确认替代…",
+        "notice_claim-unconfirmed": "「{{mod}}」声明要接管{{source}}，还没经你确认，现在以它自己的名字运行。确认后它会用上你在这个平台已有的登录。",
+        "notice_claim-taken": "「{{mod}}」也要接管{{source}}，但{{source}}现在由「{{other}}」接管，所以它没有加载。",
+        "notice_claim-signature-invalid": "「{{mod}}」签名之后文件被改过，不能接管别的音源，只能以它自己的名字运行。",
+        "notice_claim-unknown-source": "「{{mod}}」要接管的{{source}}不在内置音源的受信表里，不能接管。",
+        "notice_claim-outside-row": "「{{mod}}」要接管的旧数据超出了{{source}}本来的那些，不能接管。",
+        "notice_claim-not-official": "「{{mod}}」要接管的{{source}}已经不再内置，只有官方签名的存档版能接管它、用上原来的登录；「{{mod}}」只能以它自己的名字运行。",
+        "notice_override-unconfirmed": "模组目录里有「{{mod}}」的 v{{version}}（官方签名，比内置的新），确认后替代内置副本。",
+        "notice_override-not-verified": "模组目录里「{{mod}}」的 v{{version}} 没有通过官方签名校验，继续用内置副本。",
+        "notice_override-not-newer": "模组目录里「{{mod}}」的 v{{version}} 不比内置副本新，继续用内置副本。",
+        "notice_override-host-range": "模组目录里「{{mod}}」的 v{{version}} 要的 Folia 版本和这个版本不符，继续用内置副本。",
+        "notice_override-superseded": "「{{mod}}」的 v{{version}} 没有加载：内置副本已经由「{{other}}」替代。",
+        "notice_bundled-source-missing": "安装包声明带了{{source}}，却找不到它的内置副本，安装可能损坏，请重新安装 Folia；「{{mod}}」因此没有加载。",
+        "notice_shadowed": "内置的「{{mod}}」现在由「{{other}}」替代。",
+        "notice_override-running": "「{{mod}}」现在用的是模组目录里的 v{{version}}，替代了内置副本。",
+        "installLabel": "安装音源模组",
+        "installHint": "装好的音源模组和其他模组一起管理，也可以把 zip 拖进模组列表。",
+        "installZipLabel": "从 zip 安装音源模组",
+        "installZipHint": "社区模组关着时只能装官方签名的音源模组。",
+        "installZipButton": "选择 zip",
+        "installButton": "打开模组",
+        "navidromeLabel": "Navidrome",
+        "navidromeHint": "自建的音乐服务器，不是音源模组，在「设置 → 连接与集成」里连接。",
+        "navidromeButton": "去连接",
+        "openFromLyrics": "去「音源」里打开",
+        "groupFallback": "匿名保底",
+        "fallbackToggle": "匿名歌词与信息保底",
+        "fallbackHint": "没有装某个平台、或平台没就绪时，匿名从平台网页接口取歌词、歌曲信息和副歌；发出的是歌名、歌手、时长和平台的歌曲 id",
+        "fallbackStatus_source": "由音源提供",
+        "fallbackStatus_fallback": "保底在用",
+        "fallbackStatus_switched-off": "你停用了这个平台",
+        "fallbackStatus_paused": "暂停到 {{time}}（被限流或连不上）",
+        "fallbackStatus_not-in-build": "这个版本不带",
+        "fallbackStatus_waiting": "还没开始（等音源启动、开箱引导答完）",
+        "errors": {
+            "source-cannot-match-only": "这个音源不能只用于匹配",
+            "source-not-found": "找不到这个音源",
+            "source-not-a-mod": "它还没迁成音源模组，清除数据暂不可用",
+            "no-electron-bridge": "只有桌面版能做",
+            "mod-content-unverifiable": "读不出模组的文件",
+            "claim-signature-invalid": "签名和文件对不上",
+            "claim-not-official": "只有官方签名的存档版能接管它",
+            "mod-does-not-claim": "这个模组没有声明接管它",
+            "source-is-carried": "安装包带着这个音源，不能由别的模组接管",
+            "mod-system-disabled": "模组系统没开，现在不能清除",
+            "unknown": "未知原因"
+        }
+    },
+    "sourcesOnboarding": {
+        "title": "你用哪些平台听歌？",
+        "description": "勾上你在用的平台。没勾的不会显示，停用的也不在后台运行；一个都不勾也能听本地音乐。",
+        "nameSeparator": "、",
+        "noticeSeparator": "：",
+        "matchingNote_one": "{{names}}不勾也会在后台留着，只给本地歌配歌词和信息。",
+        "matchingNote_other": "{{names}}不勾也会在后台留着，只给本地歌配歌词和信息。",
+        "settingsHint": "之后可在「设置 → 音源」里改。",
+        "navidromeNote": "Navidrome 是你自己架设的音乐服务器，不在上面这张表里，在设置里连接。",
+        "navidromeButton": "去设置连接",
+        "externalTag": "第三方模组",
+        "moreSources": "浏览更多音源模组"
+    },
+    "localFolderAccess": {
+        "title": "重新选择本地文件夹",
+        "description": "这次更新带来的安全改动让旧版本记下的文件夹访问权限失效了，下面这些文件夹里的歌暂时放不了。逐个点「重新选择」，选回原来的文件夹就能恢复，歌单、歌词匹配和评论都会保留。",
+        "songCount_one": "{{count}} 首歌",
+        "songCount_other": "{{count}} 首歌",
+        "pick": "重新选择",
+        "result": {
+            "restored": "已恢复",
+            "scanning": "正在处理…",
+            "mismatch": "选的文件夹里没有这些歌，请选原来的文件夹",
+            "failed": "没能恢复，请再试一次",
+            "retry": "请再点一次「重新选择」"
+        },
+        "laterHint": "这一页只出现一次。以后也可以在本地文件夹上点「重新导入」，选回原来的文件夹。",
+        "later": "以后再说",
+        "done": "完成",
+        "mismatch": "选的文件夹里找不到「{{folder}}」的歌，请选原来的文件夹。",
+        "clickAgain": "再点一次就能选「{{folder}}」的文件夹。"
+    },
+    "externalSources": {
+        "sourceNames": {
+            "netease": "网易云音乐"
+        },
+        "title": "Folia 不再内置{{name}}",
+        "description": "这一版起 Folia 不再自带{{name}}。接下来可以：",
+        "onboardingDescription": "开箱引导里勾选的{{name}}没有装上。接下来可以：",
+        "removeTitle": "移除{{name}}",
+        "removeBody": "不再使用{{name}}，清除本机留下的登录和数据。歌单、队列和速记簿里它的歌会保留。",
+        "removeAction": "清除并移除",
+        "removing": "正在清除…",
+        "removeFailed": "没有清除：{{reason}}",
+        "removedToast": "已清除{{name}}留在本机的登录和数据",
+        "removedPartlyToast": "{{name}}的数据只清除了一部分，没删掉的写在运行日志里。",
+        "installTitle": "下载推荐模组",
+        "thirdPartyTag": "第三方模组",
+        "installAction": "下载并启用",
+        "installing": "正在安装…",
+        "installFailed": "没有装上：{{reason}}",
+        "notListed": "模组市场的目录里暂时还没有这个模组，可以稍后再试，或者打开模组市场看看别的音源模组。",
+        "marketTitle": "去模组市场找更多",
+        "marketBody": "看看别的音源模组。",
+        "marketAction": "打开模组市场",
+        "close": "知道了",
+        "laterHint": "之后也可以在「设置 → 音源」里安装。",
+        "askAgainHint": "现在关掉的话，下次启动会再提醒。",
+        "closeWhileInstallingHint": "可以先关掉这个窗口，安装会在后台继续，装好或失败都会提示你。",
+        "downloading": "正在下载{{name}}的推荐模组…",
+        "installedToast": "{{name}}的推荐模组已装好并启用",
+        "installFailedToast": "{{name}}的推荐模组没有装上：{{reason}}"
+    },
+    "qishuiRetired": {
+        "title": "内置汽水音乐已移除",
+        "description": "汽水音乐音源依赖的第三方接口库已被上游作者删库，我们没法再维护它，所以这一版移除了内置的汽水音乐音源。之前加进歌单、队列和速记簿的汽水歌曲仍然保留。接下来可以：",
+        "keepTitle": "保留旧版汽水（不再维护）",
+        "keepBody": "从模组市场安装官方签名的汽水存档版，沿用本机已有的汽水登录。存档版已经修好了最近所有歌都播不了的问题，这是它最后一次更新；以后汽水的接口再变，坏了就不会再修。",
+        "keepAction": "安装并启用",
+        "keepInstalling": "正在从模组市场安装…",
+        "keepFailed": "存档版没有装上：{{reason}}。本机的汽水登录先留着，下次启动会再问你。",
+        "smtcTitle": "安装「SMTC Bridge」模组",
+        "smtcBody": "社区模组，仅限 Windows。继续用官方汽水音乐客户端播放，Folia 从系统媒体会话读取正在播放的歌，在舞台模式里跟着显示歌词。",
+        "smtcAction": "在模组市场查看",
+        "awesomeTitle": "在 Awesome-Folia 里找音源模组",
+        "awesomeBody": "模组市场的 Awesome-Folia 分组收录了第三方作者维护的音源模组，可以自己去看看。",
+        "awesomeAction": "打开 Awesome-Folia",
+        "signedOutHint": "不保留旧版的话，本机的汽水登录会被清除。",
+        "close": "知道了"
+    },
+    "localLibrarySettings": {
+        "folderReadDenied": "没有得到读取「{{folder}}」的权限",
+        "folderMatch": {
+            "filled": "已补上",
+            "nothingToFill": "无需补：文件里都有",
+            "nothingNew": "找到了，但没有可补的内容",
+            "notFound": "未找到",
+            "failed": "匹配失败",
+            "coverFailed": "封面下载失败",
+            "skipped": "已跳过，这次没有补",
+            "passedOver": "已跳过：纯音乐、手动匹配过或设为不自动匹配的歌",
+            "notReady": "文件标签还没读完，稍后再试",
+            "switchesOff": "在线补全的歌名、歌手、专辑、封面开关都关着，所以不会匹配。",
+            "noSource": "现在没有能匹配本地歌的音源，所以不会匹配。",
+            "openSettings": "打开本地曲库设置"
+        }
+    }
 } as const;

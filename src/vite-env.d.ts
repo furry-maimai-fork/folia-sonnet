@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 
-import type { ModClearCacheResult, ModExportProgress, ModFfmpegStatus, ModLogEntry, ModMainCallStats, ModRpcMessage, ModRuntimeInfo, ModRuntimeSnapshot, ModSecretChange, ModStorageUsageResult } from './mods/types';
+import type { ModClearCacheResult, ModExportProgress, ModFfmpegStatus, ModLogEntry, ModMainCallStats, ModMarketCatalogResult, ModMarketProgress, ModRpcMessage, ModRuntimeInfo, ModRuntimeSnapshot, ModSecretChange, ModStorageUsageResult } from './mods/types';
 import type { PerfCheckProcessMemory, PerfCheckSettings } from './components/perfCheck/perfCheckTypes';
 
 declare global {
@@ -1179,6 +1179,18 @@ declare global {
         getFfmpegStatus: () => Promise<{ ffmpeg: ModFfmpegStatus }>;
         openModsDirectory: () => Promise<{ ok: boolean; directory?: string; error?: string }>;
         installModFromZip: (zipPath: string) => Promise<{ ok: boolean; id?: string; error?: string }>;
+        installModFromZipFile?: (file: { name: string; base64: string }) => Promise<{ ok: boolean; id?: string; error?: string }>;
+        installModFromPickedZip?: () => Promise<{ ok: boolean; id?: string; error?: string }>;
+        deleteMod?: (modId: string) => Promise<{ ok: boolean; error?: string; mods?: ModRuntimeInfo[] }>;
+        uninstallMod?: (modId: string) => Promise<{ ok: boolean; error?: string; mods?: ModRuntimeInfo[] }>;
+        allowExpiredModRange?: (modIds: string[]) => Promise<{ ok: boolean; error?: string; mods?: ModRuntimeInfo[] }>;
+        revokeExpiredModRange?: (modId: string) => Promise<{ ok: boolean; error?: string; mods?: ModRuntimeInfo[] }>;
+        getMarketCatalog?: (options?: { force?: boolean }) => Promise<ModMarketCatalogResult>;
+        getMarketReadme?: (url: string) => Promise<{ ok: boolean; text?: string; error?: string }>;
+        installFromMarket?: (modId: string) => Promise<{ ok: boolean; id?: string; error?: string; mods?: ModRuntimeInfo[] }>;
+        onMarketProgress?: (callback: (progress: ModMarketProgress) => void) => () => void;
+        setCommunityMods?: (enabled: boolean) => Promise<{ ok: boolean; error?: string; enabled?: boolean; mods?: ModRuntimeInfo[] }>;
+        onCommunityModsChanged?: (callback: (payload: { enabled: boolean }) => void) => () => void;
         getModStorageUsage: (modId: string) => Promise<ModStorageUsageResult>;
         clearModCache: (modId: string) => Promise<ModClearCacheResult>;
         getModCallStats: () => Promise<{ stats: Record<string, ModMainCallStats> }>;

@@ -56,7 +56,7 @@ describe('normalizeBuildCommit', () => {
 });
 
 describe('resolveBuildKind', () => {
-    const upstreamCi = { GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: 'Folia-CE/folia-sonnet' };
+    const upstreamCi = { GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: 'furry-maimai-fork/folia-sonnet' };
 
     it('only treats GitHub Actions runs of the official repository as official', () => {
         expect(resolveBuildKind(upstreamCi)).toEqual({ kind: 'official', host: null });

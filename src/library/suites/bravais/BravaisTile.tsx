@@ -66,6 +66,8 @@ export type BravaisTileHandlers = BravaisFocusCardActions & {
     playFromWall: (slotKey: string) => void;
     /** B9：首页歌单类卡片的眼睛按钮（directory-toggle-hidden）。 */
     toggleHidden?: (slotKey: string) => void;
+    /** 集合页删除模式里磁贴上的 X。 */
+    removeItem: (slotKey: string) => void;
 };
 
 type BravaisTileProps = {
@@ -381,7 +383,7 @@ function BravaisTile({
                         <BravaisTileBadge item={display} current={false} />
                         <span className="lattice-poster-copy">
                             {display.title && <WallTitle title={display.title} expanded={false} targetPosterWidth={rect.width} maxLines={2} />}
-                            {display.subtitle && <small>{display.subtitle}</small>}
+                            {display.subtitle && <small title={display.subtitleHint}>{display.subtitle}</small>}
                         </span>
                     </>
                 )}
@@ -415,10 +417,11 @@ function BravaisTile({
                         <span className="lattice-poster-lights-out" />
                         {!face.seeThrough && <span className="lattice-poster-tint" />}
                         <BravaisTileBadge item={display} current={isCurrent} />
-                        {(display.hideable || display.selected) && (
+                        {(display.hideable || display.selected || display.removable) && (
                             <BravaisTileMarks
                                 item={display}
                                 onToggleHidden={handlers.toggleHidden ? () => handlers.toggleHidden?.(slotKey) : undefined}
+                                onRemove={() => handlers.removeItem(slotKey)}
                             />
                         )}
                         {isExpanded ? (
@@ -432,7 +435,7 @@ function BravaisTile({
                             />
                         ) : (
                             <>
-                            {rect.width >= BRAVAIS_QUICK_ACTIONS_MIN_WIDTH && (
+                            {rect.width >= BRAVAIS_QUICK_ACTIONS_MIN_WIDTH && !display.removable && (
                                 <BravaisTileQuickActions slotKey={slotKey} item={display} actions={handlers} />
                             )}
                             <span className="lattice-poster-copy">
@@ -442,7 +445,7 @@ function BravaisTile({
                                     targetPosterWidth={rect.width}
                                     variant={isPortrait ? form : undefined}
                                 />
-                                {display.subtitle && <small>{display.subtitle}</small>}
+                                {display.subtitle && <small title={display.subtitleHint}>{display.subtitle}</small>}
                             </span>
                             </>
                         )}

@@ -11,8 +11,7 @@ import {
     type WallViewCenter,
 } from '../../../components/wall/wallView';
 import type { WallCameraRange } from '../../../components/wall/finiteWall';
-import { BRAVAIS_CAMERA_TWEEN_S, BRAVAIS_CULL_EDGE_MARGIN, BRAVAIS_OVERSCAN, getBravaisScale } from './bravaisConstants';
-import { useLatticeSettingsStore, WALL_ZOOM_MAX, WALL_ZOOM_MIN } from '../../../stores/useLatticeSettingsStore';
+import { BRAVAIS_CAMERA_TWEEN_S, BRAVAIS_CULL_EDGE_MARGIN, BRAVAIS_OVERSCAN } from './bravaisConstants';
 import { rubberBand } from './bravaisFiniteWall';
 import { computeBravaisFrame, getTiltReach } from './bravaisFrame';
 import type { BravaisFrameState } from './useBravaisFrame';
@@ -106,10 +105,7 @@ export const useBravaisCamera = ({
     fieldRef: RefObject<HTMLDivElement | null>;
     reducedMotion: boolean;
 }) => {
-    // 缩放倍率交回 store（与播放页磁贴墙共用一份，跨会话保留）。
-    // 缩放倍率交回 store（与播放页磁贴墙共用一份，跨会话保留）。
-    // 只读它来给 zoom 宿主取基准，写回只在捏合落定那一次（onZoomEnd）—— 途中不写 store。
-    const setWallZoom = useLatticeSettingsStore(state => state.handleSetWallZoom);
+    // 已裁剪（渲染了 slot）的可见范围；墙渲染它外扩 overscan 的 slot。
     const [bounds, setBounds] = useState<Bounds | null>(null);
     const boundsRef = useRef<Bounds | null>(null);
     boundsRef.current = bounds;
@@ -231,15 +227,7 @@ export const useBravaisCamera = ({
         if (range && settleNow) settle();
     }, [settle]);
 
-    /**
-     * 拖动、滚轮与捏合：wall 的 hook 交回平移相机，位置换算成视图中心再走同一条 moveTo。
-     *
-     * ★ 倍率必须一起接过来（#409）。以前这里只取位置：
-     *     moveTo(constrain(viewCenterFromCamera(next, view)), ...)
-     * 于是 useWallPointerPan 的 zoomAt 改了 next.scale，这里当场丢掉 —— 捏合算得再对画面也不缩，
-     * 用户看到的就是「双指彻底没反应」。Bravais 的倍率真源是 view.scale（useBravaisViewport 由
-     * wallZoom 乘出来的），所以缩放变化要写回 store，再由 viewport 那一层重新出 scale。
-     */
+    // 拖动与滚轮：wall 的 hook 交回平移相机，换算成视图中心再走同一条 moveTo。
     const applyCamera = useCallback((next: LatticeCamera, updateBounds?: boolean) => {
         const view = frameRef.current.view;
         if (!view) return;
@@ -257,40 +245,10 @@ export const useBravaisCamera = ({
         containerRef: fieldRef,
         reducedMotion,
         overscan: BRAVAIS_OVERSCAN,
-        // 与 needsRecull 用同一个边距，拖动这边才和宿主判「要不要重裁」时按同一个数走（#427）。
-        cullEdgeMargin: BRAVAIS_CULL_EDGE_MARGIN,
         bounds: bounds ?? { left: 0, right: 0, top: 0, bottom: 0 },
         cameraRef,
         getWorldBounds,
         viewportRef,
-        /*
-         * 捏合 / Ctrl+滚轮缩放（#409）。Bravais 墙一直没给这个宿主 —— useWallPointerPan 里
-         * `if (!zoomRef.current) return false` 直接把捏合挡在门外，所以「双指彻底没反应」。
-         * 倍率与播放页的磁贴墙共用 useLatticeSettingsStore.wallZoom（BravaisStage 读它，
-         * useBravaisViewport 用它乘到基准档位上）。
-         */
-        zoom: {
-            baseScale: () => getBravaisScale(frameRef.current.view?.width ?? window.innerWidth),
-            minFactor: WALL_ZOOM_MIN,
-            maxFactor: WALL_ZOOM_MAX,
-            onZoomEnd: factor => setWallZoom(factor),
-            /*
-             * Bravais 的倍率真源是 view.scale，而 applyCamera 只吃位置 —— 缩放途中不接住就
-             * 完全不缩。但这里**不能**每帧写 store：那会每帧一次 React 重排 + 一次
-             * localStorage 同步写（播放页磁贴墙与 Bravais 共用 wallZoom）。
-             *
-             * 所以途中只改帧状态里的 scale 并重画 DOM，松手那一刻才由 onZoomEnd 写回 store。
-             * 这正是 useBravaisViewport 注释里说的「缩放途中不经过 React」。
-             */
-            onZoomChange: factor => {
-                const view = frameRef.current.view;
-                if (!view) return;
-                const next = getBravaisScale(view.width) * factor;
-                if (!Number.isFinite(next) || Math.abs(next - view.scale) < 1e-4) return;
-                frameRef.current.view = { ...view, scale: next };
-                renderFrame();
-            },
-        },
     });
 
     useEffect(() => () => {

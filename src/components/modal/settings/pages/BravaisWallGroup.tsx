@@ -34,6 +34,7 @@ export const BRAVAIS_WALL: SettingsGroupDef = { id: 'bravaisSettings', titleKey:
 const O = {
     look: option(BRAVAIS_WALL, 'libraryWallLook', 'options.libraryWallLook'),
     windows: option(BRAVAIS_WALL, 'libraryWallWindows', 'options.libraryWallWindows'),
+    homeFinite: option(BRAVAIS_WALL, 'bravaisHomeFinite', 'options.bravaisHomeFinite'),
     stackEdges: option(BRAVAIS_WALL, 'bravaisStackEdges', 'options.bravaisStackEdges'),
     seamDirection: option(BRAVAIS_WALL, 'bravaisSeamDirection', 'options.bravaisSeamDirection'),
     seamClear: option(BRAVAIS_WALL, 'bravaisSeamClear', 'options.bravaisSeamClear'),
@@ -69,6 +70,7 @@ export const BravaisWallGroup: React.FC = () => {
     const wall = useLibraryWallLookStore(useShallow(state => ({
         look: state.look,
         windowsPerBlock: state.windowsPerBlock,
+        homeFinite: state.homeFinite,
         stackEdges: state.collectionStackEdges,
         seamClear: state.seamClear,
         seamStyle: state.seamStyle,
@@ -77,6 +79,7 @@ export const BravaisWallGroup: React.FC = () => {
         seamDirection: state.seamDirection,
         setLook: state.setLook,
         setWindowsPerBlock: state.setWindowsPerBlock,
+        setHomeFinite: state.setHomeFinite,
         setStackEdges: state.setCollectionStackEdges,
         setSeamClear: state.setSeamClear,
         setSeamStyle: state.setSeamStyle,
@@ -113,6 +116,9 @@ export const BravaisWallGroup: React.FC = () => {
                     />
                 </Row>
             </Reveal>
+            <Row option={O.homeFinite} note={t('options.bravaisHomeFiniteDesc')}>
+                <Toggle checked={wall.homeFinite} onChange={wall.setHomeFinite} />
+            </Row>
             <Row option={O.stackEdges} note={t('options.bravaisStackEdgesDesc')}>
                 <Toggle checked={wall.stackEdges} onChange={wall.setStackEdges} />
             </Row>

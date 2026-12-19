@@ -123,7 +123,7 @@ export const DEFAULT_AI_SETTINGS: AiSettings = {
      * 那第一屏永远是空的。所以默认选中 foliawork（地址与凭据都写死在包里，零配置），
      * 它在设置页排在最前面；想要更高质量的人再自己去选别家并填 Key。
      */
-    provider: 'foliawork',
+    provider: 'gemini',
     geminiApiKey: '',
     // 留空 = 用默认地址。写成常量反而会让「用户清空输入框」和「用默认」变成两回事。
     geminiApiUrl: '',

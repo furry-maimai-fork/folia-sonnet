@@ -316,6 +316,7 @@ const SearchWorkspace: React.FC<SearchWorkspaceProps> = ({
                                         hasMore={Boolean(hasMore)}
                                         isLoadingMore={Boolean(isLoadingMore)}
                                         onLoadMore={onLoadMore}
+                                        onReachEnd={hasMore && !isLoadingMore && !searchError ? onLoadMore : undefined}
                                     />
                                 </div>
                                 {searchError && (

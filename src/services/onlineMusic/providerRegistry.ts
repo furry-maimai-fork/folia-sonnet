@@ -15,7 +15,6 @@ import { spotifyProvider } from './spotify/spotifyProvider';
  * 保留 fork 这份：安卓包上没有 electron，且手机协议的扫码/Cookie 修复只在这边。
  * 上游那份连同 `test/unit/qishui/` 先留着（vite-env 的桥类型还引它），不注册。
  */
-import { qishuiProvider } from './qishuiProvider';
 import { appleMusicProvider } from './appleMusic/appleMusicProvider';
 import { bilibiliProvider } from '../bilibili/bilibiliProvider';
 // 上游 fnmusic 那份没有 import：注册的是本 fork 的 feiniu，见文件末尾的说明。
@@ -131,7 +130,6 @@ registerOnlineMusicProvider(bodianProvider);
 registerOnlineMusicProvider(ytmProvider);
 registerOnlineMusicProvider(spotifyProvider);
 
-registerOnlineMusicProvider(qishuiProvider);
 
 // B 站是一个**视频**平台：推荐一屏投稿，点开就放那条视频。它和音乐平台的差别都在
 // capabilities 里说清了（没有歌词、没有收藏），所以这里和别的平台一样注册 ——

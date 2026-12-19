@@ -67,6 +67,8 @@ export type SettingsPageContextValue = {
     onOpenThemePark: () => void;
     /** Opens the scene window over the dialog. */
     onOpenSceneWindow: () => void;
+    /** Opens the upstream mods and market workbench over the settings dialog. */
+    onOpenModsWindow: () => void;
     onToggleTransparentPlayerBackground: (enabled: boolean) => void;
     /**
      * State the dialog itself holds (the desktop app's settings file, the Navidrome form, cache

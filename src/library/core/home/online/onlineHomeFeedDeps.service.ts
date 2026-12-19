@@ -7,8 +7,8 @@ import type { OnlineHomeFeedDeps } from './onlineHomeFeeds.service';
 // 封面按 provider 解析。单测直接给 createFavoriteAlbumsFeed / createRadioFeed 注入假 deps，不经过这里。
 
 export const onlineHomeFeedDeps: OnlineHomeFeedDeps = {
-    getUserAlbums: (providerId, userId, page) => omni.getProviderUserAlbums(providerId, userId, page),
-    getHomeFeed: (providerId, limit) => omni.getProviderHomeFeed(providerId, limit),
+    getUserAlbums: (userId, page) => omni.getUserAlbums(userId, page),
+    getHomeFeed: limit => omni.getHomeFeed(limit),
     songCoverUrl: (song, providerId) => getSongCoverUrl(song, providerId),
     supportsDailySongs: providerId => omni.supportsDailySongs(providerId),
 };

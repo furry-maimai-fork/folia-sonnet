@@ -58,6 +58,8 @@ const normalizeHexColorCandidate = (value: unknown) => {
     return `#${hex}`;
 };
 
+export const isThemeHexColor = (value: unknown): value is string => normalizeHexColorCandidate(value) !== null;
+
 export const normalizeThemeHexColor = (
     value: unknown,
     fallback: string,

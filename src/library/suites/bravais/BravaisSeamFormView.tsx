@@ -4,7 +4,6 @@ import type { DailyStyleSelection } from '../../../types/onlineMusic';
 import { toggleDailyStyleTag } from '../../core/collection/dailyStyle';
 import type { BravaisSeamForm } from './bravaisSeamModels';
 import { BravaisSeamFlip } from './BravaisSeamFlip';
-import { Button, TextField } from '../../../components/ui';
 
 // src/library/suites/bravais/BravaisSeamFormView.tsx
 // 缝的表单态（设计稿 §10.1「表单态」）：缝原地翻成输入框、确认或选择列表，完成或取消后再翻回。不是导航，不写 history。
@@ -45,12 +44,12 @@ const FormInput: React.FC<{
     };
     return (
         <form className="bravais-form-input" onSubmit={submit}>
-            <TextField ref={inputRef} name={name} defaultValue={initial} placeholder={placeholder} autoComplete="off" spellCheck={false} onKeyDown={onKeyDown} />
+            <input ref={inputRef} name={name} defaultValue={initial} placeholder={placeholder} autoComplete="off" spellCheck={false} onKeyDown={onKeyDown} />
             <span className="bravais-form-buttons">
-                <Button type="submit" className="bravais-chrome-button is-primary" data-bravais-form-action="submit" disabled={pending}>
+                <button type="submit" className="bravais-chrome-button is-primary" data-bravais-form-action="submit" disabled={pending}>
                     {pending && <Loader2 aria-hidden className="animate-spin" />}{submitLabel}
-                </Button>
-                <Button className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={onCancel}>{cancelLabel}</Button>
+                </button>
+                <button type="button" className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={onCancel}>{cancelLabel}</button>
             </span>
         </form>
     );
@@ -150,11 +149,11 @@ const BravaisSeamFormView: React.FC<{ form: BravaisSeamForm }> = ({ form }) => {
             )}
             {state.kind === 'confirm-delete' && (
                 <span className="bravais-form-buttons">
-                    <Button ref={confirmRef} className="bravais-chrome-button is-primary is-danger" data-bravais-form-action="confirm"
+                    <button ref={confirmRef} type="button" className="bravais-chrome-button is-primary is-danger" data-bravais-form-action="confirm"
                         disabled={pending} onClick={() => form.onSubmit('')}>
                         {pending && <Loader2 aria-hidden className="animate-spin" />}{labels.submit}
-                    </Button>
-                    <Button className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={form.onCancel}>{labels.cancel}</Button>
+                    </button>
+                    <button type="button" className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={form.onCancel}>{labels.cancel}</button>
                 </span>
             )}
             {state.kind === 'pick-playlist' && (
@@ -172,23 +171,23 @@ const BravaisSeamFormView: React.FC<{ form: BravaisSeamForm }> = ({ form }) => {
                                 onCancel={form.onCancel}
                             />
                         ) : form.onStartCreate && labels.createLabel && (
-                            <Button className="bravais-form-row is-create" data-bravais-form-action="create" onClick={() => form.onStartCreate?.()}>
+                            <button type="button" className="bravais-form-row is-create" data-bravais-form-action="create" onClick={() => form.onStartCreate?.()}>
                                 <Plus aria-hidden />{labels.createLabel}
-                            </Button>
+                            </button>
                         )}
                     </BravaisSeamFlip>}
                     <div className="bravais-form-list" role="listbox" aria-label={labels.title}>
                         {(form.playlists ?? []).map(playlist => (
-                            <Button key={playlist.id} role="option" aria-selected={false} className="bravais-form-row"
+                            <button key={playlist.id} type="button" role="option" aria-selected={false} className="bravais-form-row"
                                 data-bravais-form-playlist={playlist.id} disabled={pending} onClick={() => form.onPick?.(playlist.id)}>
                                 {playlist.name}
-                            </Button>
+                            </button>
                         ))}
                         {(form.playlists ?? []).length === 0 && labels.empty && <p className="bravais-form-message">{labels.empty}</p>}
                     </div>
                     {!state.creating && (
                         <span className="bravais-form-buttons">
-                            <Button className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={form.onCancel}>{labels.cancel}</Button>
+                            <button type="button" className="bravais-chrome-button" data-bravais-form-action="cancel" onClick={form.onCancel}>{labels.cancel}</button>
                         </span>
                     )}
                 </>

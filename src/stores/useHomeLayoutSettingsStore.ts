@@ -36,6 +36,7 @@ export type HomeLayoutSettingsState = {
     grid3dCardStyle: 'image' | 'card';
     handleSetGrid3dCardStyle: (style: 'image' | 'card') => void;
     homeLayoutStyle: 'carousel' | 'grid';
+    showHomeTabFolia: boolean;
     showHomeTabPlaylist: boolean;
     showHomeTabRadio: boolean;
     showHomeTabAlbums: boolean;
@@ -45,6 +46,7 @@ export type HomeLayoutSettingsState = {
     /** 「AI 主题」：云端缓存里做过主题的歌，不是某个平台的歌单。 */
     showHomeTabCloud: boolean;
     handleSetHomeLayoutStyle: (style: 'carousel' | 'grid') => void;
+    handleToggleHomeTabFolia: (show: boolean) => void;
     handleToggleHomeTabPlaylist: (show: boolean) => void;
     handleToggleHomeTabRadio: (show: boolean) => void;
     handleToggleHomeTabAlbums: (show: boolean) => void;
@@ -70,6 +72,7 @@ export const useHomeLayoutSettingsStore = create<HomeLayoutSettingsState>((set, 
         });
     },
     homeLayoutStyle: readStoredHomeLayoutStyle(),
+    showHomeTabFolia: getStoredBoolean('show_home_tab_folia', true),
     showHomeTabPlaylist: getStoredBoolean('show_home_tab_playlist', true),
     showHomeTabRadio: getStoredBoolean('show_home_tab_radio', true),
     showHomeTabAlbums: getStoredBoolean('show_home_tab_albums', true),
@@ -85,6 +88,10 @@ export const useHomeLayoutSettingsStore = create<HomeLayoutSettingsState>((set, 
             type: 'info',
             text: i18n.t('notifications.homeLayoutGrid'),
         });
+    },
+    handleToggleHomeTabFolia: (show) => {
+        set({ showHomeTabFolia: show });
+        setStoredBoolean('show_home_tab_folia', show);
     },
     handleToggleHomeTabPlaylist: (show) => {
         set({ showHomeTabPlaylist: show });
@@ -122,6 +129,7 @@ export const selectHomeLayoutSettingsSnapshot = (state: HomeLayoutSettingsState)
     grid3dCardStyle: state.grid3dCardStyle,
     handleSetGrid3dCardStyle: state.handleSetGrid3dCardStyle,
     homeLayoutStyle: state.homeLayoutStyle,
+    showHomeTabFolia: state.showHomeTabFolia,
     showHomeTabPlaylist: state.showHomeTabPlaylist,
     showHomeTabRadio: state.showHomeTabRadio,
     showHomeTabAlbums: state.showHomeTabAlbums,
@@ -129,6 +137,7 @@ export const selectHomeLayoutSettingsSnapshot = (state: HomeLayoutSettingsState)
     showHomeTabExplore: state.showHomeTabExplore,
     showHomeTabCloud: state.showHomeTabCloud,
     handleSetHomeLayoutStyle: state.handleSetHomeLayoutStyle,
+    handleToggleHomeTabFolia: state.handleToggleHomeTabFolia,
     handleToggleHomeTabPlaylist: state.handleToggleHomeTabPlaylist,
     handleToggleHomeTabRadio: state.handleToggleHomeTabRadio,
     handleToggleHomeTabAlbums: state.handleToggleHomeTabAlbums,

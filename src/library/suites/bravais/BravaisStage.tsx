@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { WallSlot } from '../../../components/wall/wallSlots';
 import { BRAVAIS_BLOCK_SHAPE, collectShapeSlots } from './bravaisWallShape';
 import { FLIP_MAX_TILES } from '../../../components/wall/flipPlan';
-import { useDevicePixelRatio } from '../../../hooks/useMediaQuery';
-import { isPortraitWall, resolveLibraryWallSeamHorizontal } from '../../../utils/libraryWallSeamDirection';
+import { useDevicePixelRatio, useMediaQuery } from '../../../hooks/useMediaQuery';
+import { LIBRARY_WALL_PORTRAIT_QUERY, resolveLibraryWallSeamHorizontal } from '../../../utils/libraryWallSeamDirection';
 import { useReducedMotionFor } from '../../../hooks/useReducedMotionFor';
 import { useLatticeSettingsStore } from '../../../stores/useLatticeSettingsStore';
 import { useLibraryWallLookStore } from '../../../stores/useLibraryWallLookStore';
@@ -139,14 +139,11 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
     const frameRefs = useMemo(() => ({ left: leftRef, right: rightRef, seam: seamRef, seamTrack: seamTrackRef, seamContent: seamContentRef, tab: tabRef, hint: hintRef }), []);
     const { stateRef: frameRef, renderFrame } = useBravaisFrame(frameRefs);
     const { wallLook, seamLook } = useBravaisWallLook(reportPlayerOcclusion, reportPlayerBackdrop);
-    // 墙面的缩放倍率（双指捏合 / Ctrl+滚轮，与 Lattice 共用一份）：档位 × 倍率才是这一刻的 scale。
-    const wallZoom = useLatticeSettingsStore(state => state.wallZoom);
-    const view = useBravaisViewport(rootRef, wallZoom);
+    const view = useBravaisViewport(rootRef);
     const reducedMotion = useReducedMotionFor('lattice');
     // B11：换层的翻牌 / 波次按「降低动态效果」降级成淡入淡出（lattice 或 collectionMorph，见 bravaisMotion）。
     const reducedTransitions = useBravaisReducedTransitions();
     const devicePixelRatio = useDevicePixelRatio();
-    const performanceMode = useLatticeSettingsStore(state => state.latticePerformanceMode);
     const vignette = useLatticeSettingsStore(state => state.latticeVignette);
     const lightsOn = useLatticeSettingsStore(state => state.latticeLightsOn);
     const tintEnabled = useLatticeSettingsStore(state => state.latticePosterTintEnabled);
@@ -156,9 +153,8 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
     const badgeCurrentOnly = useLatticeSettingsStore(state => state.latticeBadgeCurrentOnly);
     const stackEdges = useLibraryWallLookStore(state => state.collectionStackEdges);
     const seamDirection = useLibraryWallLookStore(state => state.seamDirection);
-    // 竖着还是横着，按**墙面自己的实测尺寸**判（见 isPortraitWall 的注释：媒体查询在个别
-    // WebView 上不派发 change，于是「自动」会一直停在横条那一支）。量到之前按横屏算。
-    const portrait = view ? isPortraitWall(view.width, view.height) : false;
+    const collectionTilt = useLibraryWallLookStore(state => state.collectionTilt);
+    const portrait = useMediaQuery(LIBRARY_WALL_PORTRAIT_QUERY);
     const seamHorizontal = resolveLibraryWallSeamHorizontal(seamDirection, portrait);
     // 换层编排里按层算开口时读最新的（不进回调的依赖）。
     const seamHorizontalRef = useRef(seamHorizontal);
@@ -204,7 +200,8 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
     const resolvedSeamTarget = layer
         ? resolveSeamTarget({
             ...seamInputFor(layer, { level: seamLevel, panelFor, filterOpen: isFilterOpen && owned, searchOpen: isSearchOpen }),
-            viewportWidth: view?.width ?? 0,
+            // 与 seamInputFor 同一个退路：视口还没量到时按窗口宽，免得首帧先画窄缝、量到后再翻成宽版。
+            viewportWidth: view?.width ?? window.innerWidth,
             horizontal: seamHorizontal,
         })
         : { width: 0, variant: 'none' as const };
@@ -228,6 +225,8 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
     // 这一层的缝落定时整层倾斜多少度（与下面交给 useBravaisTilt 的同一张表、同一套条件；排开口时据此离视口边多留一段）。
     const reducedMotionRef = useRef(reducedMotion);
     reducedMotionRef.current = reducedMotion;
+    const collectionTiltRef = useRef(collectionTilt);
+    collectionTiltRef.current = collectionTilt;
     const tiltFor = useCallback((target: BravaisLayer) => {
         const resolved = resolveSeamTarget(seamInputFor(target));
         const axis = resolveSeamAxis(resolved.variant, seamHorizontalRef.current);
@@ -238,6 +237,7 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
             renderedAxis: axis,
             finite: target.mode === 'finite',
             reducedMotion: reducedMotionRef.current,
+            collectionTilt: collectionTiltRef.current,
         });
     }, [seamInputFor]);
 
@@ -280,6 +280,7 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
             renderedAxis: seam.rendered.axis,
             finite: layer?.mode === 'finite',
             reducedMotion,
+            collectionTilt,
         }),
         seamFollowsTilt: renderedTiltPage !== null && renderedTiltPage !== 'poster',
         // 翻牌交接：缝一合上就量磁贴的位置，回正要赶上（useBravaisWallHandoff）。
@@ -560,7 +561,6 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
         'lattice-root',
         'bravais-root',
         isDaylight ? 'is-daylight' : '',
-        performanceMode ? 'is-performance' : '',
         vignette ? 'has-vignette' : '',
         lightsOn ? '' : 'is-lights-out',
         tintEnabled ? 'has-poster-tint' : '',
@@ -620,13 +620,6 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
             <div
                 ref={fieldRef}
                 className="lattice-field bravais-field"
-                /*
-                 * 触屏手势全交给页面自己处理（#409）。不写这一条，安卓 WebView 会把双指捏合当成
-                 * **页面缩放**吃掉：手指按下去了，pointermove 却不再来（直接发 pointercancel），
-                 * useWallPointerPan 里的捏合判定永远走不到。播放页磁贴墙、电台墙都有这一条，
-                 * Bravais 这一处漏了 —— 双指缩放因此彻底没有反应。
-                 */
-                style={{ touchAction: 'none' }}
                 tabIndex={-1}
                 onPointerDown={camera.pointer.onPointerDown}
                 onPointerMove={camera.pointer.onPointerMove}
@@ -647,10 +640,7 @@ const BravaisStage: React.FC<LibrarySuiteStageProps> = ({
                     expandedSlotKey={focus.expandedSlotKey}
                     focusedSlotKey={focus.focusedSlotKey}
                     linkedKey={panelFor !== null && panelFor === display?.layer.key ? linkedKey : null}
-                    /* 性能优先：封面按世界尺寸（而不是设备像素）取档，高 DPR 屏上不再去拉大一档的图。 */
-                    pixelScale={performanceMode
-                        ? Math.min((view?.scale ?? 1) * devicePixelRatio, 1)
-                        : (view?.scale ?? 1) * devicePixelRatio}
+                    pixelScale={(view?.scale ?? 1) * devicePixelRatio}
                     reducedMotion={reducedTransitions}
                     didDragRef={camera.pointer.didDragRef}
                     handlers={interactions.handlers}

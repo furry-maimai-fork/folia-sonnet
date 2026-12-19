@@ -239,7 +239,12 @@ export default {
                 "v3": "Bersantai",
                 "v4": "Jam tenang"
             }
-        }
+        },
+        "saveAllToPlaylist": "Simpan seluruh buku catatan sebagai playlist…",
+        "tipOpenKey": "Klik kartu",
+        "tipOpen": "lihat komentarnya",
+        "tipTagKey": "Kepala grup",
+        "tipTag": "atur tag"
     },
     "libraryBravais": {
         "suiteName": "Dinding Bravais",
@@ -293,7 +298,8 @@ export default {
             "album": "Album",
             "artist": "Artis",
             "folder": "Folder",
-            "feed": "Radio"
+            "feed": "Radio",
+            "tag": "Tag"
         }
     },
     "wallTools": {
@@ -376,7 +382,8 @@ export default {
             "navidrome-random": "Acak",
             "navidrome-favorites": "Berbintang"
         },
-        "pageTools": "Alat halaman"
+        "pageTools": "Alat halaman",
+        "finiteWall": "Dinding terbatas"
     },
     "libraryRhine": {
         "rendererRhine": "Rhine Lab",
@@ -489,7 +496,16 @@ export default {
         "noPlaylists": "Tidak ada playlist yang bisa ditambahi",
         "actionFailed": "Tidak berhasil",
         "actionStale": "Item itu sudah berpindah; coba lagi",
-        "actionUnsupported": "Koleksi ini tidak mendukung itu"
+        "actionUnsupported": "Koleksi ini tidak mendukung itu",
+        "deleteMode": "Keluarkan lagu",
+        "deleteModeTitle": "Mengeluarkan lagu",
+        "deleteModeHint": "Tekan × untuk mengeluarkan lagu dari playlist ini; file dan pustaka tetap",
+        "deleteModeCount": "{{count}} dikeluarkan · disimpan saat keluar dari mode ini",
+        "deleteModeUndo": "Urungkan",
+        "deleteModeRedo": "Ulangi",
+        "deleteModeDone": "Selesai",
+        "deleteModeRemoveItem": "Keluarkan “{{title}}” dari playlist",
+        "deleteModeSaved": "{{count}} lagu dikeluarkan dari playlist"
     },
     "libraryBravaisAccount": {
         "notSignedIn": "Belum masuk",
@@ -643,7 +659,15 @@ export default {
         "themeSourceCover": "Pembuatan tema sekarang menggunakan warna sampul",
         "aiThemeUpdatedCustomPreferred": "Tema AI diperbarui, tapi tema kustom tetap diutamakan",
         "aiThemeGeneratedCustomPreferred": "Tema AI dibuat, tapi tema kustom tetap diutamakan",
-        "metaphorReset": "Setelan Metaphor direset"
+        "metaphorReset": "Setelan Metaphor direset",
+        "progressBarChorusMarkerOn": "Bilah progres kini menandai reff",
+        "progressBarChorusMarkerOff": "Penanda reff di bilah progres dimatikan",
+        "themeModOverride": "Mod \"{{mod}}\" memasang temanya sendiri di atas tema lagu",
+        "lyricFallbackOn": "Cadangan lirik anonim diaktifkan",
+        "lyricFallbackOff": "Cadangan lirik anonim dimatikan",
+        "visualizerSwitchedTitle": "Lirik",
+        "tuneReset": "Setelan Tune direset",
+        "themeTitle": "Tema"
     },
     "status": {
         "playerChromeAlwaysHidden": "Antarmuka akan tetap tersembunyi",
@@ -773,7 +797,11 @@ export default {
         "connecting": "Menghubungkan",
         "disconnected": "Terputus",
         "randomVisualizerModePerSongOn": "Animasi lirik acak untuk setiap lagu diaktifkan",
-        "randomVisualizerModePerSongOff": "Animasi lirik acak untuk setiap lagu dinonaktifkan"
+        "randomVisualizerModePerSongOff": "Animasi lirik acak untuk setiap lagu dinonaktifkan",
+        "accountLimited": "Akun dibatasi",
+        "songSourceMissingTag": "Sumber tidak aktif",
+        "songSourceNotEnabled": "Sumber lagu ini tidak aktif. Lagu bisa diputar lagi setelah sumbernya diaktifkan.",
+        "matchingLyrics": "Mencocokkan lirik..."
     },
     "commandPalette": {
         "placeholder": "Ketik perintah atau cari...",
@@ -2331,11 +2359,196 @@ export default {
             "settings-toggle-shuffle-round-no-repeat": {
                 "title": "Acak per putaran",
                 "description": "Nyalakan atau matikan: lagu yang sudah didengar di putaran ini ditaruh di belakang saat mengacak, dan putaran yang selesai diacak lagi saat putar ulang daftar"
+            },
+            "stem-mixer-toggle": {
+                "title": "Mixer stem",
+                "description": "Aktifkan atau nonaktifkan mixer empat stem langsung"
+            },
+            "stem-mixer-karaoke": {
+                "title": "Mixer stem: karaoke",
+                "description": "Hilangkan vokal dari lagu yang diputar"
+            },
+            "stem-mixer-vocals": {
+                "title": "Mixer stem: vokal saja",
+                "description": "Sisakan hanya vokal dari lagu yang diputar"
+            },
+            "stem-mixer-reset": {
+                "title": "Mixer stem: asli",
+                "description": "Kembalikan keempat stem ke 1.0×"
+            },
+            "settings-sources": {
+                "title": "Pengaturan sumber",
+                "description": "Buka sumber online: aktifkan masing-masing, gunakan hanya untuk pencocokan, atau nonaktifkan"
+            },
+            "settings-alpha-video-export": {
+                "title": "Ekspor video transparan",
+                "description": "Pilih ffmpeg untuk ekspor video transparan dan lihat format yang bisa ditulisnya"
+            },
+            "settings-ui-zoom": {
+                "title": "Pengaturan zoom antarmuka",
+                "description": "Lompat ke zoom seluruh jendela utama"
+            },
+            "ui-zoom-toggle": {
+                "title": "Zoom antarmuka",
+                "description": "Aktifkan atau nonaktifkan zoom seluruh jendela utama ke ukuran yang dipilih"
+            },
+            "ui-zoom-in": {
+                "title": "Perbesar antarmuka",
+                "description": "Perbesar seluruh jendela utama satu tingkat"
+            },
+            "ui-zoom-out": {
+                "title": "Perkecil antarmuka",
+                "description": "Perkecil seluruh jendela utama satu tingkat"
+            },
+            "desktop-toggle-community-mods": {
+                "title": "Mod komunitas",
+                "description": "Alihkan pemasangan dan menjalankan mod selain mod sumber resmi"
+            },
+            "home-folia": {
+                "title": "Buka playlist Folia",
+                "description": "Buka tab Folia di beranda"
+            },
+            "grid-reorder-playlist": {
+                "title": "Atur urutan lagu",
+                "description": "Edit urutan lagu dalam playlist Folia ini"
+            },
+            "grid-save-to-folia": {
+                "title": "Simpan sebagai playlist Folia",
+                "description": "Simpan playlist atau album platform ini sebagai playlist Folia, bisa diputar melalui sumber lain"
+            },
+            "grid-refresh-from-origin": {
+                "title": "Perbarui dari playlist asli",
+                "description": "Baca ulang playlist asli dan tambahkan lagu barunya ke playlist Folia ini"
+            },
+            "library-wall-home-finite-toggle": {
+                "title": "Dinding beranda terbatas",
+                "description": "Tata dinding beranda sekali tanpa pengulangan, sehingga seretan berhenti di tepinya"
+            },
+            "library-wall-collection-tilt-toggle": {
+                "title": "Kemiringan koleksi",
+                "description": "Miringkan atau tegakkan dinding pada halaman playlist, album, dan artis"
+            },
+            "mods-market": {
+                "title": "Buka pasar mod",
+                "description": "Jelajahi, pasang, dan perbarui mod"
+            },
+            "mods-check-updates": {
+                "title": "Periksa pembaruan mod",
+                "description": "Baca ulang pasar mod dan tampilkan mod yang punya pembaruan"
+            },
+            "song-notes-mark-moment": {
+                "title": "Tandai momen ini",
+                "description": "Tinggalkan tanda linimasa pada lagu ini di posisi sekarang"
+            },
+            "song-notes-write": {
+                "title": "Tulis komentar",
+                "description": "Buka halaman Momen di buku catatan untuk lagu ini"
+            },
+            "settings-toggle-progress-chorus-marker": {
+                "title": "Penanda reff di bilah progres",
+                "description": "Alihkan garis tipis di bilah progres yang menandai awal reff, tampil bila sumber lirik memberi posisi reff"
+            },
+            "settings-all-settings": {
+                "title": "Semua pengaturan",
+                "description": "Simpan semua pengaturan yang dapat dipindahkan sebagai satu berkas, atau impor satu"
+            },
+            "settings-local-library": {
+                "title": "Pengaturan pustaka lokal",
+                "description": "Buka pengaturan pustaka lokal: pengisian online, prioritas lirik lokal, pemantauan folder, dan aturan abaikan"
+            },
+            "settings-local-library-ignore": {
+                "title": "Aturan abaikan folder lokal",
+                "description": "Lihat dan sunting file .foliaignore folder yang diimpor, dan kembalikan subfolder yang diabaikan"
+            },
+            "local-library-auto-match-lyrics-toggle": {
+                "title": "Isi lirik lagu lokal secara online",
+                "description": "Aktifkan atau matikan pencarian lirik online saat lagu lokal tidak punya lirik"
+            },
+            "local-library-auto-match-title-toggle": {
+                "title": "Isi judul lagu lokal secara online",
+                "description": "Aktifkan atau matikan pengisian judul yang tidak ada di file dari kecocokan online"
+            },
+            "local-library-auto-match-artists-toggle": {
+                "title": "Isi artis lagu lokal secara online",
+                "description": "Aktifkan atau matikan pengisian artis yang tidak ada di file dari kecocokan online"
+            },
+            "local-library-auto-match-album-toggle": {
+                "title": "Isi album lagu lokal secara online",
+                "description": "Aktifkan atau matikan pengisian album yang tidak ada di file dari kecocokan online"
+            },
+            "local-library-auto-match-cover-toggle": {
+                "title": "Isi sampul lagu lokal secara online",
+                "description": "Aktifkan atau matikan sampul online untuk lagu lokal tanpa sampul sendiri"
+            },
+            "local-library-fill-missing": {
+                "title": "Cocokkan semua metadata lokal yang kosong",
+                "description": "Antrekan setiap lagu lokal yang kehilangan judul, artis, album, atau sampul yang sakelarnya aktif"
+            },
+            "local-library-restore-all": {
+                "title": "Pulihkan semua lagu lokal ke metadata file",
+                "description": "Buka konfirmasi untuk mengembalikan judul, artis, album, dan sampul yang diubah pencocokan otomatis"
+            },
+            "settings-visualizer-background": {
+                "title": "Pengaturan latar",
+                "description": "Buka halaman latar: jenis latar dan pengaturan efeknya"
+            },
+            "lyric-fallback-toggle": {
+                "title": "Cadangan lirik anonim",
+                "description": "Aktifkan atau matikan pengambilan lirik, info lagu, dan reff secara anonim saat platform tidak terpasang atau belum siap"
+            },
+            "playback-edit-local-song-info": {
+                "title": "Cocokkan metadata lagu saat ini",
+                "description": "Buka jendela pencocokan metadata lagu lokal saat ini untuk mengubah judul, artis, album, atau sampulnya"
+            },
+            "playback-restore-file-metadata": {
+                "title": "Pulihkan lagu saat ini ke metadata file",
+                "description": "Kembalikan judul, artis, album, dan sampul dari file jika diubah oleh pencocokan otomatis; suntingan manual tetap"
+            },
+            "playback-match-lyrics": {
+                "title": "Cocokkan lirik lagu saat ini",
+                "description": "Buka jendela pencocokan lirik lagu saat ini untuk mencari di tiap sumber lirik dan menyimpan yang dipilih"
+            },
+            "visualizer-tune": {
+                "title": "Visualizer: Tune",
+                "description": "Beralih ke Tune: lirik piksel melayang di atas pemandangan ASCII, ditemani karakter kecil yang ikut mendengarkan"
+            },
+            "background-nomand-dithering": {
+                "title": "Nomand: Dithering",
+                "description": "Gambar Nomand sebagai dither berwarna tema"
+            },
+            "background-nomand-fluted-glass": {
+                "title": "Nomand: Kaca Bergelombang",
+                "description": "Tampilkan gambar Nomand di balik kaca bergelombang"
+            },
+            "background-nomand-paper-texture": {
+                "title": "Nomand: Tekstur Kertas",
+                "description": "Cetak gambar Nomand di atas kertas bertekstur"
+            },
+            "background-nomand-halftone-dots": {
+                "title": "Nomand: Titik Halftone",
+                "description": "Cetak gambar Nomand sebagai titik halftone"
+            },
+            "background-nomand-lens-distortion": {
+                "title": "Nomand: Distorsi Lensa",
+                "description": "Lengkungkan gambar Nomand lewat lensa dengan dispersi warna"
+            },
+            "background-nomand-ascii": {
+                "title": "Nomand: ASCII",
+                "description": "Gambar Nomand sebagai glyph ASCII yang berayun"
             }
         },
         "pickerKeepOpen": "Tetap terbuka setelah memilih",
         "pickerKeepOpenHint": "Biarkan palet perintah terbuka setelah memilih visualizer, agar bisa mencoba beberapa berturut-turut",
-        "searchHistoryRow": "Pencarian terakhir · {{source}}"
+        "searchHistoryRow": "Pencarian terakhir · {{source}}",
+        "searchProviderTitle": "Cari lagu {{provider}}",
+        "searchProviderDescription": "Cari lagu di {{provider}}",
+        "sourceEnableTitle": "Aktifkan {{source}}",
+        "sourceEnableDescription": "Nyalakan {{source}}: muncul lagi di pengalih, masuk, dan pencarian",
+        "sourceMatchingTitle": "Gunakan {{source}} hanya untuk pencocokan",
+        "sourceMatchingDescription": "Pakai {{source}} hanya untuk mencocokkan lirik dan info lagu, tidak di pengalih dan pencarian",
+        "sourceDisableTitle": "Nonaktifkan {{source}}",
+        "sourceDisableDescription": "Matikan {{source}}: tidak ada bagiannya yang berjalan; datanya dan lagunya di daftar Anda tetap ada",
+        "sourceSwitched": "{{source}}: {{state}}"
     },
     "ui": {
         "visualizerRandom": "Acak",
@@ -2726,7 +2939,45 @@ export default {
         "consoleSpectrum": "Spektrum langsung",
         "consoleSpectrumNative": "keluaran native",
         "consoleSpectrumWeb": "tersedia saat pemutaran native",
-        "visualizerMetaphor": "Metaphor"
+        "visualizerMetaphor": "Metaphor",
+        "syncing": "Menyinkronkan…",
+        "reset": "Atur ulang",
+        "themeModOverride": "Tema dari mod \"{{mod}}\"",
+        "themeModOverrideRelease": "Kembali ke tema lagu",
+        "stemMixer": {
+            "title": "Mixer stem",
+            "hint": "Atur drum, bass, lainnya, dan vokal sendiri-sendiri",
+            "toggle": "Mixer stem",
+            "stem": {
+                "drums": "Drum",
+                "bass": "Bass",
+                "other": "Lainnya",
+                "vocals": "Vokal"
+            },
+            "preset": {
+                "reset": "Asli",
+                "karaoke": "Karaoke",
+                "vocals": "Vokal saja"
+            },
+            "status": {
+                "off": "Saat aktif, lagu yang diputar dipisah langsung di GPU; bagian yang belum dipisah diputar apa adanya.",
+                "waiting": "Menunggu pemutaran",
+                "separating": "Memisahkan",
+                "ready": "Stem sedang aktif",
+                "failed": "Lagu ini tidak bisa dipisah; diputar apa adanya",
+                "notFollowing": "Sumber yang diputar tidak cocok dengan yang dipisah; diputar apa adanya",
+                "tooLong": "Lebih dari 20 menit; tidak dipisah"
+            },
+            "block": {
+                "automix": "Tidak tersedia saat transisi pintar aktif: keduanya mengambil alih pemutaran yang sama.",
+                "automixAction": "Matikan transisi pintar",
+                "hifi": "Tidak tersedia pada pemutaran HiFi: suaranya tidak melewati sini.",
+                "external": "Tidak tersedia saat pemutar eksternal memutar: suaranya tidak melewati sini.",
+                "noGpu": "Tidak tersedia di perangkat ini: perlu WebGPU dan model stem bawaan.",
+                "tooSlow": "Pemisahan terlalu lambat di GPU ini; dimatikan untuk sesi ini."
+            }
+        },
+        "visualizerTune": "Tune"
     },
     "panel": {
         "cover": "Sampul",
@@ -2735,7 +2986,10 @@ export default {
         "playlist": "Playlist",
         "videoQuality": "Kualitas",
         "account": "Kualitas",
-        "aiDirector": "Sutradara AI"
+        "aiDirector": "Sutradara AI",
+        "localSongEditTitle": "Edit info lagu (judul)",
+        "localSongEditArtists": "Edit info lagu (artis)",
+        "localSongEditAlbum": "Edit info lagu (album)"
     },
     "settingsErrorBoundary": {
         "title": "Jendela pengaturan mengalami kesalahan (sudah ditangani; aplikasi tetap jalan)",
@@ -3027,12 +3281,185 @@ export default {
             "storage-usage-failed": "Tidak dapat menghitung ruang yang dipakai mod ini",
             "cache-clear-failed": "Gagal membersihkan cache",
             "cache-clear-partial": "Sebagian cache tidak dapat dibersihkan karena mod sedang memakai berkas tersebut. Nonaktifkan mod lalu coba lagi.",
-            "export-mod-style-not-started": "Mod yang menyediakan gaya lirik ini tidak berjalan, jadi tidak ada yang diekspor"
+            "export-mod-style-not-started": "Mod yang menyediakan gaya lirik ini tidak berjalan, jadi tidak ada yang diekspor",
+            "community-off": "Ini mod komunitas. Nyalakan Pengaturan → Mod → Mod komunitas untuk mengaktifkannya.",
+            "install-community-off": "Paket ini bukan mod sumber bertanda tangan resmi. Untuk memasang mod komunitas, nyalakan dulu Pengaturan → Mod → Mod komunitas.",
+            "community-unavailable": "Gagal mengalihkan mod komunitas",
+            "host-range-expired": "Mod ini menyatakan hanya mendukung Folia {{range}}, dan versi ini di luar rentang itu. Anda bisa mencoba memuatnya dari halaman detail",
+            "no-expired-range": "Tidak ada mod dengan rentang versi kedaluwarsa untuk diizinkan",
+            "range-override-failed": "Tidak bisa diizinkan: {{value}}",
+            "uninstall-not-user-mod": "Hanya mod di folder mod pengguna yang bisa dicopot di sini",
+            "uninstall-trash-failed": "Folder mod tidak bisa dipindah ke tempat sampah. Mod sudah dihentikan; Anda bisa menghapusnya dari folder mod",
+            "uninstall-failed": "Gagal mencopot: {{value}}",
+            "market-mod-not-found": "Mod ini tidak ada di pasar mod",
+            "market-checksum-mismatch": "Paket yang diunduh tidak cocok dengan checksum-nya dan dibuang",
+            "market-digest-mismatch": "Isi paket berbeda dari yang tercatat di pasar; ditolak",
+            "market-id-mismatch": "Paket berisi mod yang berbeda dari yang tercatat di pasar; ditolak",
+            "market-version-mismatch": "Versi paket berbeda dari yang tercatat di pasar; ditolak",
+            "market-signature": "Tanda tangan paket tidak sesuai kanal di pasar ({{value}}); ditolak",
+            "market-signature-invalid": "Tanda tangan paket gagal diverifikasi ({{value}}); ditolak",
+            "market-http": "Pasar mod menjawab dengan galat (HTTP {{value}})",
+            "market-offline": "Tidak bisa menjangkau pasar mod",
+            "market-timeout": "Pasar mod terlalu lama menjawab",
+            "market-too-large": "Paket melebihi batas ukuran",
+            "market-catalog-format": "Format katalog pasar mod tidak dikenali",
+            "market-readme-url": "Keterangan ini tidak ada di pasar mod",
+            "export-codec-unavailable": "ffmpeg yang dipakai tidak bisa menulis format transparan ini",
+            "export-unavailable": "Ekspor tidak tersedia saat ini",
+            "export-ffmpeg-failed": "ffmpeg gagal mengenkode video",
+            "export-page-not-ready": "Jendela render tidak siap",
+            "market-release-unreachable": "Rilis pembuat tidak bisa diunduh lewat GitHub maupun proxy publik ({{value}})",
+            "market-release-reserved": "Ini id sumber bawaan; tidak bisa dipasang dari rilis luar",
+            "market-release-replaces-signed": "Salinan terpasang ditandatangani Folium dan tidak diganti oleh rilis luar; copot dulu untuk memakai versi pembuat"
         },
         "warnings": {
             "export-alpha-unavailable": "Platform ini tidak mempertahankan saluran alpha; video memiliki latar pekat. Gunakan mode latar tema dengan animasi teks, atau ekspor di Windows.",
             "export-alpha-not-guaranteed": "Saluran alpha mungkin tidak dipertahankan di platform ini; periksa file hasil, atau gunakan Windows untuk latar transparan."
-        }
+        },
+        "openWindow": "Buka",
+        "windowTitle": "Mod",
+        "marketRowDesc": "Mod terpasang dan pasar mod: pasang, perbarui, copot",
+        "updatesTag": "Pembaruan: {{count}}",
+        "view": {
+            "searchPlaceholder": "Cari mod; saring dengan @installed, @updates…",
+            "clearSearch": "Hapus pencarian",
+            "filterMenu": "Saring",
+            "sortMenu": "Urutkan",
+            "more": "Tindakan lain",
+            "filter": {
+                "installed": "Terpasang",
+                "updates": "Ada pembaruan",
+                "enabled": "Aktif",
+                "disabled": "Nonaktif",
+                "builtin": "Bawaan",
+                "source": "Sumber musik",
+                "beta": "Beta",
+                "awesome": "Awesome-Folia",
+                "expired": "Rentang versi kedaluwarsa"
+            },
+            "sort": {
+                "updated": "Baru diperbarui",
+                "name": "Nama"
+            },
+            "section": {
+                "updates": "Ada pembaruan",
+                "expired": "Rentang versi kedaluwarsa",
+                "installed": "Terpasang",
+                "awesome": "Awesome-Folia · Karya di luar"
+            },
+            "categoryOther": "Lainnya",
+            "noResults": "Tidak ada mod yang cocok",
+            "refreshMarket": "Muat ulang pasar mod",
+            "updateAll": "Perbarui semua",
+            "reloadMods": "Muat ulang mod",
+            "autoCheck": "Periksa pembaruan mod secara otomatis",
+            "openSite": "Buka pasar mod di browser",
+            "marketLoading": "Membaca pasar mod…",
+            "marketUnavailable": "Pasar mod sedang tidak bisa dijangkau. Klik untuk mencoba lagi. Mod yang terpasang tidak terpengaruh.",
+            "marketStale": "Pasar mod sedang tidak bisa dijangkau; yang tampil adalah katalog terakhir.",
+            "install": "Pasang",
+            "update": "Perbarui",
+            "updateTo": "Perbarui ke v{{version}}",
+            "uninstall": "Copot",
+            "enable": "Aktifkan",
+            "disable": "Nonaktifkan",
+            "tryLoad": "Tetap coba muat",
+            "tryLoadAll": "Coba muat semua",
+            "revokeForced": "Hentikan muat paksa",
+            "needsFolia": "Perlu Folia lebih baru",
+            "enableCommunity": "Nyalakan mod komunitas untuk memasang",
+            "communityShort": "Komunitas",
+            "openRepository": "Buka repositori",
+            "installed": "“{{name}}” terpasang",
+            "updated": "“{{name}}” diperbarui",
+            "uninstalled": "{{id}} dicopot; foldernya ada di tempat sampah",
+            "phase": {
+                "download": "Mengunduh…",
+                "verify": "Memeriksa…",
+                "install": "Memasang…",
+                "done": "Selesai",
+                "error": "Gagal"
+            },
+            "back": "Kembali ke daftar",
+            "repository": "Kode sumber",
+            "reportIssue": "Laporkan masalah",
+            "reportToAuthor": "Laporkan ke pembuat",
+            "marketPage": "Halaman pasar",
+            "homepage": "Beranda",
+            "feedbackHint": "Laporkan masalah mod ke pembuatnya, bukan ke repositori Folia.",
+            "noFeedback": "Mod ini tidak mencantumkan tempat melapor.",
+            "markExternal": "Tautan luar",
+            "markForced": "Dimuat paksa",
+            "markExpired": "Rentang kedaluwarsa",
+            "betaNote": "Mod beta hanya lolos tinjauan keamanan; fiturnya mungkin belum lengkap atau tidak berfungsi.",
+            "expiredNote": "Mod ini menyatakan hanya mendukung Folia {{range}}. Versi ini di luar rentang itu, jadi tidak dimuat. Anda tetap bisa mencoba memuatnya; laporkan masalah ke pembuatnya.",
+            "expiredInstallNote": "Mod ini menyatakan hanya mendukung Folia {{range}}, yang sudah kedaluwarsa. Tetap bisa dipasang lalu dicoba dimuat.",
+            "needsFoliaNote": "Mod ini butuh Folia {{range}}. Perbarui Folia dulu.",
+            "rangeOverriddenDetail": "Mod ini menyatakan hanya mendukung Folia {{range}}; Anda tetap mengizinkannya dimuat. Bisa dihentikan di Tindakan lain.",
+            "tabReadme": "Keterangan",
+            "tabSettings": "Pengaturan",
+            "tabPermissions": "Izin",
+            "tabRuntime": "Status",
+            "tabVersion": "Versi",
+            "loading": "Memuat…",
+            "noReadme": "Mod ini tidak menyertakan keterangan.",
+            "permissionsHeading": "Izin",
+            "noPermissions": "Tidak meminta izin apa pun.",
+            "hasMain": "Punya bagian latar (Node.js) yang berjalan dengan izin penuh aplikasi.",
+            "embedHeading": "Situs yang boleh disematkan",
+            "experimentalHeading": "Antarmuka eksperimental yang dipakai",
+            "experimentalHint": "Antarmuka eksperimental bisa berubah, jadi mod seperti ini lebih mudah rusak saat Folia diperbarui.",
+            "compatHeading": "Kompatibilitas",
+            "foliaRange": "Versi Folia yang didukung: {{range}}",
+            "foliaAny": "Tidak membatasi versi Folia.",
+            "foliumVersion": "Memakai antarmuka Folium {{version}}",
+            "installedVersion": "Terpasang",
+            "marketVersion": "Di pasar",
+            "where": "Lokasi",
+            "channel": "Kanal",
+            "originOfficial": "Resmi",
+            "originCommunity": "Komunitas",
+            "signedAt": "Ditandatangani",
+            "updatedAt": "Diperbarui",
+            "key": "Kunci tanda tangan",
+            "digest": "Digest tanda tangan",
+            "sha256": "SHA-256 paket",
+            "copy": "Salin",
+            "tierBuiltin": "Bawaan aplikasi",
+            "tierOverride": "Menimpa mod bawaan",
+            "tierUser": "Folder mod pengguna",
+            "tierRepo": "Folder pengembangan",
+            "tierResources": "Sumber daya aplikasi",
+            "permissions": {
+                "filesystem_data": "Menyimpan berkas di folder datanya sendiri",
+                "playback_read": "Membaca lagu dan posisi yang diputar",
+                "playback_control": "Mengendalikan pemutaran (putar, jeda, lewati, volume…)",
+                "playback_queue": "Mengganti seluruh antrean",
+                "equalizer_control": "Mengubah pengaturan suara",
+                "visualizer_renderQuality": "Mengubah kualitas render kanvas lirik",
+                "visualizer_mode": "Mengganti gaya lirik",
+                "visualizer_tuning": "Mengubah opsi gaya lirik bawaan",
+                "visualizer_beatEffects": "Menyalakan dan mengatur efek ketukan",
+                "visualizer_background": "Mengganti latar pemutar",
+                "visualizer_animationIntensity": "Mengubah intensitas animasi",
+                "theme_write": "Memasang temanya sendiri di atas tema lagu",
+                "render_export": "Mengekspor video",
+                "net_fetch": "Memakai jaringan",
+                "net_embed": "Menyematkan halaman web",
+                "stageLayers": "Menggambar lapisan di atas pemutar",
+                "platform_netease_read": "Membaca data dengan akun NetEase Anda",
+                "platform_netease_write": "Mengubah isi akun NetEase Anda"
+            },
+            "releaseNote": "Dari GitHub Release milik pembuat ({{tag}}, {{size}}). Berkas ini tidak ditinjau atau ditandatangani Folium; kamu akan ditanya lagi sebelum dijalankan, dan masalah dilaporkan ke pembuatnya.",
+            "releaseManual": "Unduh manual dari GitHub, lalu seret zip-nya ke daftar mod"
+        },
+        "signatureBuiltin": "Bawaan",
+        "signatureBuiltinDetail": "Mod bawaan yang terpasang bersama aplikasi: tidak membawa berkas tanda tangan dan tidak diperiksa; instalasinya yang menjaminnya.",
+        "kindSource": "Sumber",
+        "communityOffMark": "Perlu mod komunitas",
+        "sourceSwitchHint": "Sumber yang disediakannya dapat diaktifkan, dipakai hanya untuk pencocokan, atau dinonaktifkan satu per satu.",
+        "sourceSwitchOpen": "Buka Pengaturan · Sumber",
+        "themeWriteHint": "Dapat memasang temanya sendiri di atas tema lagu; tema apa pun yang Anda pilih mengakhirinya."
     },
     "account": {
         "syncData": "Sinkronkan Data",
@@ -3113,7 +3540,8 @@ export default {
         "syncInterrupted": "Pemuatan terputus",
         "syncInterruptedProgress": "Terputus di {{loaded}} / {{total}}",
         "syncFailedHint": "Beberapa lagu gagal dimuat ({{error}}). Klik untuk melanjutkan dari titik terakhir",
-        "shufflePlay": "Putar acak"
+        "shufflePlay": "Putar acak",
+        "lastUsed": "Terakhir dipakai"
     },
     "search": {
         "placeholder": "Cari lagu...",
@@ -3313,7 +3741,10 @@ export default {
         "submit": "Kirim",
         "submitting": "Mengirim…",
         "formErrorUnknown": "Gagal masuk. Periksa isian Anda dan coba lagi.",
-        "formLoggedInRefreshFailed": "Berhasil masuk, tetapi akun tidak dapat dimuat. Coba lagi atau buka ulang jendela masuk."
+        "formLoggedInRefreshFailed": "Berhasil masuk, tetapi akun tidak dapat dimuat. Coba lagi atau buka ulang jendela masuk.",
+        "noSourceEnabled": "Tidak ada sumber yang aktif. Aktifkan di Pengaturan → Sumber.",
+        "noSourceInstall": "Belum ada sumber yang tersedia. Pasang mod sumber, atau aktifkan satu di Pengaturan → Sumber.",
+        "installSourceMod": "Pasang mod sumber"
     },
     "failure": {
         "unreachable": "Tidak dapat terhubung ke {{provider}}",
@@ -3675,7 +4106,24 @@ export default {
         "latticeRadioBackdropQueueWord": "ANTREAN",
         "searchHistory": "Pencarian terakhir",
         "searchHistoryClear": "Hapus semua",
-        "searchHistoryRemove": "Hapus \"{{query}}\" dari riwayat"
+        "searchHistoryRemove": "Hapus \"{{query}}\" dari riwayat",
+        "foliaEmpty": "Belum ada playlist. Buat satu, atau tambahkan lagu dari sumber mana pun lewat “Tambahkan ke playlist”.",
+        "foliaSectionPlaylists": "Playlist",
+        "foliaSectionTags": "Tag",
+        "foliaTagsEmpty": "Belum ada tag. Beri tag pada lagu di halaman Momen buku catatan, nanti muncul di sini.",
+        "foliaTagDescription": "Tag",
+        "foliaReorderPlaylists": "Urutkan playlist",
+        "foliaPlaylist": "Playlist Folia",
+        "searchButton": "Cari",
+        "navMenu": "Menu navigasi",
+        "searchClose": "Tutup pencarian",
+        "foliaTab": "Folia",
+        "onlineGroup": "Daring",
+        "onlineTabsLabel": "Halaman {{source}}",
+        "noSourcesTitle": "Belum ada sumber daring yang aktif",
+        "noSourcesBody": "Aktifkan satu di Pengaturan → Sumber, lalu playlist, rekomendasi, dan albumnya muncul di sini.",
+        "noSourcesAction": "Buka pengaturan sumber",
+        "foliaTitle": "Playlist Folia"
     },
     "animation": {
         "calm": "tenang",
@@ -3944,7 +4392,8 @@ export default {
         "off": "ReplayGain Mati",
         "track": "ReplayGain: Mode Trek",
         "album": "ReplayGain: Mode Album",
-        "auto": "ReplayGain: Penyeimbang Pintar"
+        "auto": "ReplayGain: Penyeimbang Pintar",
+        "subtitle": "ReplayGain"
     },
     "settings": {
         "lyricMatchPriority": "Prioritas pencocokan lirik",
@@ -6256,7 +6705,231 @@ export default {
         "aiServiceProviders": "Penyedia dan kunci",
         "aiServiceDesc": "Berlaku untuk semua fitur AI: pembuatan tema AI dan apa pun yang memakai AI nanti.",
         "downloadingDifferentialProgress": "Mengunduh perubahan ({{percent}}%)",
-        "downloadingFullFallbackProgress": "Patch gagal, mengunduh installer lengkap ({{percent}}%)"
+        "downloadingFullFallbackProgress": "Patch gagal, mengunduh installer lengkap ({{percent}}%)",
+        "settingsPageLocalLibrary": "Pustaka lokal",
+        "settingsPageSources": "Sumber",
+        "bravaisHomeFinite": "Dinding beranda terbatas",
+        "bravaisHomeFiniteDesc": "Dinding beranda menampilkan setiap kartu sekali, berurutan di sekitar strip info, dan berhenti saat diseret ke tepinya, alih-alih berulang tanpa akhir. Halaman Jelajahi tetap memakai tata letaknya sendiri. Jika dimatikan, dinding beranda berulang seperti biasa; pemfilteran dan mode batch selalu memakai dinding terbatas.",
+        "bravaisCollectionTilt": "Kemiringan koleksi",
+        "bravaisCollectionTiltDesc": "Saat halaman playlist, album, atau artis membuka strip info, dinding dan strip sedikit miring. Jika dimatikan, halaman koleksi tetap tegak; poster album dan artis tetap miring.",
+        "homeOnlineTabsVisibility": "Halaman Sumber Daring",
+        "homeOnlineTabsVisibilityDesc": "Jika semuanya dimatikan, beranda tidak menampilkan grup online.",
+        "showHomeTabFolia": "Tampilkan Folia",
+        "localLibraryOnlineFill": "Pengisian online",
+        "localLibraryOnlineFillFoot": "Hanya yang tidak ada di file yang diisi: tag di file dan suntingan Anda tidak pernah ditimpa hasil online. Jika semuanya mati, lagu lokal tidak pernah online untuk lirik atau metadata.",
+        "localLibraryAutoMatchLyrics": "Lirik",
+        "localLibraryAutoMatchLyricsDesc": "Dicari online saat lagu yang diputar tidak punya lirik sendiri",
+        "localLibraryAutoMatchTitle": "Judul",
+        "localLibraryAutoMatchArtists": "Artis",
+        "localLibraryAutoMatchAlbum": "Album",
+        "localLibraryAutoMatchCover": "Sampul",
+        "localLibraryAutoMatchMetadataDesc": "Diisi di latar belakang setelah impor jika tag tidak memilikinya dan hanya nama file yang menyebutnya",
+        "localLibraryAutoMatchAlbumDesc": "Diisi di latar belakang setelah impor jika tag tidak punya album",
+        "localLibraryAutoMatchCoverDesc": "Sampul online untuk lagu tanpa sampul tertanam maupun sampul folder",
+        "localLibraryAutoMatchOffNote": "Jika dimatikan, isian pencocokan otomatis untuk ini kembali ke nilai file; suntingan Anda tetap.",
+        "localLibraryAllOff": "Semua mati: lagu lokal tidak pernah online untuk lirik atau metadata.",
+        "localLibraryFillRunning": "Mengisi di latar belakang: {{running}} berjalan, {{queued}} antre",
+        "localLibraryFillDone": "Pengisian terakhir selesai {{time}}",
+        "localLibraryFillStopped": "Dihentikan pada {{time}}",
+        "localLibraryFillUnreachable": "Sumber tidak terjangkau: dihentikan pada {{time}}",
+        "localLibraryFillCoversOnly": "Pencarian selesai, sampul masih diunduh",
+        "localLibraryFillPaused": "Beberapa pencarian berturut-turut gagal: dijeda sampai {{time}}",
+        "localLibraryFillRate": "sekitar {{rate}} lagu per menit",
+        "localLibraryFillRateCalculating": "menghitung kecepatan",
+        "localLibraryFillCovers": "Sampul: {{running}} diunduh, {{waiting}} antre",
+        "localLibraryFillCoversFailed": "{{count}} sampul gagal diunduh",
+        "localLibraryFillNever": "Belum ada pengisian latar belakang sejak aplikasi dimulai",
+        "localLibraryFillCancel": "Hentikan",
+        "localLibraryFillMissing": "Cocokkan semua yang kosong",
+        "localLibraryFillMissingDesc": "Mengantrekan setiap lagu yang kehilangan judul, artis, album, atau sampul yang sakelarnya aktif, termasuk yang sebelumnya tidak ditemukan; lagu yang pencarian lirik otomatisnya berhenti akan dicari lagi saat diputar",
+        "localLibraryFillMissingAction": "Mulai",
+        "localLibraryFillMissingSwitchesOff": "Judul, artis, album, dan sampul semuanya mati: tidak ada yang diisi",
+        "localLibraryFillMissingNoSource": "Saat ini tidak ada sumber yang bisa mencocokkan lagu lokal",
+        "localLibraryFillQueued": "{{count}} lagu dimasukkan ke antrean pengisian",
+        "localLibraryFillNothingMissing": "Tidak ada lagu yang kekurangan sesuatu untuk diisi",
+        "localLibraryFillMissingFailed": "Gagal mengantrekan lagu",
+        "localLibraryRestoreAll": "Pulihkan semua ke metadata file",
+        "localLibraryRestoreAllDesc": "Mengembalikan judul, artis, album, dan sampul yang diatur pencocokan otomatis; suntingan Anda tetap",
+        "localLibraryRestoreAllAction": "Pulihkan",
+        "localLibraryRestoreAllRunning": "Memulihkan…",
+        "localLibraryRestoreAllConfirm": "Setiap judul, artis, dan album yang diatur pencocokan otomatis kembali ke tag file, dan sampul online yang dipasang otomatis kembali ke sampul lokal. Suntingan Anda tidak disentuh; hasil pencocokan online yang disimpan pencocokan otomatis ikut dihapus, sedangkan pencocokan yang Anda pilih sendiri tetap ada. Tidak ada yang langsung diisi ulang: kekosongan di file baru diisi lagi setelah Anda mengklik \"Cocokkan semua yang kosong\" atau file berubah. Ini tidak bisa dibatalkan.",
+        "localLibraryRestoreAllDone": "{{count}} lagu dipulihkan",
+        "localLibraryRestoreAllNothing": "Tidak ada lagu yang diubah pencocokan otomatis",
+        "localLibraryRestoreAllFailed": "Gagal memulihkan",
+        "localLibraryLyrics": "Lirik",
+        "localLibraryIgnoreRules": "Aturan abaikan",
+        "localLibraryIgnoreSyntax": "Aturan ditulis seperti .gitignore; lihat",
+        "localLibraryIgnoreSyntaxLink": "panduan pustaka lokal",
+        "localLibraryIgnoreFiles": "File .foliaignore",
+        "localLibraryIgnoreFilesDesc": "File aturan yang dibaca pemindaian terakhir, per folder yang diimpor. Menyimpan satu akan memindai ulang foldernya.",
+        "localLibraryIgnoreLoading": "Membaca…",
+        "localLibraryIgnoreNoFolders": "Belum ada folder lokal yang diimpor",
+        "localLibraryIgnoreNoFiles": "Pemindaian terakhir tidak membaca .foliaignore",
+        "localLibraryIgnoreNotRecorded": "Belum terdaftar: pindai ulang folder ini untuk mendaftar file aturan yang sudah ada",
+        "localLibraryIgnoreEdit": "Sunting",
+        "localLibraryIgnoreClose": "Tutup",
+        "localLibraryIgnoreSave": "Simpan dan pindai ulang",
+        "localLibraryIgnoreSaving": "Menyimpan…",
+        "localLibraryIgnoreChecking": "Menghitung lagu yang akan keluar…",
+        "localLibraryIgnorePlaceholder": "Satu aturan per baris, misalnya Cache/ atau *.tmp.mp3",
+        "localLibraryIgnoreSaved": "{{path}} disimpan dan dipindai ulang",
+        "localLibraryIgnoreSavedNoRescan": "{{path}} disimpan, tetapi pemindaian ulang tidak selesai",
+        "localLibraryIgnoreWriteDenied": "Tidak diizinkan menulis ke folder ini; tidak ada yang disimpan",
+        "localLibraryIgnoreReadDenied": "Tidak diizinkan membaca folder ini",
+        "localLibraryIgnoreUnavailable": "Folder ini tidak bisa dijangkau; pindai ulang dulu di pustaka",
+        "localLibraryIgnoreReadFailed": "Gagal membaca file",
+        "localLibraryIgnoreWriteFailed": "Gagal menulis file",
+        "localLibraryIgnoreRemovalTitle": "Lagu akan keluar dari pustaka",
+        "localLibraryIgnoreRemovalConfirm_one": "Menyimpan dan memindai ulang dengan aturan ini akan mengeluarkan {{count}} lagu dari pustaka; {{inPlaylists}} di antaranya ada di playlist dan akan dihapus dari playlist. File di disk tidak diubah.",
+        "localLibraryIgnoreRemovalConfirm_other": "Menyimpan dan memindai ulang dengan aturan ini akan mengeluarkan {{count}} lagu dari pustaka; {{inPlaylists}} di antaranya ada di playlist dan akan dihapus dari playlist. File di disk tidak diubah.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_one": "Menyimpan dan memindai ulang dengan aturan ini akan mengeluarkan {{count}} lagu dari pustaka. Tidak ada yang ada di playlist. File di disk tidak diubah.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_other": "Menyimpan dan memindai ulang dengan aturan ini akan mengeluarkan {{count}} lagu dari pustaka. Tidak ada yang ada di playlist. File di disk tidak diubah.",
+        "localLibraryIgnoreRemovalAction": "Tetap simpan",
+        "localLibraryIgnoreDiscardTitle": "Buang perubahan?",
+        "localLibraryIgnoreDiscardConfirm": ".foliaignore yang terbuka punya perubahan yang belum disimpan. Perubahan itu akan hilang.",
+        "localLibraryIgnoreDiscardAction": "Buang",
+        "localLibraryIgnoreNew": "Baru di {{folder}}",
+        "localLibraryIgnoreNewPlaceholder": "Subfolder seperti Album/CD1; kosongkan untuk teratas",
+        "localLibraryIgnoreNewCreate": ".foliaignore baru",
+        "localLibraryIgnoreNewMissingFolder": "Pemindaian terakhir tidak punya folder {{folder}}",
+        "localLibraryIgnoredFolders": "Folder yang diabaikan di aplikasi",
+        "localLibraryIgnoredFoldersDesc": "Subfolder yang dihapus dari pustaka: dilewati pemindaian, file di disk tidak disentuh",
+        "localLibraryIgnoredFoldersNone": "Tidak ada",
+        "localLibraryUnignore": "Batalkan abaikan dan pindai ulang",
+        "localLibraryUnignoring": "Memindai ulang…",
+        "localLibraryUnignoreDone": "{{folder}} tidak lagi diabaikan",
+        "localLibraryUnignoreFailed": "Gagal membatalkan abaikan",
+        "lyricPreferredSourceSkipped": "Sumber utama {{source}} {{reason}}; lirik dicocokkan dari {{next}} sampai sumber itu kembali.",
+        "crossSourceSkipNotEnabled": "tidak aktif",
+        "crossSourceSkipNotConfigured": "belum diatur",
+        "crossSourceSkipRuntimeUnavailable": "tidak tersedia di sini",
+        "crossSourceSkipNeedsAccount": "perlu masuk akun",
+        "crossSourceSkipMatchingOnly": "hanya dipakai untuk pencocokan",
+        "crossSourceSkipFallbackOff": "tidak bisa dipakai sekarang dan cadangan anonimnya mati",
+        "crossSourceSkipFallbackPaused": "tidak bisa dipakai sekarang dan cadangan anonimnya sedang dijeda",
+        "lyricSourceAnonymous": "Anonim",
+        "lyricSourceAnonymousTip": "Sumber ini sekarang dilayani oleh cadangan anonim: tanpa masuk akun, diambil dari antarmuka web platform, jadi hasilnya bisa berbeda dari pencarian saat masuk.",
+        "progressBarChorusMarker": "Penanda Reff di Bilah Progres",
+        "progressBarChorusMarkerDesc": "Menandai awal reff dengan garis tipis di bilah progres. Hanya tampil bila sumber lirik memberi posisi reff; reff yang ditebak dari baris berulang tidak ditandai.",
+        "playerControlSlotAction_markMoment": "Tandai momen ini",
+        "playerControlSlotsHint": "Seret untuk menata dua tombol kanan dan pulau tombol",
+        "playerControlLayoutIsland": "Pulau tombol",
+        "playerControlLayoutCount": "{{count}} / {{max}}",
+        "playerControlLayoutFull": "Pulau memuat paling banyak {{max}}",
+        "playerControlLayoutIslandEmpty": "Seret ke sini",
+        "playerControlLayoutIslandItem": "{{name}}, ke-{{position}} dari {{count}} di pulau. Tombol panah kiri dan kanan memindahkannya, Delete melepasnya",
+        "playerControlLayoutRemove": "Lepas {{name}} dari pulau",
+        "playerControlLayoutSlot": "{{side}}: {{name}}. Pilih yang lain",
+        "playerControlLayoutPalette": "Palet perintah, selalu terakhir",
+        "playerControlLayoutPool": "Kontrol yang belum ditempatkan",
+        "playerControlLayoutPoolEmpty": "Semua kontrol sudah ditempatkan",
+        "playerControlLayoutPoolItem": "{{name}}. Tambahkan ke akhir pulau",
+        "playerControlLayoutReset": "Atur ulang",
+        "playerControlSlotAction_addToPlaylist": "Tambahkan ke playlist",
+        "playerControlSlotAction_subtitles": "Pengaturan subtitle",
+        "playerControlSlotAction_lyricStyle": "Gaya lirik",
+        "alphaExportGroup": "Ekspor video transparan",
+        "alphaExportFfmpeg": "ffmpeg",
+        "alphaExportFfmpegHint": "Ekspor transparan memakai ffmpeg lengkap yang terpasang di komputer ini",
+        "alphaExportFfmpegNote": "Saat format transparan dipilih di \"Ekspor video\" pada jendela Kendali Jarak Jauh, Folia merender lirik bingkai demi bingkai di latar belakang dan menyerahkannya ke ffmpeg ini untuk dienkode menjadi video dengan kanal alfa (tanpa suara). Pencarian otomatis melihat PATH, winget, Scoop, Chocolatey dan Program Files (Windows), Homebrew (macOS), dan /usr/bin (Linux), dan hanya memakai build lengkap yang bisa membaca bingkai mentah dan punya enkoder beralfa. Anda juga bisa memilih berkas ffmpeg sendiri.",
+        "alphaExportSearching": "Mencari…",
+        "alphaExportSourceAuto": "Ditemukan · {{version}}",
+        "alphaExportSourceManual": "Dipilih · {{version}}",
+        "alphaExportSourceNone": "Tidak ditemukan",
+        "alphaExportSearchAgain": "Cari lagi",
+        "alphaExportChoose": "Pilih…",
+        "alphaExportManualPath": "Berkas yang dipilih",
+        "alphaExportUseSearch": "Pakai pencarian",
+        "alphaExportRejected": "Berkas yang dipilih tidak bisa dipakai: {{reason}}",
+        "alphaExportManualBroken": "Berkas yang dipilih tidak bisa dipakai sekarang ({{reason}}); hasil pencarian dipakai sebagai gantinya.",
+        "alphaExportMissing": "Tidak ditemukan ffmpeg yang bisa mengekspor video transparan. Pasang ffmpeg lengkap (misalnya winget install Gyan.FFmpeg, brew install ffmpeg, apt install ffmpeg) lalu cari lagi, atau pilih berkasnya. Perekaman jendela biasa tidak terpengaruh.",
+        "alphaExportFormats": "Format transparan",
+        "alphaExportFormatsHint": "Format beralfa yang bisa ditulis ffmpeg ini",
+        "alphaExportFormatProres": "ProRes 4444",
+        "alphaExportFormatVp9": "VP9 Alpha",
+        "alphaExportFormatQtrle": "QuickTime Animation",
+        "alphaExportProblemNotFound": "berkas tidak ada",
+        "alphaExportProblemNotRunnable": "tidak bisa dijalankan",
+        "alphaExportProblemNotFfmpeg": "bukan ffmpeg",
+        "alphaExportProblemNoRawvideo": "ffmpeg ini versi ringkas yang tidak bisa membaca bingkai mentah",
+        "alphaExportProblemNoAlphaEncoder": "ffmpeg ini tidak punya enkoder beralfa",
+        "enablePlayerPageNativeBlurUnsupported": "Memerlukan Windows 11 22H2 atau lebih baru; tidak tersedia di sistem ini",
+        "latticeAutoFocusOnSongChange": "Fokus otomatis saat lagu berganti",
+        "latticeAutoFocusOnSongChangeDesc": "Saat lagu berganti, bawa poster yang diputar kembali ke tengah dinding poster. Jika mati, dinding tetap di tempat Anda menjelajah; dinding radio tidak terpengaruh.",
+        "uiZoom": "Zoom antarmuka",
+        "uiZoomDesc": "Zoom seluruh jendela utama dengan tingkat tetap. Dengan skala tampilan Windows yang besar, jendela terasa sesak; perkecil untuk melihat lebih banyak. Jendela Remote tetap pada ukurannya.",
+        "remoteControlOpen": "Buka jendela Remote",
+        "remoteControlOpenHint": "Bisa juga dibuka dari bilah judul aplikasi",
+        "enableCommunityMods": "Mod komunitas",
+        "enableCommunityModsDesc": "Izinkan memasang dan menjalankan mod selain mod sumber resmi; saat mati, hanya mod sumber bertanda tangan resmi yang berjalan",
+        "tuneCharacter": "Karakter dan dekorasi",
+        "tuneName_original": "Asli",
+        "tuneName_chatgpt": "ChatGPT",
+        "tuneName_claude": "Claude",
+        "tuneName_deepseek": "DeepSeek",
+        "tuneName_gemini": "Gemini",
+        "tuneName_folia": "Folia",
+        "tuneName_kimi": "Kimi",
+        "tuneName_glm": "GLM",
+        "tuneFontCredit": "Lirik piksel memakai subset berbasis Fusion Pixel Font (gabungan Ark Pixel, Galmuri, dan BoutiqueBitmap9x9) dengan SIL Open Font License 1.1.",
+        "tuneFontCreditLink": "Halaman font",
+        "tuneScene": "Adegan",
+        "tuneSceneNext": "Ganti adegan",
+        "tuneSceneHint": "Otomatis memilih adegan per lagu; pilih satu untuk dipakai di semua lagu.",
+        "tuneKeywordColors": "Warna Kata Kunci",
+        "tuneKeywordColorsHint": "Kata kunci tema memakai warnanya masing-masing di spanduk lirik; jika dimatikan, warnanya tinta seperti kata lain.",
+        "tuneScene_auto": "Otomatis",
+        "tuneScene_flight": "Terbang",
+        "tuneScene_hills": "Bukit",
+        "tuneScene_room": "Kamar",
+        "tuneScene_snow": "Salju",
+        "beatEffect_tuneActorBeat": "Joget Ketukan",
+        "beatEffect_tuneActorBeatDesc": "Mengikuti ketukan yang ditemukan beat_this: karakter mengangguk atau menghentak tiap ketukan, melompat pada ketukan berat di bagian yang ramai, dan memetik gitar sesuai irama. Jika mati, ketukan ditebak dari serangan bass.",
+        "nomandBackgroundEffectAscii": "ASCII",
+        "nomandBackgroundAsciiScale": "Ukuran Glyph",
+        "nomandBackgroundAsciiMotion": "Ayunan",
+        "allSettingsGroupMods": "Mod",
+        "allSettingsGroupGraphics": "Performa",
+        "allSettingsGroupDesktop": "Desktop",
+        "allSettingsGroupStorage": "Penyimpanan",
+        "allSettingsGroupIntegration": "Integrasi",
+        "allSettingsGroupGeneral": "Umum",
+        "allSettingsGroupInteraction": "Pintasan",
+        "allSettingsGroupPlayback": "Pemutaran",
+        "allSettingsGroupLyrics": "Lirik",
+        "allSettingsGroupHome": "Beranda & Playlist",
+        "allSettingsGroupPlayer": "Pemutar",
+        "allSettingsGroupAppearance": "Tampilan",
+        "allSettingsImportReloadHint": "Halaman dimuat ulang sekali setelah ditulis, supaya semua pengaturan berlaku.",
+        "allSettingsImportMods": "Berkas mencantumkan {{n}} mod. Mengimpor pengaturan tidak memasang apa pun.",
+        "allSettingsImportSkipped": "{{n}} entri dilewati: versi ini tidak mengenalinya",
+        "allSettingsImportShowKeys": "Tampilkan pengaturan di grup ini",
+        "allSettingsImportGroupCount": "{{n}} pengaturan",
+        "allSettingsImportPickNone": "Pilih kosong",
+        "allSettingsImportPickAll": "Pilih semua",
+        "allSettingsImportSummary": "{{groups}} grup - {{n}} pengaturan akan berubah",
+        "allSettingsImportNothing": "Setelan di berkas ini sama dengan yang tersimpan di sini.",
+        "allSettingsImportApply": "Terapkan {{n}} pengaturan",
+        "allSettingsImportConfirmDesc": "Hanya grup yang kamu pilih yang ditulis. Kredensial, model, dan endpoint tidak pernah ada di berkas ini, tetapi alamat seperti host pemutar dan tautan lapisan video ada di dalamnya.",
+        "allSettingsImportConfirmTitle": "Ambil pengaturan ini?",
+        "allSettingsImportNothingPicked": "Tidak ada yang dipilih, tidak ada yang berubah",
+        "allSettingsImportApplied": "{{n}} pengaturan ditulis, memuat ulang...",
+        "allSettingsImportFailed": "Impor gagal",
+        "allSettingsImportUnreadable": "Itu bukan berkas pengaturan Folia",
+        "allSettingsDesktopStays": "Sakelar tray, wallpaper, jendela, dan mod tetap di mesin tempat ia diatur: proses utama memegangnya dan menuliskannya kembali saat mulai.",
+        "allSettingsExportFailed": "Berkas pengaturan tidak dapat disimpan",
+        "allSettingsExported": "Berkas pengaturan tersimpan",
+        "allSettingsFileTooLarge": "Berkas ini lebih dari 4 MB, terlalu besar untuk berkas pengaturan",
+        "allSettingsChooseFile": "Pilih Berkas",
+        "allSettingsPreview": "Pratinjau Perubahan",
+        "allSettingsImportPlaceholder": "Tempel JSON berkas pengaturan di sini...",
+        "allSettingsCopyJson": "Salin JSON",
+        "allSettingsDownload": "Unduh Berkas",
+        "allSettingsImportTitle": "Impor Semua Pengaturan",
+        "allSettingsImportReset": "kembalikan ke bawaan",
+        "allSettingsGroupVisualConfig": "Tampilan & tema (kode konfigurasi)",
+        "allSettingsExportTitle": "Ekspor Semua Pengaturan",
+        "allSettingsTitle": "Semua Pengaturan"
     },
     "releaseNotes": {
         "v0_7_0": {
@@ -6915,6 +7588,141 @@ export default {
                 "title": "Peningkatan lainnya",
                 "description": "Pengaturan AI kini punya halaman Layanan AI sendiri. Jendela remote control punya halaman pengaturan sendiri dan bisa menampilkan dua baris lirik. Dalam mode klik-tembus, tombol selalu di atas ada di samping kunci. Warna aksen dari sampul lebih enak dilihat. Lagu yang kamu unggah ke Apple Music kini bisa diputar."
             }
+        },
+        "v0_8_4": {
+            "intro": "Selamat datang di 0.8.4, Fresco Update SP1. Versi ini memperbaiki aplikasi yang tertutup sekitar sepuluh detik setelah dibuka di beberapa jaringan (saat GitHub tidak bisa dijangkau dan pemeriksaan pembaruan beralih ke mirror). Jika Anda melewatkan 0.8.3, inilah isi pembaruan besarnya: NetEase kini disediakan oleh mod sumber komunitas, dan lirik tetap bisa diambil secara anonim dari platform yang belum dipasang; pustaka lokal mengikuti tag file dan hanya melengkapi yang kosong secara online; ada gaya lirik baru, Tune; dan strip info beranda Bravais terbuka menjadi dua kolom di jendela lebar.",
+            "communitySources": {
+                "title": "NetEase kini mod komunitas",
+                "description": "NetEase tidak lagi bawaan: kini disediakan oleh mod sumber komunitas yang bisa dipasang sekali klik dari pasar mod, yang kini juga bisa memasang dan memperbarui mod sumber yang dirilis di GitHub. Instalasi baru menyalakan mod komunitas. Sumber Qishui bawaan dihapus; pengguna lama bisa menyimpan versi arsip yang ditandatangani resmi."
+            },
+            "lyricFallback": {
+                "title": "Cadangan lirik anonim",
+                "description": "Saat sebuah platform belum dipasang atau belum siap, Folia mengambil lirik, info lagu, dan reff secara anonim dari API web QQ Music, KuGou, dan NetEase, ditandai “Anonim”. Nyalakan atau matikan di Pengaturan → Sumber. Pencocokan kini juga mengenali alias artis dan judul terjemahan dalam kurung."
+            },
+            "localLibrary": {
+                "title": "Pustaka lokal",
+                "description": "Lagu lokal mengikuti tag file, dan data online hanya melengkapi yang kosong. Halaman baru Pengaturan → Pustaka lokal berisi sakelar pelengkapan online, aturan abaikan, dan pemantauan folder. Ubah info lagu di halaman pemutar dan pulihkan dari file sekali klik; tab Lokal kini dikelompokkan dan bisa langsung mencocokkan lirik dan metadata."
+            },
+            "tune": {
+                "title": "Gaya lirik: Tune",
+                "description": "Lirik piksel melayang di adegan seni ASCII sementara karakter kecil ikut mendengarkan: bergerak mengikuti musik dan lirik, melakukan tingkah kecil ala hewan peliharaan desktop saat senggang, dan mengeluarkan properti saat kata kunci dinyanyikan. Ganti adegan sekali ketuk dari tab Kontrol; kata kunci lirik memakai warna tema."
+            },
+            "bravaisHome": {
+                "title": "Beranda Bravais",
+                "description": "Di jendela lebar, strip info di tengah beranda melebar menjadi dua kolom, punggung buku dan halaman daftar isi, dan alat halaman mendapat sakelar dinding terbatas. Playlist Folia punya mode hapus: tekan X di daftar atau di dinding untuk mengeluarkan lagu."
+            },
+            "moreDetails": {
+                "title": "Peningkatan lainnya",
+                "description": "Memperbaiki aplikasi yang tertutup tak lama setelah dibuka di beberapa jaringan: jika server menjawab pemeriksaan pembaruan, pasar mod, atau sumber dengan status tidak valid, kini hanya permintaan itu yang gagal, bukan aplikasinya. Pemberitahuan kini muncul di kanan, dan pemberitahuan yang sama menggantikan yang sebelumnya alih-alih menumpuk. Ekspor dan impor semua pengaturan. Latar jelajah punya efek seni ASCII baru. Ekspor video dari sumber sample rate tinggi di Windows tidak lagi gagal."
+            }
+        },
+        "v0_8_3": {
+            "intro": "Selamat datang di 0.8.3, Fresco Update—sebuah pembaruan besar. NetEase kini disediakan oleh mod sumber komunitas, dan lirik tetap bisa diambil secara anonim dari platform yang belum dipasang; pustaka lokal mengikuti tag file dan hanya melengkapi yang kosong secara online; ada gaya lirik baru, Tune; dan strip info beranda Bravais terbuka menjadi dua kolom di jendela lebar.",
+            "communitySources": {
+                "title": "NetEase kini mod komunitas",
+                "description": "NetEase tidak lagi bawaan: kini disediakan oleh mod sumber komunitas yang bisa dipasang sekali klik dari pasar mod, yang kini juga bisa memasang dan memperbarui mod sumber yang dirilis di GitHub. Instalasi baru menyalakan mod komunitas. Sumber Qishui bawaan dihapus; pengguna lama bisa menyimpan versi arsip yang ditandatangani resmi."
+            },
+            "lyricFallback": {
+                "title": "Cadangan lirik anonim",
+                "description": "Saat sebuah platform belum dipasang atau belum siap, Folia mengambil lirik, info lagu, dan reff secara anonim dari API web QQ Music, KuGou, dan NetEase, ditandai “Anonim”. Nyalakan atau matikan di Pengaturan → Sumber. Pencocokan kini juga mengenali alias artis dan judul terjemahan dalam kurung."
+            },
+            "localLibrary": {
+                "title": "Pustaka lokal",
+                "description": "Lagu lokal mengikuti tag file, dan data online hanya melengkapi yang kosong. Halaman baru Pengaturan → Pustaka lokal berisi sakelar pelengkapan online, aturan abaikan, dan pemantauan folder. Ubah info lagu di halaman pemutar dan pulihkan dari file sekali klik; tab Lokal kini dikelompokkan dan bisa langsung mencocokkan lirik dan metadata."
+            },
+            "tune": {
+                "title": "Gaya lirik: Tune",
+                "description": "Lirik piksel melayang di adegan seni ASCII sementara karakter kecil ikut mendengarkan: bergerak mengikuti musik dan lirik, melakukan tingkah kecil ala hewan peliharaan desktop saat senggang, dan mengeluarkan properti saat kata kunci dinyanyikan. Ganti adegan sekali ketuk dari tab Kontrol; kata kunci lirik memakai warna tema."
+            },
+            "bravaisHome": {
+                "title": "Beranda Bravais",
+                "description": "Di jendela lebar, strip info di tengah beranda melebar menjadi dua kolom, punggung buku dan halaman daftar isi, dan alat halaman mendapat sakelar dinding terbatas. Playlist Folia punya mode hapus: tekan X di daftar atau di dinding untuk mengeluarkan lagu."
+            },
+            "moreDetails": {
+                "title": "Peningkatan lainnya",
+                "description": "Pemberitahuan kini muncul di kanan, dan pemberitahuan yang sama menggantikan yang sebelumnya alih-alih menumpuk. Ekspor dan impor semua pengaturan. Latar jelajah punya efek seni ASCII baru. Ekspor video dari sumber sample rate tinggi di Windows tidak lagi gagal."
+            }
+        },
+        "v0_8_2": {
+            "intro": "Selamat datang di 0.8.2, Severance Update SP2—perbaikan cepat kedua untuk 0.8.0. Sejak 0.8.1, folder lokal yang diimpor versi lama tidak bisa dibaca setelah aplikasi dibuka ulang, sehingga lagunya tidak bisa diputar dan impor ulang tidak tersimpan; kini Folia menampilkan folder-folder itu saat dibuka, dan memilih ulang setiap folder aslinya akan memulihkannya, dengan playlist, lirik yang dicocokkan, dan catatan tetap tersimpan. Berikut ini tetap isi Severance Update: Setiap sumber musik kini adalah mod yang bisa dinyalakan dan dimatikan, dan ada pasar mod, playlist Folia yang mencampur lagu dari sumber mana pun, Momen untuk menulis catatan pada lagu, serta mixer stem.",
+            "sourceMods": {
+                "title": "Sumber musik kini berupa mod",
+                "description": "Kesepuluh sumber bawaan kini menjadi mod sumber: nyalakan atau matikan satu per satu, lihat penyimpanannya, dan hapus datanya di Pengaturan → Sumber. Saat pertama dibuka, Folia menanyakan platform yang kamu pakai. Sumber baru LX Music bisa mengimpor skrip sumber kustom."
+            },
+            "modMarket": {
+                "title": "Pasar mod",
+                "description": "Jelajahi, pasang, perbarui, dan copot mod di jendela Mod. Sistem mod aktif secara default; mod komunitas pihak ketiga perlu dinyalakan dulu sakelarnya di halaman Mod."
+            },
+            "foliaPlaylists": {
+                "title": "Playlist Folia",
+                "description": "Satu playlist bisa berisi lagu dari sumber yang berbeda. Simpan playlist atau album platform sebagai playlist Folia, perbarui dari aslinya nanti, dan ekspor atau impor. Playlist lokal lamamu sudah dipindahkan ke sini, dan tab beranda kini punya dua tingkat."
+            },
+            "moments": {
+                "title": "Momen",
+                "description": "Buku catatan punya halaman keempat, Momen: beri tag pada lagu, tulis komentar, dan tinggalkan tanda di linimasa yang muncul di bilah progres. Komentar bisa diekspor dan diimpor."
+            },
+            "stemMixer": {
+                "title": "Mixer stem",
+                "description": "Efek audio punya mixer stem baru: GPU memisahkan lagu secara langsung menjadi drum, bas, lainnya, dan vokal, masing-masing dengan levelnya sendiri, plus preset karaoke dan hanya vokal sekali ketuk."
+            },
+            "moreDetails": {
+                "title": "Peningkatan lainnya",
+                "description": "Bilah progres menandai awal reff. Jendela utama bisa diperbesar secara keseluruhan. Dengan ffmpeg lengkap terpasang, kamu bisa mengekspor video berlatar transparan. Hasil pencarian memuat lebih banyak saat digulir sampai bawah."
+            }
+        },
+        "v0_8_1": {
+            "intro": "Selamat datang di 0.8.1, Severance Update SP1—perbaikan cepat untuk 0.8.0. Penginstal kini memperbaiki instalasi di folder tertentu yang langsung keluar saat dibuka; saat perangkat lunak keamanan seperti Kaspersky memblokir aplikasi, dialog menjelaskan penyebab dan solusinya; FM Pribadi QQ Music berpindah ke halaman berikutnya saat berlanjut, dan lagu yang sudah ditarik ditandai serta dicarikan versi lain yang bisa diputar. Berikut ini tetap isi Severance Update: Setiap sumber musik kini adalah mod yang bisa dinyalakan dan dimatikan, dan ada pasar mod, playlist Folia yang mencampur lagu dari sumber mana pun, Momen untuk menulis catatan pada lagu, serta mixer stem.",
+            "sourceMods": {
+                "title": "Sumber musik kini berupa mod",
+                "description": "Kesepuluh sumber bawaan kini menjadi mod sumber: nyalakan atau matikan satu per satu, lihat penyimpanannya, dan hapus datanya di Pengaturan → Sumber. Saat pertama dibuka, Folia menanyakan platform yang kamu pakai. Sumber baru LX Music bisa mengimpor skrip sumber kustom."
+            },
+            "modMarket": {
+                "title": "Pasar mod",
+                "description": "Jelajahi, pasang, perbarui, dan copot mod di jendela Mod. Sistem mod aktif secara default; mod komunitas pihak ketiga perlu dinyalakan dulu sakelarnya di halaman Mod."
+            },
+            "foliaPlaylists": {
+                "title": "Playlist Folia",
+                "description": "Satu playlist bisa berisi lagu dari sumber yang berbeda. Simpan playlist atau album platform sebagai playlist Folia, perbarui dari aslinya nanti, dan ekspor atau impor. Playlist lokal lamamu sudah dipindahkan ke sini, dan tab beranda kini punya dua tingkat."
+            },
+            "moments": {
+                "title": "Momen",
+                "description": "Buku catatan punya halaman keempat, Momen: beri tag pada lagu, tulis komentar, dan tinggalkan tanda di linimasa yang muncul di bilah progres. Komentar bisa diekspor dan diimpor."
+            },
+            "stemMixer": {
+                "title": "Mixer stem",
+                "description": "Efek audio punya mixer stem baru: GPU memisahkan lagu secara langsung menjadi drum, bas, lainnya, dan vokal, masing-masing dengan levelnya sendiri, plus preset karaoke dan hanya vokal sekali ketuk."
+            },
+            "moreDetails": {
+                "title": "Peningkatan lainnya",
+                "description": "Bilah progres menandai awal reff. Jendela utama bisa diperbesar secara keseluruhan. Dengan ffmpeg lengkap terpasang, kamu bisa mengekspor video berlatar transparan. Hasil pencarian memuat lebih banyak saat digulir sampai bawah."
+            }
+        },
+        "v0_8_0": {
+            "intro": "Selamat datang di 0.8.0, Severance Update—sebuah pembaruan besar. Setiap sumber musik kini adalah mod yang bisa dinyalakan dan dimatikan, dan ada pasar mod, playlist Folia yang mencampur lagu dari sumber mana pun, Momen untuk menulis catatan pada lagu, serta mixer stem.",
+            "sourceMods": {
+                "title": "Sumber musik kini berupa mod",
+                "description": "Kesepuluh sumber bawaan kini menjadi mod sumber: nyalakan atau matikan satu per satu, lihat penyimpanannya, dan hapus datanya di Pengaturan → Sumber. Saat pertama dibuka, Folia menanyakan platform yang kamu pakai. Sumber baru LX Music bisa mengimpor skrip sumber kustom."
+            },
+            "modMarket": {
+                "title": "Pasar mod",
+                "description": "Jelajahi, pasang, perbarui, dan copot mod di jendela Mod. Sistem mod aktif secara default; mod komunitas pihak ketiga perlu dinyalakan dulu sakelarnya di halaman Mod."
+            },
+            "foliaPlaylists": {
+                "title": "Playlist Folia",
+                "description": "Satu playlist bisa berisi lagu dari sumber yang berbeda. Simpan playlist atau album platform sebagai playlist Folia, perbarui dari aslinya nanti, dan ekspor atau impor. Playlist lokal lamamu sudah dipindahkan ke sini, dan tab beranda kini punya dua tingkat."
+            },
+            "moments": {
+                "title": "Momen",
+                "description": "Buku catatan punya halaman keempat, Momen: beri tag pada lagu, tulis komentar, dan tinggalkan tanda di linimasa yang muncul di bilah progres. Komentar bisa diekspor dan diimpor."
+            },
+            "stemMixer": {
+                "title": "Mixer stem",
+                "description": "Efek audio punya mixer stem baru: GPU memisahkan lagu secara langsung menjadi drum, bas, lainnya, dan vokal, masing-masing dengan levelnya sendiri, plus preset karaoke dan hanya vokal sekali ketuk."
+            },
+            "moreDetails": {
+                "title": "Peningkatan lainnya",
+                "description": "Bilah progres menandai awal reff. Jendela utama bisa diperbesar secara keseluruhan. Dengan ffmpeg lengkap terpasang, kamu bisa mengekspor video berlatar transparan. Hasil pencarian memuat lebih banyak saat digulir sampai bawah."
+            }
         }
     },
     "export": {
@@ -7209,7 +8017,43 @@ export default {
         "localInfoSkippedCount": "{{count}} menggunakan info lokal dilewati",
         "useLocalInfoForSelected": "Gunakan info lokal ({{count}})",
         "coverCacheFailed": "Metadata disimpan, tetapi sampul tidak dapat di-cache. URL online tetap akan digunakan bila tersedia.",
-        "lyricsNotAppliedOtherSaved": "Lirik tidak diterapkan; pilihan lain disimpan."
+        "lyricsNotAppliedOtherSaved": "Lirik tidak diterapkan; pilihan lain disimpan.",
+        "matchLyricsAction": "Cocokkan lirik",
+        "matchMetadataAction": "Cocokkan metadata",
+        "titleLabel": "Judul",
+        "fieldSourcesLabel": "Asal judul, artis, album, dan sampul",
+        "infoGroupLabel": "Info",
+        "fieldSourcesHeading": "Asal",
+        "fieldSourceTagsHint": "Tag file: dibaca dari tag yang tertulis di file audio",
+        "fieldSourceFileHint": "File: gambar yang tertanam di file audio, atau gambar sampul di folder yang sama",
+        "fieldSourceFilenameHint": "Nama file: file tidak punya tag ini; dibaca dari nama file",
+        "fieldSourceOnlineHint": "Diisi online: diisi pencocokan otomatis dari hasil online; “Pulihkan metadata file” membatalkannya",
+        "fieldSourceManualHint": "Manual: dipilih di jendela pencocokan atau diubah sendiri; pencocokan otomatis dan pemulihan tidak mengubahnya",
+        "fieldSourceEmptyHint": "Tidak ada: file tidak memilikinya dan belum ada yang mengisinya",
+        "fieldSourceTags": "Tag file",
+        "fieldSourceFile": "File",
+        "fieldSourceFilename": "Nama file",
+        "fieldSourceOnline": "Diisi online",
+        "fieldSourceManual": "Manual",
+        "fieldSourceEmpty": "Tidak ada",
+        "lyricOriginFile": "File lirik",
+        "lyricOriginUpload": "Diimpor manual",
+        "lyricOriginEmbedded": "Tertanam di file",
+        "lyricOriginOnline": "Dicocokkan otomatis",
+        "lyricOriginManual": "Dicocokkan manual",
+        "lyricOriginMod": "Dari mod",
+        "lyricOriginSearchStopped": "Tak ditemukan · cari otomatis berhenti",
+        "lyricOriginSearchStoppedHint": "Lirik lagu ini tidak ditemukan dua kali berturut-turut, jadi tidak lagi dicari online saat diputar. Cari atau pilih lirik di “Cocokkan lirik”, atau jalankan “Cocokkan otomatis lirik terbaik”, untuk melanjutkan; mengubah judul, artis, atau file, atau sumber baru, juga melanjutkannya, begitu pula menyalakan “Gunakan Lirik Terbaik Otomatis”.",
+        "restoreToFileMetadata": "Pulihkan metadata file",
+        "restoreToFileMetadataHint": "Kembalikan judul, artis, album, dan sampul dari file jika diubah oleh pencocokan otomatis; suntingan manual tetap",
+        "restoreToFileMetadataNothing": "Pencocokan otomatis tidak mengubah apa pun pada lagu ini",
+        "restoreToFileMetadataDone": "Dipulihkan ke metadata file",
+        "restoreToFileMetadataFailed": "Gagal memulihkan metadata file",
+        "deletePlaylistMessage": "Hanya playlist ini yang dihapus; lagu-lagunya tidak terpengaruh. Tindakan ini tidak dapat dibatalkan.",
+        "folderUnreadable": "Folder “{{folder}}” tidak dapat dibaca saat ini.",
+        "folderScanEmpty": "Tidak ada berkas yang terbaca dari “{{folder}}”.",
+        "folderUnavailableNote": "Lagu yang sudah ada di pustaka dibiarkan apa adanya. Untuk mengosongkan folder dengan sengaja, hapus folder itu dari pustaka.",
+        "playlistExportSkipped": "{{count}} lagu bukan file lokal dan tidak diekspor."
     },
     "localCollectionCover": {
         "menuLabel": "Atur sampul",
@@ -7896,7 +8740,20 @@ export default {
         "save": "Simpan",
         "recording": "Merekam",
         "startingSoon": "Segera mulai",
-        "openSettings": "Pengaturan Remote Control"
+        "openSettings": "Pengaturan Remote Control",
+        "startRendering": "Ekspor Transparan",
+        "rowFormat": "Format",
+        "rowBackground": "Latar",
+        "exportOpaque": "Buram",
+        "exportTransparent": "Transparan",
+        "opaqueNote": "Merekam jendela, dengan suara",
+        "tools": "Alat",
+        "formatProres": "ProRes",
+        "formatVp9": "VP9",
+        "formatQtrle": "Animation",
+        "rendering": "Merender",
+        "alphaNeedsFfmpeg": "Transparan butuh ffmpeg",
+        "alphaNeedsFfmpegHint": "Ekspor transparan membutuhkan ffmpeg lengkap yang terpasang di komputer ini. Pilih di Pengaturan → Kendali Jarak Jauh → Ekspor video transparan."
     },
     "aiHelp": {
         "openButton": "Butuh bantuan?",
@@ -8090,7 +8947,11 @@ export default {
                 "toolsPanel": "Panel alat",
                 "toolsQuick": "Aksi sekali jalan",
                 "toolsVolume": "Volume",
-                "toolsAppearance": "Tampilan dinding"
+                "toolsAppearance": "Tampilan dinding",
+                "homeSpine": "Punggung",
+                "homeContents": "Halaman daftar isi",
+                "pageTools": "Alat halaman",
+                "obi": "Pita masuk"
             },
             "audioEqualizer": {
                 "panel": "Efek audio",
@@ -8768,7 +9629,10 @@ export default {
                 "filterSearch": "Kaca pembesar itulah pencarian online (di beranda bisa juga tekan /): seluruh strip berubah jadi kotak pencarian berbingkai, dan mengirimnya membawamu ke halaman pencarian.",
                 "toolsQuick": "Tombol di pojok kanan bawah adalah alat dinding. Deretan ikon di atas berisi aksi sekali jalan: temukan lagu yang diputar, acak antrean, buat tema untuk lagu ini, antrean putar, buka Lattice, buka pemutar. Arahkan penunjuk ke ikon untuk melihat nama dan pintasannya.",
                 "toolsVolume": "Di tengah ada volume, sama dengan yang di bilah pemutar; klik ikon di kirinya untuk membisukan.",
-                "toolsAppearance": "Paling bawah adalah tampilan dinding: transparansi bergiliran di tiga tingkat, ditambah warna poster dan lampu nyala / mati. Geser tombol ini ke kiri untuk langsung membuka palet perintah."
+                "toolsAppearance": "Paling bawah adalah tampilan dinding: transparansi bergiliran di tiga tingkat, ditambah warna poster dan lampu nyala / mati. Geser tombol ini ke kiri untuk langsung membuka palet perintah.",
+                "homeBook": "Kalau jendela cukup lebar (1100px atau lebih), strip beranda terbuka seperti buku: punggung di kiri berisi tab, akun, dan alat aplikasi; halaman daftar isi di kanan berisi bagian, pintasan, dan alat halaman tab ini. Di jendela yang lebih sempit ia kembali menjadi celah 120px dengan sebagian besar isi yang sama, kebanyakan berupa ikon.",
+                "homePageTools": "Di dasar halaman daftar isi ada “Alat halaman”: “Saring halaman ini” dan “Dinding terbatas” paling depan kalau halaman ini punya, lalu aksi milik tab ini — direktori, impor folder, dan segarkan untuk Lokal; playlist baru, impor playlist, dan sebagainya untuk Folia. Paling banyak empat mendapat baris sendiri; sisanya ada di “⋯”.",
+                "dockObi": "Selama belum masuk, avatar diganti pita yang melintang di punggung dan halaman daftar isi: “Hubungkan layanan streaming”, dengan platform saat ini dan “belum masuk” di bawahnya. Pita itu membuka jendela masuk yang sama, muncul di tab sumber online dan Folia, dan kembali menjadi avatar setelah Anda masuk."
             },
             "queueShuffle": {
                 "noMode": "Folia tidak menyediakan mode putar acak tradisional, dan tombol ulang tidak akan beralih ke acak. Untuk mendengar secara acak, acak antrean saat ini.",
@@ -9229,7 +10093,9 @@ export default {
                 "expand": "Kotak gelap di ujung kanan pita: “Bentangkan satu halaman”.",
                 "canvas": "Setelah dibentangkan satu halaman, seluruh lembar miring: pita halaman ini membentang di atas, tiap lagu menjadi kartu catatan, tetap dikelompokkan per sumber, dan kepala kelompok mendapat “Pilih grup ini”; kolom di kanan berisi daftar lompat dan kontrol, dan dua halaman lainnya terlipat menjadi pita tipis di kiri bawah. Esc lebih dulu membatalkan pilihan, lalu kembali ke panel samping.",
                 "drag": "Seret kartu untuk mengatur urutan. Kartu hanya berpindah di dalam kelompoknya sendiri, dan menempel ke tempat terdekat saat dilepas. Di layar sentuh, tekan lama kartu sampai terangkat, lalu seret.",
-                "select": "Seret kotak di tempat kosong untuk memilih kartu di dalamnya; {{mod}}-klik sebuah kartu untuk menambah atau menguranginya. Sebuah panel mengambang di samping kartu yang dipilih: tambahkan ke antrean, tambahkan ke daftar putar, keluarkan, batalkan pilihan. Bila pilihan berasal dari sumber berbeda, tambahkan ke daftar putar menjadi abu-abu."
+                "select": "Seret kotak di tempat kosong untuk memilih kartu di dalamnya; {{mod}}-klik sebuah kartu untuk menambah atau menguranginya. Sebuah panel mengambang di samping kartu yang dipilih: tambahkan ke antrean, tambahkan ke daftar putar, keluarkan, batalkan pilihan. Bila pilihan berasal dari sumber berbeda, tambahkan ke daftar putar menjadi abu-abu.",
+                "handleDrag": "Tekan dan tahan pegangan (atau tahan sambil geser naik / turun) untuk memindahkannya; lepaskan di ketinggian yang pas dan tersimpan sebagai pengaturan “Tinggi tab samping”, tetap di sana lain kali.",
+                "tabCycle": "Halaman bisa diganti tanpa mengeklik tab: saat buku catatan terbuka, Tab pindah ke halaman berikutnya dan Shift + Tab ke halaman sebelumnya, berputar di empat halaman Buku catatan, Riwayat putar, Antrean, dan Momen."
             }
         }
     },
@@ -9537,4 +10403,485 @@ export default {
         "offerConfirm": "Mulai pemeriksaan",
         "offerLater": "Nanti saja"
     },
+    "songNotes": {
+        "title": "Momen",
+        "hint": "Beri tag lagu, tulis komentar, tinggalkan tanda di linimasa. Menghapus lagu dari buku catatan tidak menghapus komentarnya.",
+        "idleHint": "Tidak ada yang diputar. Buka lagu yang baru kamu komentari, atau putar lagu untuk menulis tentangnya.",
+        "recent": "Komentar terbaru",
+        "empty": "Belum ada komentar. Putar lagu lalu tulis sesuatu, tambahkan tag, atau gunakan \"Tandai momen ini\" di palet perintah (bisa juga dipasang sebagai tombol di kanan kapsul pemutar) untuk menandai momen.",
+        "viewing": "Sedang dilihat",
+        "backToPlaying": "Kembali ke yang diputar",
+        "tags": "Tag",
+        "addTag": "Tag",
+        "tagPlaceholder": "Ketik tag, Enter untuk menambah",
+        "removeTag": "Hapus tag \"{{tag}}\"",
+        "timeline": "Catatan linimasa",
+        "seekTo": "Lompat ke {{at}}",
+        "sortLabel": "Urutan",
+        "sortWritten": "Menurut waktu ditulis",
+        "sortTimeline": "Menurut linimasa",
+        "commentCount_one": "{{count}} komentar",
+        "commentCount_other": "{{count}} komentar",
+        "timedCount_one": "{{count}} tanda",
+        "timedCount_other": "{{count}} tanda",
+        "tagsOnly_one": "Hanya tag · {{count}}",
+        "tagsOnly_other": "Hanya tag · {{count}}",
+        "markOnly": "Ditandai di {{at}}",
+        "markOnlyShort": "(hanya tanda)",
+        "listLabel": "Komentar",
+        "untimedGroup": "Tanpa posisi waktu",
+        "noComments": "Belum ada komentar untuk lagu ini. Tulis yang pertama di bawah.",
+        "edit": "Ubah",
+        "edited": "diubah",
+        "delete": "Hapus",
+        "confirmDelete": "Klik lagi untuk menghapus",
+        "composerLabel": "Tulis komentar",
+        "composerPlaceholder": "Tulis sesuatu…",
+        "composerHint": "Enter untuk menyimpan · Shift + Enter untuk baris baru",
+        "pinAt": "Di",
+        "pinHint": "Kaitkan komentar ini dengan posisi saat kamu menekan Simpan",
+        "pinUnavailable": "Hanya lagu yang sedang diputar yang bisa diberi waktu",
+        "submit": "Simpan",
+        "pinNow": "Tandai momen ini",
+        "pinPlaceholder": "Tambahkan kalimat (opsional)",
+        "pinKeys": "Enter untuk menyimpan · Esc hanya menyimpan tanda",
+        "pinDiscard": "Batal",
+        "markedAt": "Ditandai di {{at}}",
+        "overviewRemoveHint": "Hapus komentar di halaman Momen",
+        "tooManyComments": "Komentar lagu ini sudah penuh ({{count}})",
+        "tooManyTags": "Tag lagu ini sudah penuh ({{count}})",
+        "stageSong": "Lagu dari pemutar eksternal tidak bisa diberi komentar",
+        "catalogNumber": "No. {{number}}",
+        "untagged": "Tanpa tag",
+        "searchPlaceholder": "Cari judul, artis, tag, komentar",
+        "searchEmpty": "Tidak ada hasil. Coba kata lain.",
+        "playGroup": "Putar grup ini",
+        "collectGroup": "Tambahkan grup ini ke buku catatan",
+        "manageTag": "Atur tag",
+        "tagEditorTitle": "Atur tag #{{tag}}",
+        "renameTag": "Ganti nama",
+        "mergeAsk": "Tag #{{tag}} sudah ada. Gabungkan ke sana?",
+        "merge": "Gabungkan",
+        "cancel": "Batal",
+        "moveTagEarlier": "Majukan",
+        "moveTagLater": "Mundurkan",
+        "deleteTag": "Hapus tag",
+        "confirmDeleteTag": "Klik lagi untuk menghapus (komentar tetap ada)",
+        "tagRenamed": "Nama diganti menjadi #{{tag}}",
+        "tagMerged": "Digabungkan ke #{{tag}}",
+        "tagDeleted": "Tag #{{tag}} dihapus",
+        "batchTag": "Beri tag",
+        "batchTagTitle_one": "Beri tag pada {{count}} lagu",
+        "batchTagTitle_other": "Beri tag pada {{count}} lagu",
+        "batchTagPlaceholder": "Ketik tag, Enter untuk menambah",
+        "batchTagApply": "Tambah",
+        "batchTagExisting": "Tag Anda",
+        "batchTagPresent": "Tag pada lagu-lagu ini (klik untuk melepas)",
+        "removeTagFromSelection": "Lepas #{{tag}} dari lagu yang dipilih",
+        "taggedSongs_one": "{{count}} lagu diberi tag #{{tag}}",
+        "taggedSongs_other": "{{count}} lagu diberi tag #{{tag}}",
+        "taggedSkipped_one": " ({{count}} tidak diberi tag: lagu dari pemutar eksternal, atau tag-nya sudah penuh)",
+        "taggedSkipped_other": " ({{count}} tidak diberi tag: lagu dari pemutar eksternal, atau tag-nya sudah penuh)",
+        "tagNoneTaken_one": "{{count}} lagu tidak bisa diberi tag: dari pemutar eksternal, atau tag-nya sudah penuh",
+        "tagNoneTaken_other": "{{count}} lagu tidak bisa diberi tag: dari pemutar eksternal, atau tag-nya sudah penuh",
+        "untaggedSongs_one": "#{{tag}} dilepas dari {{count}} lagu",
+        "untaggedSongs_other": "#{{tag}} dilepas dari {{count}} lagu",
+        "alreadyTagged": "Lagu-lagu ini sudah punya #{{tag}}",
+        "removeFromTag": "Keluarkan dari tag ini",
+        "openComments": "Komentar dan tag",
+        "tagCommandDescription_one": "Lihat {{count}} lagu dengan tag ini di Momen buku catatan",
+        "tagCommandDescription_other": "Lihat {{count}} lagu dengan tag ini di Momen buku catatan",
+        "transferLabel": "Momen (komentar dan tag lagu)",
+        "transferHint": "Ekspor menjadi satu file, lalu impor di perangkat lain. Impor hanya menambahkan yang belum ada; komentar dan tag yang sudah ada tidak diubah. File ekspor mod Music Notes juga bisa.",
+        "exportFile": "Ekspor file",
+        "importFile": "Impor file…",
+        "exporting": "Mengekspor…",
+        "importing": "Mengimpor…",
+        "exportDone_one": "Momen {{count}} lagu sudah diekspor",
+        "exportDone_other": "Momen {{count}} lagu sudah diekspor",
+        "exportDoneSkipped_one": "Momen {{count}} lagu sudah diekspor; {{skipped}} tidak ditulis (lagu lokal yang sudah tidak ada di pustaka, atau lagu dari sumber yang tidak dikenali)",
+        "exportDoneSkipped_other": "Momen {{count}} lagu sudah diekspor; {{skipped}} tidak ditulis (lagu lokal yang sudah tidak ada di pustaka, atau lagu dari sumber yang tidak dikenali)",
+        "exportEmpty": "Belum ada momen untuk diekspor",
+        "exportFailed": "Ekspor gagal: data momen tidak bisa dibaca",
+        "importModLabel": "Impor dari mod Music Notes",
+        "importModHint_one": "Mod di perangkat ini punya catatan untuk {{count}} lagu. Catatan menjadi komentar, penanda menjadi komentar bertanda waktu, tag ikut dibawa; hanya yang belum ada yang ditambahkan.",
+        "importModHint_other": "Mod di perangkat ini punya catatan untuk {{count}} lagu. Catatan menjadi komentar, penanda menjadi komentar bertanda waktu, tag ikut dibawa; hanya yang belum ada yang ditambahkan.",
+        "importModButton": "Impor",
+        "importConfirmTitle": "Impor momen",
+        "importConfirmBody": "Lagu: {{songs}} · Komentar: {{comments}} · Tag: {{tags}}. Yang sudah ada tidak ditambahkan lagi.",
+        "importConfirmUnmatched_one": "{{count}} lagu lokal tidak ada di pustaka dan tidak akan diimpor: {{titles}}",
+        "importConfirmUnmatched_other": "{{count}} lagu lokal tidak ada di pustaka dan tidak akan diimpor: {{titles}}",
+        "importConfirmInvalid_one": "{{count}} catatan tidak bisa dibaca dan dilewati.",
+        "importConfirmInvalid_other": "{{count}} catatan tidak bisa dibaca dan dilewati.",
+        "importConfirmLookup": "Mod hanya menyimpan nama lagu online, jadi detailnya dicari dari tiap sumber saat impor. Ini bisa makan waktu sebentar.",
+        "importEmpty": "Tidak ada lagu yang bisa diimpor",
+        "importDone": "Diimpor: {{added}} lagu baru, {{merged}} diperbarui, {{comments}} komentar, {{tags}} tag baru",
+        "importDoneOverLimit": "Diimpor: {{added}} lagu baru, {{merged}} diperbarui, {{comments}} komentar, {{tags}} tag baru; {{over}} melebihi batas dan tidak ditambahkan",
+        "importNothing": "Tidak ada yang baru: semuanya sudah ada",
+        "importFailed": "Impor gagal; tidak ada yang berubah",
+        "fileErrorNotJson": "Ini bukan file JSON",
+        "fileErrorUnknownFormat": "File tidak dikenali: bukan file momen Folia, juga bukan ekspor Music Notes",
+        "fileErrorNewerVersion": "File ini ditulis oleh Folia yang lebih baru. Perbarui Folia dulu",
+        "fileErrorDamaged": "File rusak dan tidak bisa dibaca",
+        "fileErrorTooLarge": "File terlalu besar",
+        "fileErrorUnreadable": "File tidak bisa dibaca",
+        "modHint_one": "Mod Music Notes punya catatan untuk {{count}} lagu yang bisa diimpor ke sini.",
+        "modHint_other": "Mod Music Notes punya catatan untuk {{count}} lagu yang bisa diimpor ke sini.",
+        "modHintImport": "Impor",
+        "modHintDismiss": "Jangan tampilkan lagi",
+        "exportTooLarge": "Momen terlalu banyak untuk dibaca kembali dari satu file, jadi tidak diekspor",
+        "importModUnreadable": "Data mod Music Notes tidak bisa dibaca",
+        "fileErrorModNewerVersion": "File ini dari versi mod Music Notes yang lebih baru dan belum bisa dibaca oleh Folia ini",
+        "saveFailed": "Komentar tidak tersimpan (penyimpanan lokal tidak tersedia atau penuh)"
+    },
+    "foliaTransfer": {
+        "playViaPartlyFailedNote": "{{count}} lagu gagal ditanyakan ke {{source}} (waktu habis atau gagal); dibiarkan apa adanya.",
+        "savedViaPartly": "Disimpan sebagai playlist Folia “{{name}}”: {{count}} lagu, {{swapped}} kini diputar lewat {{source}}, {{kept}} tetap di sumber aslinya ({{failed}} di antaranya gagal ditanyakan)",
+        "noPlaylistCreated": "Tidak ada playlist yang dibuat.",
+        "nothingSavable": "Tidak satu pun dari {{count}} lagu di sini bisa dimasukkan ke playlist",
+        "saved_one": "Disimpan sebagai playlist Folia “{{name}}” ({{count}} lagu)",
+        "refreshedNoNewDetached": "“{{name}}” tidak ada yang baru; {{detached}} yang tidak lagi ada di aslinya tetap disimpan",
+        "refreshedAddedDetached": "“{{name}}” diperbarui: {{count}} ditambahkan; {{detached}} yang tidak lagi ada di aslinya tetap disimpan",
+        "playViaRetryNote": "Pembaruan berikutnya dari aslinya akan mencoba lagi.",
+        "savedNotAsked": "Disimpan sebagai playlist Folia “{{name}}”: {{count}} lagu, semuanya dari sumber aslinya — {{source}} tidak dapat ditanya ({{reason}})",
+        "savedVia": "Disimpan sebagai playlist Folia “{{name}}”: {{count}} lagu, {{swapped}} kini diputar oleh {{source}}, {{kept}} tetap dari sumber aslinya",
+        "saveAction": "Simpan sebagai playlist Folia",
+        "refreshAction": "Perbarui dari aslinya",
+        "saveTitle": "Simpan sebagai playlist Folia",
+        "refreshTitle": "Perbarui dari aslinya",
+        "saveConfirm": "Simpan",
+        "refreshConfirm": "Perbarui",
+        "fileOriginNotice": "Asal playlist ini ditulis di berkas yang diimpor; Folia belum memeriksanya. Memperbarui akan membaca playlist “{{name}}” (ID: {{id}}) dari {{source}} dan menambahkan lagu barunya. Anda hanya ditanya sekali ini.",
+        "fileOriginConfirm": "Konfirmasi dan perbarui",
+        "nameLabel": "Nama playlist",
+        "playViaLabel": "Putar melalui",
+        "playViaKeep": "Tetap sumber asli ({{source}})",
+        "playViaTarget": "Putar melalui {{source}}",
+        "playViaHint": "Hanya lagu dengan padanan persis yang dialihkan; sisanya tetap dari sumber aslinya.",
+        "refreshHint": "Lagu baru di aslinya akan ditambahkan. Lagu yang sudah tidak ada di sana, dan lagu yang Anda tambahkan sendiri, tetap di playlist ini.",
+        "fromPlaylist": "Dari playlist {{source}} “{{name}}”",
+        "fromAlbum": "Dari album {{source}} “{{name}}”",
+        "savedAt": "disimpan {{time}}",
+        "refreshedAt": "terakhir diperbarui {{time}}",
+        "playedVia": "diputar oleh {{source}}",
+        "targetNotRegistered": "belum terpasang atau belum diaktifkan",
+        "targetSwitchedOff": "dinonaktifkan",
+        "targetNotConfigured": "belum disiapkan: selesaikan penyiapannya di Pengaturan → Sumber terlebih dahulu",
+        "targetUnsupported": "tidak dapat mencocokkan lagu dari sumber ini",
+        "targetFailed": "waktu habis atau gagal",
+        "playViaNotAsked": "{{source}} tidak dapat ditanya ({{reason}}).",
+        "saved": "Disimpan sebagai playlist Folia “{{name}}” ({{count}} lagu)",
+        "savedNothing": "Tidak ada lagu untuk disimpan",
+        "duplicatesNote": "{{count}} yang berulang di aslinya disimpan sekali.",
+        "originEmpty": "Aslinya kosong; “{{name}}” dibiarkan apa adanya",
+        "refreshedAdded": "“{{name}}” diperbarui: {{count}} ditambahkan",
+        "refreshedNoNew": "“{{name}}” tidak punya lagu baru dari aslinya",
+        "swappedNote": "{{count}} kini diputar oleh {{source}}.",
+        "originSourceMissing": "{{source}} belum terpasang atau belum diaktifkan, jadi aslinya tidak dapat dibaca",
+        "originSourceOff": "{{source}} dinonaktifkan, jadi aslinya tidak dapat dibaca",
+        "originReadFailed": "Tidak dapat membaca aslinya dari {{source}}",
+        "originReadFailedNote": "Anda mungkin belum masuk, atau aslinya sudah tidak ada. Tidak ada yang diubah.",
+        "nothingWritten": "Tidak ada yang diubah.",
+        "failed": "Tidak dapat diselesaikan",
+        "reading": "Membaca aslinya dari {{source}}…",
+        "readingProgress": "Membaca aslinya… {{loaded}} / {{total}} lagu",
+        "readingCount": "Membaca aslinya… {{loaded}} lagu",
+        "asking": "Menanyakan lagu yang cocok ke {{source}}… (hingga sekitar satu menit)",
+        "writing": "Menyimpan…",
+        "swappedFrom": "Aslinya lagu {{source}}; kini diputar dari sumber lain",
+        "swappedFromUnknown": "Ditukar dari sumber lain saat playlist ini disimpan"
+    },
+    "foliaPlaylistFile": {
+        "exportTitle": "Ekspor daftar putar",
+        "exportDescription": "\"{{name}}\" · total {{count}} lagu",
+        "formatLabel": "Format simpan",
+        "formatJson": "Berkas daftar putar Folia (JSON)",
+        "formatJsonNote": "Lengkap: semua {{count}} lagu, termasuk lagu dari setiap sumber, waktu ditambahkan, dan asal daftar putar. Folia dapat membacanya kembali.",
+        "formatJsonNoteSkips": "Menulis {{count}} lagu, termasuk lagu dari setiap sumber, waktu ditambahkan, dan asal daftar putar. {{skipped}} lagu lainnya tidak punya berkas di pustaka sehingga tidak dapat ditulis.",
+        "formatM3u": "Daftar putar M3U8",
+        "formatM3uNoteAll": "Hanya memuat berkas lokal: semua {{count}} lagu lokal ditulis. Pemutar lain juga dapat membukanya.",
+        "formatM3uNoteSkips": "Hanya memuat berkas lokal: menulis {{count}} lagu lokal dan meninggalkan {{skipped}} lagu lainnya karena bukan berkas lokal.",
+        "formatM3uNoteNone": "Daftar putar ini tidak punya berkas lokal, jadi berkas M3U8 akan kosong.",
+        "exportConfirm": "Ekspor",
+        "exportSkippedNote": "{{count}} lagu tidak punya berkas di pustaka dan tidak diekspor.",
+        "exportFailed": "Gagal mengekspor daftar putar.",
+        "importTitle": "Impor daftar putar",
+        "reading": "Membaca berkas…",
+        "writing": "Menulis daftar putar…",
+        "close": "Tutup",
+        "untitled": "Daftar putar impor",
+        "detectedJson": "Format: berkas daftar putar Folia (JSON)",
+        "detectedM3u": "Format: daftar putar M3U / M3U8 (hanya berkas lokal)",
+        "nameLabel": "Nama daftar putar",
+        "summary": "Berkas berisi {{total}} lagu; {{count}} lagu akan diimpor",
+        "songCount": "{{count}} lagu",
+        "localMatched": "{{matched}} lagu ditemukan di pustaka",
+        "unavailableNote": "Sumber {{count}} lagu saat ini tidak tersedia di perangkat ini. Lagu-lagu itu tetap diimpor dan dapat diputar setelah sumbernya tersedia.",
+        "localUnmatched": "{{count}} lagu lokal tidak punya berkas yang cocok di pustaka dan tidak akan diimpor.",
+        "localUnmatchedNamed": "{{count}} lagu lokal tidak punya berkas yang cocok di pustaka dan tidak akan diimpor: {{titles}}",
+        "duplicateNote": "{{count}} lagu muncul lebih dari sekali di berkas; masing-masing hanya disimpan satu.",
+        "invalidNote": "{{count}} entri di berkas tidak dapat dibaca dan dilewati.",
+        "mismatchedIdNote": "{{count}} entri online di berkas memiliki id yang tidak cocok dengan sumbernya (yang ditampilkan mungkin bukan yang akan diputar) dan tidak diimpor.",
+        "m3uSummary": "Berkas berisi {{total}} jalur; {{count}} jalur cocok dengan lagu di pustaka",
+        "m3uSkipped": "{{count}} jalur tidak cocok, atau cocok dengan lebih dari satu lagu, dan tidak akan diimpor.",
+        "nothingToImport": "Tidak ada yang dapat diimpor.",
+        "nothingWritten": "Tidak ada yang ditulis.",
+        "favoriteLabel": "Ini adalah \"Lagu yang Disukai\" hasil ekspor",
+        "existingLabel": "Sudah ada daftar putar dengan nama ini",
+        "asNew": "Buat daftar putar baru",
+        "asNewNote": "Kedua daftar putar akan bernama sama.",
+        "mergeInto": "Tambahkan ke \"{{name}}\"",
+        "mergeNote": "Lagu yang sudah ada tidak ditambahkan lagi; lagu baru diletakkan di akhir.",
+        "importConfirm": "Impor",
+        "imported": "Daftar putar \"{{name}}\" diimpor: total {{count}} lagu",
+        "errorNotJson": "JSON dalam berkas ini tidak lengkap atau rusak sehingga tidak dapat dibaca.",
+        "errorNotFoliaPlaylist": "Ini berkas JSON, tetapi bukan berkas daftar putar Folia.",
+        "errorNewerVersion": "Berkas daftar putar ini diekspor oleh versi Folia yang lebih baru, dan versi ini tidak dapat membacanya. Perbarui Folia terlebih dahulu.",
+        "errorDamaged": "Berkas daftar putar Folia ini tidak lengkap atau rusak.",
+        "errorTooLarge": "Berkas terlalu besar, atau berisi lebih dari {{max}} lagu.",
+        "errorUnknownFormat": "Berkas ini bukan berkas daftar putar Folia (JSON) maupun daftar putar M3U / M3U8.",
+        "errorUnreadable": "Berkas ini tidak dapat dibaca."
+    },
+    "foliaPlaylistOrder": {
+        "changed": "Playlist berubah. Buka kembali editor untuk memuat urutan terbaru.",
+        "sortNotice": "Susun semua {{count}} playlist (termasuk yang ditahan) menurut nama dari A sampai Z? Tidak dapat dibatalkan setelah disimpan.",
+        "sortTitle": "Urutkan semua playlist menurut nama?",
+        "sort": "Urutkan menurut nama",
+        "selectedCount": "{{count}} dipilih",
+        "finishStaging": "Sisipkan kembali playlist yang ditahan sebelum menyimpan.",
+        "listEmpty": "Semua playlist sedang ditahan. Sisipkan kembali.",
+        "stageHint": "Taruh playlist yang dipilih di sini, lalu sisipkan kembali sebagai grup.",
+        "insertHint": "Seret grup ke antara dua playlist, atau gunakan tombol sisip di ujung baris.",
+        "insertBefore": "Sisipkan playlist yang ditahan sebelum “{{title}}”",
+        "dragCount": "Pindahkan {{count}} playlist",
+        "dragSong": "Seret playlist ini atau yang dipilih",
+        "songCount": "{{count}} playlist",
+        "list": "Urutan playlist",
+        "edit": "Urutkan playlist"
+    },
+    "foliaPlaylist": {
+        "rejectedNote": "{{count}} tidak dapat ditambahkan",
+        "clearScratchpad": "Kosongkan buku catatan",
+        "noneAdded": "Tidak ada lagu yang bisa dimasukkan ke playlist",
+        "allDuplicates": "Sudah ada di “{{name}}” ({{duplicates}})",
+        "addedSome": "{{added}} lagu ditambahkan ke “{{name}}”; {{duplicates}} sudah ada",
+        "added": "{{added}} lagu ditambahkan ke “{{name}}”",
+        "created": "“{{name}}” dibuat",
+        "navidromeUnconfigured": "Navidrome belum diatur",
+        "localMissing": "Berkas tidak ada di pustaka",
+        "sourceMissing": "Sumber tidak terpasang",
+        "sourceOff": "Sumber dimatikan"
+    },
+    "localPlaylistOrder": {
+        "edit": "Atur urutan lagu",
+        "list": "Urutan lagu",
+        "songCount": "{{count}} lagu",
+        "dragSong": "Seret untuk memindahkan lagu ini atau lagu yang dipilih",
+        "dragCount": "Pindahkan {{count}}",
+        "insertBefore": "Sisipkan lagu yang ditampung sebelum {{title}}",
+        "insertStart": "Sisipkan di awal",
+        "insertEnd": "Sisipkan di akhir",
+        "stageTitle": "Penampung",
+        "dragGroup": "Seret kelompok ini ke daftar",
+        "insertHint": "Seret kelompok ini ke antara dua lagu, atau gunakan tombol sisipkan di ujung baris.",
+        "stageHint": "Taruh lagu yang dipilih di sini, lalu sisipkan bersama di tempat yang diinginkan.",
+        "listEmpty": "Semua lagu ada di penampung. Sisipkan kembali.",
+        "finishStaging": "Sisipkan kembali lagu di penampung ke daftar sebelum menyimpan.",
+        "unsaved": "Urutan diubah, belum disimpan",
+        "selectAll": "Pilih semua",
+        "selectedCount": "{{count}} dipilih",
+        "stageSelected": "Tampung",
+        "sort": "Urutkan menurut judul",
+        "sortTitle": "Urutkan seluruh playlist berdasarkan judul?",
+        "sortNotice": "Urutkan semua {{count}} lagu, termasuk yang ditampung, berdasarkan judul dari A hingga Z? Setelah disimpan, ini tidak bisa diurungkan.",
+        "undo": "Urungkan",
+        "redo": "Ulangi",
+        "changed": "Playlist telah berubah. Buka kembali editor untuk memuat urutan terbaru.",
+        "failed": "Gagal menyimpan urutan. Coba lagi.",
+        "saving": "Menyimpan…"
+    },
+    "sourcesSettings": {
+        "groupList": "Sumber",
+        "groupNotices": "Pengambilalihan dan penggantian",
+        "groupInstall": "Pasang",
+        "groupOther": "Sumber lain",
+        "searchStates": "Aktif, hanya untuk pencocokan, nonaktif",
+        "listFoot": "Sumber yang nonaktif hilang dari pengalih, jendela masuk, pencarian, dan sumber lirik; lagunya tetap di antrean dan daftar putar, dan kembali saat diaktifkan. \"Hanya untuk pencocokan\" cuma mencari lirik dan info lagu lokal, tanpa login. Penghapus membersihkan data: keluar dan menghapus cache serta data mod, setelah bertanya; menonaktifkan tidak menghapus data.",
+        "empty": "Tidak ada sumber yang terbaca.",
+        "stateEnabled": "Aktif",
+        "stateMatching": "Hanya untuk pencocokan",
+        "stateDisabled": "Nonaktif",
+        "matchOnlyUnknown": "Belum pernah berjalan di komputer ini: aktifkan sekali untuk tahu apakah bisa dipakai hanya untuk pencocokan",
+        "tierHost": "Bawaan aplikasi (belum menjadi mod)",
+        "tierBuiltin": "Mod bawaan",
+        "tierOverride": "Salinan pengganti",
+        "tierUser": "Mod pihak ketiga",
+        "tierTakeover": "Mod pengambil alih",
+        "runHost": "Bagiannya di proses utama berjalan seperti biasa",
+        "runHostHidden": "Hanya disembunyikan di antarmuka; bagiannya di proses utama berjalan seperti biasa",
+        "run_starting": "Memulai",
+        "run_stopped": "Tidak berjalan",
+        "run_mod-off": "Mod-nya dimatikan di halaman Mod; ini belum berlaku",
+        "runFailed": "Gagal dimulai: {{error}}",
+        "usage": "Data {{data}} · cache {{cache}}",
+        "hostNote": "Platform ini belum menjadi mod sumber; aplikasi mendaftarkannya sendiri. Menonaktifkannya atau menyimpannya hanya untuk pencocokan hanya mengubah tempat ia muncul: bagiannya di proses utama tidak terpengaruh dan berjalan seperti biasa. Hapus data baru tersedia setelah ia menjadi mod; untuk menghapus login sekarang, aktifkan dulu, lalu keluar di jendela masuk.",
+        "selfSignedNote": "Saat terhubung ke server yang Anda isi sendiri (misalnya NAS di rumah), sumber ini menerima sertifikat yang ditandatangani sendiri dari server itu.",
+        "clearData": "Hapus data",
+        "clearDataTip": "Hapus data {{name}}…",
+        "clearDone": "Data {{name}} sudah dihapus; saat berjalan lagi ia tidak dalam keadaan masuk.",
+        "clearPartial": "Data {{name}} hanya terhapus sebagian; sisanya tercatat di log runtime.",
+        "clearFailed": "Data {{name}} tidak dihapus: {{reason}}",
+        "externalMissing": "{{name}} · belum terpasang",
+        "externalInstall": "Pasang mod yang disarankan",
+        "externalInstalling": "Memasang…",
+        "externalFindMods": "Cari mod sumber di pasar mod",
+        "externalInstalledOff": "Mod yang disarankan untuk {{name}} sudah terpasang tetapi belum aktif; aktifkan di halaman Mod.",
+        "switchFailed": "{{name}} tidak dialihkan: {{reason}}",
+        "noticeActionFailed": "\"{{name}}\" tidak diubah: {{reason}}",
+        "actionAssignClaim": "Biarkan ia mengambil alih…",
+        "actionConfirmOverride": "Konfirmasi penggantian…",
+        "notice_claim-unconfirmed": "\"{{mod}}\" mengklaim {{source}} tetapi belum Anda konfirmasi, jadi ia berjalan dengan namanya sendiri. Setelah dikonfirmasi ia memakai login yang sudah Anda miliki di platform itu.",
+        "notice_claim-taken": "\"{{mod}}\" juga mengklaim {{source}}, tetapi {{source}} kini dipegang \"{{other}}\", jadi ia tidak dimuat.",
+        "notice_claim-signature-invalid": "Berkas \"{{mod}}\" berubah setelah ditandatangani, jadi ia tidak dapat mengambil alih sumber lain dan hanya berjalan dengan namanya sendiri.",
+        "notice_claim-unknown-source": "{{source}} yang diklaim \"{{mod}}\" tidak ada di tabel tepercaya sumber bawaan; tidak dapat diambil alih.",
+        "notice_claim-outside-row": "Data lama yang diklaim \"{{mod}}\" melebihi milik {{source}}; tidak dapat diambil alih.",
+        "notice_claim-not-official": "{{source}} yang diklaim \"{{mod}}\" tidak lagi bawaan: hanya versi arsip yang ditandatangani resmi yang boleh mengambil alih dan memakai login lama, jadi \"{{mod}}\" berjalan dengan namanya sendiri.",
+        "notice_override-unconfirmed": "Folder mod berisi v{{version}} dari \"{{mod}}\" (ditandatangani resmi, lebih baru dari bawaan); setelah dikonfirmasi ia menggantikan salinan bawaan.",
+        "notice_override-not-verified": "v{{version}} dari \"{{mod}}\" di folder mod tidak lolos pemeriksaan tanda tangan resmi; salinan bawaan tetap dipakai.",
+        "notice_override-not-newer": "v{{version}} dari \"{{mod}}\" di folder mod tidak lebih baru dari salinan bawaan; salinan bawaan tetap dipakai.",
+        "notice_override-host-range": "v{{version}} dari \"{{mod}}\" di folder mod memerlukan versi Folia lain; salinan bawaan tetap dipakai.",
+        "notice_override-superseded": "v{{version}} dari \"{{mod}}\" tidak dimuat: salinan bawaan sudah digantikan oleh \"{{other}}\".",
+        "notice_bundled-source-missing": "Instalasi menyatakan membawa {{source}}, tetapi salinan bawaannya tidak ada; instalasi mungkin rusak, silakan pasang ulang Folia. Karena itu \"{{mod}}\" tidak dimuat.",
+        "notice_shadowed": "\"{{mod}}\" bawaan kini digantikan oleh \"{{other}}\".",
+        "notice_override-running": "\"{{mod}}\" menjalankan v{{version}} dari folder mod sebagai pengganti salinan bawaan.",
+        "installLabel": "Pasang mod sumber",
+        "installHint": "Mod sumber yang terpasang dikelola bersama mod lain; Anda juga bisa menjatuhkan zip ke daftar mod.",
+        "installZipLabel": "Pasang mod sumber dari zip",
+        "installZipHint": "Selama mod komunitas mati, hanya mod sumber bertanda tangan resmi yang bisa dipasang.",
+        "installZipButton": "Pilih zip",
+        "installButton": "Buka Mod",
+        "navidromeLabel": "Navidrome",
+        "navidromeHint": "Server musik yang Anda jalankan sendiri, bukan mod sumber. Hubungkan di Pengaturan → Koneksi & integrasi.",
+        "navidromeButton": "Hubungkan",
+        "openFromLyrics": "Buka di Sumber",
+        "groupFallback": "Cadangan anonim",
+        "fallbackToggle": "Cadangan lirik dan info anonim",
+        "fallbackHint": "Saat sebuah platform tidak terpasang atau belum siap, ambil lirik, info lagu, dan reff secara anonim dari antarmuka web platform; yang dikirim adalah judul, artis, durasi, dan ID lagu di platform",
+        "fallbackStatus_source": "Disediakan oleh sumbernya",
+        "fallbackStatus_fallback": "Cadangan sedang dipakai",
+        "fallbackStatus_switched-off": "Anda menonaktifkan platform ini",
+        "fallbackStatus_paused": "Dijeda hingga {{time}} (dibatasi atau tidak terjangkau)",
+        "fallbackStatus_not-in-build": "Tidak ada di versi ini",
+        "fallbackStatus_waiting": "Belum dimulai (menunggu sumber siap dan penyiapan awal dijawab)",
+        "errors": {
+            "source-cannot-match-only": "Sumber ini tidak dapat dipakai hanya untuk pencocokan",
+            "source-not-found": "Sumber tidak ditemukan",
+            "source-not-a-mod": "Ia belum menjadi mod sumber, jadi datanya belum dapat dihapus di sini",
+            "no-electron-bridge": "Hanya aplikasi desktop yang dapat melakukannya",
+            "mod-content-unverifiable": "Berkas mod tidak dapat dibaca",
+            "claim-signature-invalid": "Tanda tangan tidak cocok dengan berkas",
+            "claim-not-official": "hanya versi arsip yang ditandatangani resmi yang boleh mengambil alih",
+            "mod-does-not-claim": "Mod ini tidak mengklaimnya",
+            "source-is-carried": "Instalasi membawa sumber ini; mod lain tidak dapat mengambil alihnya",
+            "mod-system-disabled": "Sistem mod nonaktif, jadi ini tidak bisa dihapus sekarang",
+            "unknown": "Alasan tidak diketahui"
+        }
+    },
+    "sourcesOnboarding": {
+        "title": "Anda mendengarkan musik di platform mana saja?",
+        "description": "Centang platform yang Anda pakai. Yang tidak dicentang disembunyikan, dan yang nonaktif tidak berjalan di latar belakang; tanpa satu pun, musik lokal tetap bisa diputar.",
+        "nameSeparator": ", ",
+        "noticeSeparator": ": ",
+        "matchingNote_one": "{{names}} tetap berjalan di latar belakang meski tidak dicentang, hanya untuk mencari lirik dan info lagu lokal.",
+        "matchingNote_other": "{{names}} tetap berjalan di latar belakang meski tidak dicentang, hanya untuk mencari lirik dan info lagu lokal.",
+        "settingsHint": "Anda bisa mengubahnya nanti di Opsi → Sumber.",
+        "navidromeNote": "Navidrome adalah server musik yang Anda jalankan sendiri. Tidak ada di daftar ini; hubungkan di Pengaturan.",
+        "navidromeButton": "Hubungkan di Pengaturan",
+        "externalTag": "Mod pihak ketiga",
+        "moreSources": "Jelajahi mod sumber lainnya"
+    },
+    "localFolderAccess": {
+        "title": "Pilih ulang folder lokal",
+        "description": "Perubahan keamanan dalam pembaruan ini membatalkan akses folder yang disimpan versi lama, jadi lagu di folder berikut untuk sementara tidak bisa diputar. Pilih ulang setiap folder, folder yang sama seperti sebelumnya, untuk memulihkannya; playlist, lirik yang dicocokkan, dan catatan tetap tersimpan.",
+        "songCount_one": "{{count}} lagu",
+        "songCount_other": "{{count}} lagu",
+        "pick": "Pilih ulang",
+        "result": {
+            "restored": "Dipulihkan",
+            "scanning": "Memproses…",
+            "mismatch": "Lagu-lagu ini tidak ada di folder itu. Pilih folder aslinya",
+            "failed": "Gagal dipulihkan. Coba lagi",
+            "retry": "Klik \"Pilih ulang\" sekali lagi"
+        },
+        "laterHint": "Halaman ini hanya muncul sekali. Nanti, klik \"Impor Ulang\" pada folder lokal untuk memilihnya lagi.",
+        "later": "Nanti saja",
+        "done": "Selesai",
+        "mismatch": "Lagu dari \"{{folder}}\" tidak ada di folder yang dipilih. Pilih folder aslinya.",
+        "clickAgain": "Klik sekali lagi untuk memilih folder \"{{folder}}\"."
+    },
+    "externalSources": {
+        "sourceNames": {
+            "netease": "NetEase Cloud Music"
+        },
+        "title": "Folia tidak lagi menyertakan {{name}}",
+        "description": "Mulai versi ini Folia tidak lagi menyertakan {{name}}. Selanjutnya:",
+        "onboardingDescription": "{{name}} yang dicentang di panduan awal tidak terpasang. Selanjutnya:",
+        "removeTitle": "Hapus {{name}}",
+        "removeBody": "Berhenti memakai {{name}} dan hapus login serta data yang ditinggalkannya di komputer ini. Lagu-lagunya di playlist, antrean, dan buku catatan tetap disimpan.",
+        "removeAction": "Bersihkan dan hapus",
+        "removing": "Menghapus…",
+        "removeFailed": "Tidak terhapus: {{reason}}",
+        "removedToast": "Login dan data {{name}} di komputer ini sudah dihapus",
+        "removedPartlyToast": "Data {{name}} hanya terhapus sebagian; sisanya dicatat di log runtime.",
+        "installTitle": "Unduh mod yang disarankan",
+        "thirdPartyTag": "Mod pihak ketiga",
+        "installAction": "Unduh dan aktifkan",
+        "installing": "Memasang…",
+        "installFailed": "Tidak terpasang: {{reason}}",
+        "notListed": "Katalog pasar mod belum mencantumkan mod ini. Coba lagi nanti, atau buka pasar mod untuk melihat mod sumber lain.",
+        "marketTitle": "Cari lagi di pasar mod",
+        "marketBody": "Lihat mod sumber lain.",
+        "marketAction": "Buka pasar mod",
+        "close": "Mengerti",
+        "laterHint": "Nanti juga bisa dipasang di Pengaturan → Sumber.",
+        "askAgainHint": "Jika ditutup sekarang, kamu akan diingatkan lagi saat aplikasi dibuka berikutnya.",
+        "closeWhileInstallingHint": "Jendela ini boleh ditutup: pemasangan berlanjut di latar belakang, dan hasilnya akan diberitahukan.",
+        "downloading": "Mengunduh mod yang disarankan untuk {{name}}…",
+        "installedToast": "Mod yang disarankan untuk {{name}} sudah terpasang dan aktif",
+        "installFailedToast": "Mod yang disarankan untuk {{name}} tidak terpasang: {{reason}}"
+    },
+    "qishuiRetired": {
+        "title": "Qishui Music bawaan telah dihapus",
+        "description": "Pustaka pihak ketiga yang dipakai sumber Qishui Music telah dihapus oleh pembuatnya, dan kami tidak bisa memelihara sumber ini lagi, jadi versi ini menghapus sumber Qishui Music bawaan. Lagu Qishui di playlist, antrean, dan buku catatan Anda tetap disimpan. Selanjutnya:",
+        "keepTitle": "Pertahankan Qishui lama (tidak dipelihara lagi)",
+        "keepBody": "Pasang versi arsip Qishui yang ditandatangani resmi dari pasar mod; login Qishui yang tersimpan di komputer ini tetap dipakai. Versi arsip sudah memperbaiki masalah terbaru saat semua lagu tidak bisa diputar. Ini pembaruan terakhirnya: jika layanan Qishui berubah lagi dan rusak, tidak akan diperbaiki.",
+        "keepAction": "Pasang dan aktifkan",
+        "keepInstalling": "Memasang dari pasar mod…",
+        "keepFailed": "Versi arsip tidak terpasang: {{reason}}. Login Qishui di komputer ini disimpan dulu; Anda akan ditanya lagi saat Folia dimulai berikutnya.",
+        "smtcTitle": "Pasang mod SMTC Bridge",
+        "smtcBody": "Mod komunitas, khusus Windows. Tetap putar di aplikasi resmi Qishui Music; Folia membaca lagu yang sedang diputar dari sesi media sistem dan menampilkan liriknya di Mode Stage.",
+        "smtcAction": "Lihat di pasar mod",
+        "awesomeTitle": "Cari mod sumber di Awesome-Folia",
+        "awesomeBody": "Bagian Awesome-Folia di pasar mod berisi mod sumber yang dipelihara penulis pihak ketiga. Silakan jelajahi sendiri.",
+        "awesomeAction": "Buka Awesome-Folia",
+        "signedOutHint": "Jika Anda tidak mempertahankan versi lama, login Qishui di komputer ini akan dihapus.",
+        "close": "Mengerti"
+    },
+    "localLibrarySettings": {
+        "folderReadDenied": "Tidak ada izin membaca \"{{folder}}\"",
+        "folderMatch": {
+            "filled": "Terisi",
+            "nothingToFill": "Tidak perlu diisi: file sudah lengkap",
+            "nothingNew": "Ditemukan, tetapi tidak ada yang bisa diisi",
+            "notFound": "Tidak ditemukan",
+            "failed": "Gagal",
+            "coverFailed": "unduhan sampul gagal",
+            "skipped": "Dilewati, kali ini tidak ada yang dilengkapi",
+            "passedOver": "Dilewati: instrumental, dicocokkan manual, atau diatur tanpa pencocokan otomatis",
+            "notReady": "Tag file belum terbaca; coba lagi nanti",
+            "switchesOff": "Sakelar pengisian online untuk judul, artis, album, dan sampul semuanya mati, jadi tidak ada yang dicocokkan.",
+            "noSource": "Saat ini tidak ada sumber yang bisa mencocokkan lagu lokal, jadi tidak ada yang dicocokkan.",
+            "openSettings": "Buka pengaturan pustaka lokal"
+        }
+    }
 } as const;

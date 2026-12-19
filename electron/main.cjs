@@ -2739,13 +2739,14 @@ const PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK_SETTING_KEY = 'PREVENT_DISPLAY_SLEEP
 // mod is discovered, activated or reachable over IPC, so the mod system costs
 // nothing to anyone who has not opted in.
 const MOD_SYSTEM_ENABLED_SETTING_KEY = 'MOD_SYSTEM_ENABLED';
+const MOD_COMMUNITY_ENABLED_SETTING_KEY = 'MOD_COMMUNITY_ENABLED';
 
 const DEFAULT_STAGE_API_PORT = 32107;
 const DEFAULT_OBS_BROWSER_SOURCE_PORT = 32108;
 const DEFAULT_LYRIC_API_PORT = 32109;
-const FOLIA_RELEASES_URL = 'https://github.com/Folia-CE/folia-sonnet/releases';
+const FOLIA_RELEASES_URL = 'https://github.com/furry-maimai-fork/folia-sonnet/releases';
 const FOLIA_GITHUB_REPOSITORY = {
-  owner: 'Folia-CE',
+  owner: 'furry-maimai-fork',
   repo: 'folia-sonnet',
 };
 const WINDOWS_APP_USER_MODEL_ID = 'top.izuna.foliamajor';
@@ -2870,7 +2871,8 @@ function getPublicSettings() {
     [LYRIC_API_ENABLED_SETTING_KEY]: readStoredBoolean(LYRIC_API_ENABLED_SETTING_KEY, false),
     [VOICE_INPUT_PAUSE_ENABLED_SETTING_KEY]: readStoredBoolean(VOICE_INPUT_PAUSE_ENABLED_SETTING_KEY, false),
     [PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK_SETTING_KEY]: readStoredBoolean(PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK_SETTING_KEY, false),
-    [MOD_SYSTEM_ENABLED_SETTING_KEY]: readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, false),
+    [MOD_SYSTEM_ENABLED_SETTING_KEY]: readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, true),
+    [MOD_COMMUNITY_ENABLED_SETTING_KEY]: readStoredBoolean(MOD_COMMUNITY_ENABLED_SETTING_KEY, false),
     [BACKGROUND_THROTTLING_SETTING_KEY]: readStoredBoolean(BACKGROUND_THROTTLING_SETTING_KEY, false),
     [UPDATE_CHANNEL_SETTING_KEY]: getCurrentReleaseChannel().id,
     'enable_player_page_native_blur': store.get('enable_player_page_native_blur') === true,
@@ -6678,13 +6680,15 @@ app.whenReady().then(async () => {
       BrowserWindow,
       getMainWindow: () => mainWindow,
       getLocaleKey: getMainLocaleKey,
-      isFeatureEnabled: () => readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, false),
+      isFeatureEnabled: () => readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, true),
+      isCommunityEnabled: () => readStoredBoolean(MOD_COMMUNITY_ENABLED_SETTING_KEY, false),
+      writeCommunityEnabled: (enabled) => store.set(MOD_COMMUNITY_ENABLED_SETTING_KEY, Boolean(enabled)),
     });
     modSystem.registerIpc();
     // Loads the enabled mods. If the last start never got to its end, it asks first whether to
     // start without mods this time, and loads once the answer is in (modSystem.cjs `start`).
     modSystem.start();
-    if (readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, false)) {
+    if (readStoredBoolean(MOD_SYSTEM_ENABLED_SETTING_KEY, true)) {
       void modSystem.probeFfmpeg();
     }
   } catch (error) {

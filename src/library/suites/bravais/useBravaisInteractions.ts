@@ -13,8 +13,8 @@ import { setBravaisPendingOrigin } from './bravaisStageStore';
 import { armBravaisPlayingCard } from './bravaisPlayingCard';
 import { closeBravaisPanel } from './bravaisPanelHistory';
 import { setBravaisWallHoverKey, useBravaisUiStore } from './bravaisUiStore';
-import { setBravaisSearchOpen, useBravaisHomeUiStore } from './bravaisHomeUiStore';
-import { resolveSeamEscapeLevel, useBravaisSeamStore } from './bravaisSeamLevel';
+import { setBravaisSearchOpen } from './bravaisHomeUiStore';
+import { useBravaisSeamStore } from './bravaisSeamLevel';
 import { canTakeSeamFocus, resolveSeamEntry, resolveSeamStep } from './bravaisSeamFocus';
 import { BRAVAIS_SEAM_FLIP_ATTRIBUTE } from './bravaisSeamMotion';
 import type { BravaisTileHandlers } from './BravaisTile';
@@ -126,6 +126,11 @@ export const useBravaisInteractions = ({
                 batch.toggle(item.key);
                 return;
             }
+            // 删除模式：点磁贴只把键盘焦点放上去，不展开聚焦卡（移出用 X 或 Delete，双击照常播放）。
+            if (item.removable) {
+                collapse();
+                return;
+            }
             if (item.kind === 'track') {
                 if (expandedRef.current !== slotKey) expand(slot);
                 return;
@@ -135,6 +140,16 @@ export const useBravaisInteractions = ({
             // 私人 FM：直接播放、不进新层，不记起点（否则下一次换页签会把它当起点）。
             if (item.direct) layer.onOpenItem(item.key);
             else openFrom(slotKey, () => layer.onOpenItem!(item.key));
+        },
+        removeItem: slotKey => {
+            const item = itemAt(slotKey);
+            const layer = displayRef.current?.layer;
+            const deleteMode = layer?.entries?.deleteMode;
+            if (!item?.removable || !layer || !deleteMode) return;
+            // 移出的两段翻牌从这张开始（与聚焦卡「⋯ → 移出」同一条路径）。
+            useBravaisUiStore.setState({ removalOrigin: { layerKey: layer.key, slotKey } });
+            collapse();
+            deleteMode.remove(item.key);
         },
         toggleHidden: slotKey => {
             const item = itemAt(slotKey);
@@ -305,33 +320,23 @@ export const useBravaisInteractions = ({
         // Tab / Shift+Tab 都是「换到另一站」（只有两站，反向也是同一个去处）。
         if (action.type === 'tab') return handleTab(target);
         if (action.type === 'escape') {
-            // 缝被用户展开成完整信息条（窄屏）时算一级：先收回去，再退出这一层。
-            const seam = useBravaisSeamStore.getState();
-            const seamEscape = resolveSeamEscapeLevel(seam.level, seam.viewportWidth);
-            // 首页缝里的全局搜索框（⌕ 或 `/` 把窄缝临时展开成完整宽度）：它自己的 Esc 只挂在输入框的
-            // React onKeyDown 上，安卓返回派发到 window 的那一次到不了那里（见 BravaisSeamSearch）。
-            const searchOpen = useBravaisHomeUiStore.getState().searchOpen;
             const step = resolveEscapeStep({
                 hasForm: Boolean(layer.entries?.hasForm),
                 hasFocusCard: expandedRef.current !== null,
-                // 系统返回（安卓返回键 / 边缘手势）跳过键盘焦点这一级：那只是一个焦点环，不是一个层，
-                // 停在它上面会让人以为按了返回没反应（键盘 Esc 照旧逐级取消）。
-                hasKeyboardFocus: !action.nativeBack && focusedRef.current !== null,
+                hasKeyboardFocus: focusedRef.current !== null,
+                hasDeleteMode: Boolean(layer.entries?.deleteMode),
                 hasPanel: useBravaisUiStore.getState().panelFor === layer.key,
                 hasViewMode: Boolean(layer.entries?.hasViewMode),
                 hasQuery: Boolean(layer.entries?.hasQuery),
-                hasSearch: searchOpen && Boolean(layer.seam.home?.search),
-                hasSeam: seamEscape !== null,
                 canGoBack: Boolean(layer.onBack),
             });
             if (step === 'form') layer.entries?.cancelForm?.();
             else if (step === 'focus-card') collapse();
             else if (step === 'keyboard-focus') focusSlot(null);
+            else if (step === 'delete-mode') layer.entries?.deleteMode?.exit();
             else if (step === 'panel') closeBravaisPanel();
             else if (step === 'view') layer.entries?.exitViewMode?.();
             else if (step === 'query') layer.entries?.clearQuery?.();
-            else if (step === 'search') setBravaisSearchOpen(false);
-            else if (step === 'seam' && seamEscape) useBravaisSeamStore.getState().setLevel(seamEscape);
             else if (step === 'back') layer.onBack!();
             return step !== null;
         }
@@ -345,6 +350,14 @@ export const useBravaisInteractions = ({
             return true;
         }
         const batch = layer.home?.batch;
+        // 删除模式：Delete 移出键盘焦点所在的那首（焦点留在原 slot，后面的歌依次前移，于是落到下一首）。
+        if (action.type === 'batch-remove' && !batch && layer.entries?.deleteMode) {
+            if (isControlTarget(target) || isInSeam(target)) return false;
+            const focusedKey = focusedRef.current;
+            if (!focusedKey || !itemAt(focusedKey)?.removable) return false;
+            handlers.removeItem(focusedKey);
+            return true;
+        }
         if (action.type === 'batch-select-all' || action.type === 'batch-play' || action.type === 'batch-remove') {
             if (!batch) return false;
             if (action.type === 'batch-select-all') batch.selectAll();
@@ -405,6 +418,8 @@ export const useBravaisInteractions = ({
         const item = focusedKey ? itemAt(focusedKey) : null;
         if (!focused || !item) return false;
         if (action.type === 'enter') {
+            // 删除模式里不展开聚焦卡（与点磁贴一样）：Enter 不做事，移出用 Delete。
+            if (item.removable) return true;
             if (item.kind !== 'track') handlers.activate(focused.key);
             else if (expandedRef.current === focused.key) handlers.play(focused.key);
             else expand(focused);

@@ -4,7 +4,7 @@ import type { OnlineProviderId, ProviderUser } from '../../types/onlineMusic';
 import { getProviderAppIcon, PROVIDER_APP_ICONS } from '../../assets/providers/appIcons';
 import { onAccentColor } from '../modal/settings/kit/kitTheme';
 import { resolvePlatformMark } from './resolvePlatformMark';
-import { isCapacitorAndroid } from '../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
 
 // src/components/login/PlatformMark.tsx
 // 平台的记号和账号的头像，登录窗口、主页的登录按钮、切换器和控制面板的账号页都画这两样。
@@ -15,7 +15,7 @@ const EDGE = '0 0 0 2px var(--login-edge, var(--st-card))';
 
 /** 桌面端（Electron）与安卓（Capacitor）都算「App 里」：两者都不是会被 mixed-content 拦下的普通网页。 */
 const isAppRuntime = (): boolean => (
-    typeof window !== 'undefined' && (Boolean((window as { electron?: unknown }).electron) || isCapacitorAndroid())
+    typeof window !== 'undefined' && (Boolean((window as { electron?: unknown }).electron) || isCapacitorAndroid() || isCapacitorIOS())
 );
 
 /** 一个平台的记号的字和颜色，连同画在这种颜色上的字的颜色。 */

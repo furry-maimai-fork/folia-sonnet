@@ -1,0 +1,16 @@
+{
+  "name": "folia-ios-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Folia iOS foreground bridge: URLSession HTTP and shared cookies for the built-in online music APIs.",
+  "license": "AGPL-3.0",
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "files": [
+    "ios",
+    "Package.swift"
+  ]
+}

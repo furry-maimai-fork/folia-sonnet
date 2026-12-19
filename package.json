@@ -8,7 +8,7 @@
         "email": "hjm184563@gmail.com"
     },
     "private": true,
-    "version": "0.7.30.0",
+    "version": "0.8.4",
     "license": "AGPL-3.0",
     "type": "module",
     "main": "electron/main.cjs",
@@ -26,6 +26,9 @@
         "cap:assets:android": "node scripts/generate-android-assets.mjs",
         "cap:open:android": "cap open android",
         "cap:run:android": "npm run build:capacitor && cap run android",
+        "cap:sync:ios": "npm run build:capacitor && cap sync ios && node scripts/normalizeIosSpmPaths.mjs",
+        "cap:open:ios": "cap open ios",
+        "build:ios:unsigned": "npm run cap:sync:ios && node scripts/buildIosUnsignedIpa.mjs",
         "build:android:debug": "npm run cap:sync:android && cd android && gradlew.bat assembleDebug",
         "build:android:bundle": "npm run cap:sync:android && cd android && gradlew.bat bundleRelease",
         "typecheck": "tsc --noEmit",
@@ -110,7 +113,7 @@
         "publish": [
             {
                 "provider": "github",
-                "owner": "Folia-CE",
+                "owner": "furry-maimai-fork",
                 "repo": "folia-sonnet"
             }
         ],
@@ -302,6 +305,7 @@
         "@capacitor/browser": "8.0.4",
         "@capacitor/core": "8.4.2",
         "@capacitor/filesystem": "8.1.5",
+        "@capacitor/ios": "8.4.2",
         "@capacitor/screen-orientation": "8.0.2",
         "@capacitor/splash-screen": "8.0.2",
         "@capacitor/status-bar": "8.0.3",
@@ -317,6 +321,7 @@
         "electron-updater": "^6.8.9",
         "fflate": "^0.8.3",
         "file-type": "^21.3.4",
+        "folia-ios-native": "file:packages/folia-ios-native",
         "googlevideo": "4.1.1",
         "koffi": "^3.3.1",
         "kugoumusicapi": "https://github.com/MakcRe/KuGouMusicApi/archive/refs/tags/v1.6.0.tar.gz",

@@ -2,11 +2,10 @@ import { create } from 'zustand';
 import {
     cancelExport,
     clearModCache,
-    deleteMod,
     getFfmpegStatus,
     getModStorageUsage,
+    installModFromPickedZip,
     installModFromZip,
-    installModFromZipFile,
     isModsBridgeAvailable,
     listMods,
     openModsDirectory,
@@ -27,6 +26,7 @@ import type {
 } from './types';
 import { reconcileFoliumClients } from './runtime/clientLoader';
 import { restoreSavedFoliumSelections } from './runtime/missingEntries';
+import { stopPlaybackOfSources } from './runtime/sourceSwitches';
 
 // src/mods/useModsStore.ts
 // Renderer-side state for the mod system panel. All mutations flow through the
@@ -57,8 +57,8 @@ interface ModsStoreState {
     cancelActiveExport: () => Promise<void>;
     openModsDirectory: () => Promise<{ ok: boolean; directory?: string; error?: string }>;
     installModFromZip: (zipPath: string) => Promise<{ ok: boolean; id?: string; error?: string }>;
-    installModFromZipFile: (file: { name: string; base64: string }) => Promise<{ ok: boolean; id?: string; error?: string }>;
-    deleteMod: (modId: string) => Promise<{ ok: boolean; error?: string }>;
+    /** 「从 zip 安装音源模组」: the main process asks for the file. */
+    installModFromPickedZip: () => Promise<{ ok: boolean; id?: string; error?: string }>;
     getModStorageUsage: (modId: string) => Promise<ModStorageUsageResult>;
     clearModCache: (modId: string) => Promise<ModClearCacheResult>;
     bindEvents: () => void;
@@ -77,18 +77,15 @@ export const useModsStore = create<ModsStoreState>((set, get) => ({
 
     refresh: async () => {
         const payload = await listMods();
-        set((state) => {
-            const selectedModId = state.selectedModId ?? payload.mods[0]?.id ?? null;
-            return {
-                mods: payload.mods,
-                ffmpeg: payload.ffmpeg,
-                directories: payload.directories,
-                startSkipped: payload.startSkipped,
-                selectedModId: payload.mods.some((mod) => mod.id === selectedModId)
-                    ? selectedModId
-                    : payload.mods[0]?.id ?? null,
-            };
-        });
+        // The chosen mod stays chosen while it is listed; nothing is chosen for the user (the mods view picks
+        // what it shows when wide, and shows the list when narrow).
+        set((state) => ({
+            mods: payload.mods,
+            ffmpeg: payload.ffmpeg,
+            directories: payload.directories,
+            startSkipped: payload.startSkipped,
+            selectedModId: payload.mods.some((mod) => mod.id === state.selectedModId) ? state.selectedModId : null,
+        }));
     },
 
     refreshFfmpeg: async () => {
@@ -106,17 +103,11 @@ export const useModsStore = create<ModsStoreState>((set, get) => ({
     // outcome the panel surfaces; the mod list is only replaced when the call
     // actually returned one (a declined confirmation returns the current list).
     toggleMod: async (modId, enabled) => {
+        // Folium 2.0 (plan §5.2): a source mod that is about to stop has its playing song stopped first.
+        const sourceIds = get().mods.find((mod) => mod.id === modId)?.sources?.map((source) => source.id) ?? [];
+        if (!enabled && sourceIds.length > 0) await stopPlaybackOfSources(sourceIds);
         const result = await setModEnabled(modId, enabled);
-        /*
-         * 只有真的拿到清单才替换。
-         *
-         * 以前的条件是 `result.mods.length > 0 || result.ok` —— 后半句是致命的：
-         * 安卓端宿主回 `{ ok: true, list }`，但桥接层一旦没解析出清单（或这次调用
-         * 被兜底成 ok 却没有 mods），这里就会拿空数组覆盖掉当前列表，
-         * 表现就是「开关一下就变成空列表，得手动点刷新才回来」。
-         * 现在没清单就保持原样，让界面继续显示已知的那一份。
-         */
-        if (Array.isArray(result.mods) && result.mods.length > 0) {
+        if (result.mods.length > 0 || result.ok) {
             set({ mods: result.mods });
         }
         return result;
@@ -139,28 +130,8 @@ export const useModsStore = create<ModsStoreState>((set, get) => ({
         return result;
     },
 
-    /*
-     * 卸载一个模组。安卓端由原生删目录并回最新清单；桌面端走主进程的卸载。
-     * 成功后直接把列表换成新的一份，不必用户再点刷新。
-     */
-    deleteMod: async (modId) => {
-        const result = await deleteMod(modId);
-        if (result.ok) {
-            if (Array.isArray(result.mods) && result.mods.length > 0) {
-                set({ mods: result.mods });
-            } else {
-                await get().refresh();
-            }
-        }
-        return { ok: result.ok, error: result.error };
-    },
-
-    /*
-     * 安卓端从 `<input type=file>` 拿到的 zip：字节交给原生落盘再安装。
-     * 桌面上没有这条路径（那边用拖拽拿到真实路径），所以桥没有实现时如实报错。
-     */
-    installModFromZipFile: async (file) => {
-        const result = await installModFromZipFile(file);
+    installModFromPickedZip: async () => {
+        const result = await installModFromPickedZip();
         if (result.ok) {
             await get().refresh();
         }

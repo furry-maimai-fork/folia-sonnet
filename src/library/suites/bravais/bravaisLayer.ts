@@ -9,7 +9,8 @@ import type { BravaisLayerShape } from './bravaisWallShape';
 // 回调的参数一律是条目 key（BravaisItem.key），surface 自己把 key 映射回曲目 / 卡片。
 
 /** 磁贴上的内容种类（设计稿 §6；'wall' 留白由 stage 自己画，不出现在条目里）。 */
-export type BravaisItemKind = 'track' | 'playlist' | 'album' | 'artist' | 'folder' | 'feed';
+/** tag：首页 Folia「标签」页签的卡（速记簿「时刻」里打的标签）。 */
+export type BravaisItemKind = 'track' | 'playlist' | 'album' | 'artist' | 'folder' | 'feed' | 'tag';
 
 /** 专辑墙上曲目封面的画法（bravaisAlbumWall）：整面墙拼成一张封面，或从封面上切下来的碎片。 */
 export type BravaisCoverArt = { mode: 'mosaic' | 'shard'; url: string };
@@ -21,6 +22,8 @@ export type BravaisItem = {
     kind: BravaisItemKind;
     title: string;
     subtitle: string;
+    /** 副标题的悬停说明（换过来源的行）；没有就不给。 */
+    subtitleHint?: string;
     coverUrl?: string;
     /** 专辑墙（has-album-wall）上这首的封面画法；没有就照常画整张封面。 */
     coverArt?: BravaisCoverArt;
@@ -47,6 +50,8 @@ export type BravaisItem = {
     /** B9 首页：歌单类卡片可隐藏（右上角眼睛按钮）；hidden 是它此刻在隐藏表里（管理隐藏视图里显示）。 */
     hideable?: boolean;
     hidden?: boolean;
+    /** 集合页的删除模式：右上角常驻 X（移出这张歌单）；点磁贴不展开聚焦卡。 */
+    removable?: boolean;
     /** B9 首页：批量模式里被选中（带勾、不灰）。 */
     selected?: boolean;
     /** B9 首页：灰度 + 半透明（批量模式里没选中的、管理隐藏视图里已隐藏的）。 */
@@ -58,12 +63,6 @@ export type BravaisItem = {
      * 换成强调色底 + 小图标（BravaisTile）。普通卡片没有。
      */
     special?: LibraryHomeSpecialKind;
-    /**
-     * 「全部」视图里封面右下角的来源图标（哪家平台的歌单）。图是 assets/providers/appIcons 的
-     * getProviderAppIcon —— 与窄缝的账户徽章、网格的切换器、登录弹窗同一份来源，别在这里另写一张
-     * providerId → 文件的对照表。单平台视图里没有（整屏都是同一家，标了是噪音）。
-     */
-    sourceIcon?: string;
 };
 
 /** 首页缝里的页签（只有首页层有）。 */
@@ -72,6 +71,8 @@ export type BravaisSeamTab = {
     label: string;
     active: boolean;
     disabled: boolean;
+    /** 页签的 title（不可用的原因）；不给就是 label。 */
+    title?: string;
 };
 
 /** 缝里画什么（设计稿 §5「内容」）。文案都是已翻译的。 */

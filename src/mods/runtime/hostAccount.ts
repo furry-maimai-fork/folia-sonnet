@@ -2,7 +2,7 @@ import type { OmniProviderSummary } from '@/types/onlineMusic';
 import { omni } from '@/services/onlineMusic/omni';
 import { useOnlineProviderAccountStore } from '@/stores/useOnlineProviderAccountStore';
 import { getStoredString, setStoredString } from '@/stores/storagePrimitives';
-import { sha256HexSync } from '@/utils/sha256';
+import { sha256Hex } from '@/utils/sha256';
 import type { FoliumAccountState } from '../folium/contract';
 import { registerFoliumAccountSource } from '../folium/account';
 import { emitFoliumEvent, hasFoliumEventHandlers } from '../folium/events';
@@ -58,7 +58,7 @@ export const foliumAccountKeyOf = (providerId: string, userId: string | number):
     const id = `${providerId}\n${String(userId)}`;
     let key = accountKeys.get(id);
     if (key === undefined) {
-        key = sha256HexSync(`${accountSalt()}\n${id}`).slice(0, ACCOUNT_KEY_LENGTH);
+        key = sha256Hex(`${accountSalt()}\n${id}`).slice(0, ACCOUNT_KEY_LENGTH);
         accountKeys.set(id, key);
     }
     return key;

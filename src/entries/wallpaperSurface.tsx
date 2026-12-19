@@ -17,7 +17,6 @@ import { afterLayout, forceCanvasChainToFill, forceShellToFill, pinToNativeSize 
 import { installGlobalVisualizerFrameRateLimiter } from '../utils/frameRateLimiter';
 import { installRenderPixelRatioLimit } from '../utils/renderPixelRatio';
 import { syncLyricFlatAttribute, useLyricFlatSettingsStore } from '../stores/useLyricFlatSettingsStore';
-import { builtinModRuntimeInfos } from '../mods/builtin/builtinMods';
 import { reconcileFoliumClients } from '../mods/runtime/clientLoader';
 import { installFoliumFaultNotice } from '../mods/runtime/faultNotice';
 
@@ -87,7 +86,7 @@ useLyricFlatSettingsStore.subscribe(state => syncLyricFlatAttribute(state.flatLy
  * 用户自己装的模组在这层无从读取。失败不阻塞渲染 —— 画不出模组样式也比整个叠层白屏好。
  */
 installFoliumFaultNotice();
-void reconcileFoliumClients(builtinModRuntimeInfos(), 'main').catch((error: unknown) => {
+void reconcileFoliumClients([], 'main').catch((error: unknown) => {
     console.warn('[Wallpaper] 内置模组启动失败', error);
 });
 

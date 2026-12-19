@@ -6,6 +6,7 @@ import { withOnlineRequestLimit } from '../failure/onlineRequestLimit';
 import { isFoliaExtensionBridgeConfigured, requestFoliaExtension } from '../../foliaExtensionBridge';
 import { lyricProxyWebUrl } from '../../lyricProxy';
 import { errorMessage } from '../../../utils/errorText';
+import { isAndroidAppShell, isCapacitorIOS } from '../../../platform/runtime';
 
 // src/services/onlineMusic/qq/qqTransport.ts
 
@@ -138,8 +139,10 @@ const getWebApiBase = (): string => {
     const processValue = typeof process !== 'undefined'
         ? String(process.env?.VITE_QQ_API_BASE || '')
         : '';
-    const value = viteValue || processValue;
-    return value.trim().replace(/\/$/, '');
+    const value = (viteValue || processValue).trim().replace(/\/$/, '');
+    // Android and iOS ship the provider API code inside the app (Folia Bridge); it is not a web backend.
+    if (!value && (isAndroidAppShell() || isCapacitorIOS())) return 'extension';
+    return value;
 };
 
 // Electron embeds qq-music-api and starts it on a free port, so the base is only known at runtime.

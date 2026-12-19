@@ -42,6 +42,7 @@ import { resolveProviderSelectLabel } from '../../../core/account/accountRules';
 import { translateHomeMessage } from '../../../core/home/homeSources';
 import { useUpdateIndicator } from '../../../../hooks/useUpdateIndicator';
 import { Button, TextField } from '../../../../components/ui';
+import FoliaPlaylistsView from '../../../../components/folia-playlists/FoliaPlaylistsView';
 
 // src/library/suites/grid/home/Grid3D.tsx
 // Glassmorphic interactive desktop home view replacing the legacy 3D carousel.
@@ -128,6 +129,8 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
         onOpenSettings,
         onOpenLattice,
         navidromeEnabled = false,
+        onPlayAll,
+        onAddAllToQueue,
         onOpenGridView,
         stageEnabled = false,
         stageIsActive = false,
@@ -521,7 +524,16 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
 
             {/* Desktop Canvas Surface */}
             <div className="flex-1 min-h-0 flex flex-col items-center justify-center relative">
-                {isOnlineTab && activeAccountView === 'accountless' ? (
+                {homeViewTab === 'folia' ? (
+                    <FoliaPlaylistsView
+                        localSongs={localSongs}
+                        isDaylight={isDaylight}
+                        theme={theme}
+                        onPlaySong={(song, queue) => onPlaySong(song, queue)}
+                        onPlayAll={onPlayAll}
+                        onAddAllToQueue={onAddAllToQueue}
+                    />
+                ) : isOnlineTab && activeAccountView === 'accountless' ? (
                     <OnlineProviderAccountlessPanel
                         providerLabel={activeProviderLabel}
                         isDaylight={isDaylight}

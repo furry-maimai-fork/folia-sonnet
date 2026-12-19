@@ -11,6 +11,12 @@ export const BRAVAIS_METRICS: WallMetrics = { cellSize: 128, gap: 8 };
 export const BRAVAIS_SEAM_FULL_WIDTH = 300;
 /** 首页窄缝（只放页签与入口）的开口。 */
 export const BRAVAIS_SEAM_HOME_WIDTH = 120;
+/**
+ * 首页的宽信息条（2026-12-13 用户选定「书背版」）：视口够宽时首页窄缝换成两栏——左边一条书背（书库、折叠、竖排页签、
+ * 账户头像与 app 工具），右边一页目录（页名、二级切换、直达、本页工具）。视口窄于阈值时退回 120px 的窄缝。
+ */
+export const BRAVAIS_SEAM_HOME_WIDE_WIDTH = 272;
+export const BRAVAIS_SEAM_HOME_WIDE_MIN_VIEWPORT_PX = 1100;
 /** 书脊。 */
 export const BRAVAIS_SEAM_SPINE_WIDTH = 64;
 /**
@@ -30,7 +36,7 @@ export const BRAVAIS_SEAM_POSTER_VIEWPORT_RATIO = 0.46;
 /**
  * 整层（两半墙与缝）倾斜的角度（度，负 = 逆时针，0 = 不倾斜），绕缝的右缘、视口半高转。按缝里此刻要画的那一套内容取
  * （bravaisTilt 的 resolveBravaisTiltDeg）：
- * - home：首页的窄缝与书脊（不倾斜）；
+ * - home：首页的窄缝、宽信息条与书脊（不倾斜）；
  * - collection：集合页（歌单、专辑与歌手页不画海报时）的信息条与书脊；
  * - poster：歌手 / 专辑海报。
  * 面板、表单、首页的搜索框、横向的缝与有限拼贴（过滤中）不倾斜。
@@ -54,12 +60,9 @@ export const BRAVAIS_OVERSCAN = 420;
 /** 离已渲染范围的边缘还剩这么多（世界单位）时重新裁剪。 */
 export const BRAVAIS_CULL_EDGE_MARGIN = 160;
 
-/**
- * 相机缩放档位，与 Lattice 的 PosterWall 同一组数（改这里时一并改）。2026-10-12 整档调小约 15%。
- * 用户还能用双指捏合 / Ctrl+滚轮在这个档位上下改（倍率存在 useLatticeSettingsStore 的 wallZoom）。
- */
+/** 相机缩放档位，与 Lattice 的 PosterWall 相同（<640: .52，<1100: .64，否则 .76）。 */
 export const getBravaisScale = (viewportWidth: number) => (
-    viewportWidth < 640 ? 0.44 : viewportWidth < 1100 ? 0.54 : 0.65
+    viewportWidth < 640 ? 0.52 : viewportWidth < 1100 ? 0.64 : 0.76
 );
 
 /** 缝开合与相机让位的补间时长（秒）。 */

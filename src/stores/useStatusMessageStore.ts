@@ -53,6 +53,11 @@ export const setStatusMessage: StatusSetter = (next) => {
     useStatusMessageStore.getState().setMessage(next);
 };
 
+/** Dismisses one toast without clearing a newer message that has replaced it meanwhile. */
+export const dismissStatusMessage = (message: StatusMessage): void => {
+    useStatusMessageStore.setState(state => (state.message === message ? { message: null, held: false } : state));
+};
+
 /** Subscribe to the current toast. Only the component that renders it should call this. */
 export const useStatusMessage = () => useStatusMessageStore(state => state.message);
 

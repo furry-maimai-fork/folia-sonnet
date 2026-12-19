@@ -84,6 +84,8 @@ export type DesktopSettingsState = {
      * the palette, so an unfinished apiVersion 1 is opt-in rather than ambient.
      */
     modSystemEnabled: boolean;
+    /** Folium 2.0, community mods: the main process owns this switch and confirms turning it on. */
+    modCommunityEnabled: boolean;
     hideTaskbarIcon: boolean;
     hideRemoteControlTaskbarIcon: boolean;
     /** Remote control window: never reveal the top floating window-control bar. */
@@ -121,11 +123,13 @@ export type DesktopSettingsState = {
     handleStepUiZoom: (direction: 1 | -1) => boolean;
     /** Transient (never persisted), from the main process: false on native Wayland, where always-on-top is silently ignored. */
     windowAlwaysOnTopSupported: boolean;
-    setDesktopPreferenceSnapshot: (settings: { MINIMIZE_TO_TRAY?: unknown; CLOSE_TO_TRAY?: unknown; HIDE_TASKBAR_ICON?: unknown; REMOTE_CONTROL_SKIP_TASKBAR?: unknown; REMOTE_CONTROL_HIDE_TITLEBAR?: unknown; REMOTE_CONTROL_CLICK_THROUGH?: unknown; REMOTE_CONTROL_EXPAND_COVER?: unknown; REMOTE_CONTROL_TEXT_SHADE?: unknown; VOICE_INPUT_PAUSE_ENABLED?: unknown; PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK?: unknown; MOD_SYSTEM_ENABLED?: unknown; GPU_PREFERENCE?: unknown; BACKGROUND_THROTTLING?: unknown; wallpaper_mode?: unknown; wallpaper_entry_confirmed?: unknown; wallpaper_mac_autohide_dock?: unknown; window_always_on_top_supported?: unknown; }) => void;
+    setDesktopPreferenceSnapshot: (settings: { MINIMIZE_TO_TRAY?: unknown; CLOSE_TO_TRAY?: unknown; HIDE_TASKBAR_ICON?: unknown; REMOTE_CONTROL_SKIP_TASKBAR?: unknown; REMOTE_CONTROL_HIDE_TITLEBAR?: unknown; REMOTE_CONTROL_CLICK_THROUGH?: unknown; REMOTE_CONTROL_EXPAND_COVER?: unknown; REMOTE_CONTROL_TEXT_SHADE?: unknown; VOICE_INPUT_PAUSE_ENABLED?: unknown; PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK?: unknown; MOD_SYSTEM_ENABLED?: unknown; MOD_COMMUNITY_ENABLED?: unknown; GPU_PREFERENCE?: unknown; BACKGROUND_THROTTLING?: unknown; wallpaper_mode?: unknown; wallpaper_entry_confirmed?: unknown; wallpaper_mac_autohide_dock?: unknown; window_always_on_top_supported?: unknown; }) => void;
     handleToggleMinimizeToTray: (enable: boolean) => void;
     handleToggleCloseToTray: (enable: boolean) => void;
     handleToggleVoiceInputPause: (enable: boolean) => void;
     handleToggleModSystem: (enable: boolean) => void;
+    /** Asks the main process; resolves to the switch as it is afterwards (a declined confirmation leaves it off). */
+    handleToggleCommunityMods: (enable: boolean) => Promise<boolean>;
     handleTogglePreventDisplaySleepDuringPlayback: (enable: boolean) => void;
     handleToggleHideTaskbarIcon: (enable: boolean) => void;
     handleToggleHideRemoteControlTaskbarIcon: (enable: boolean) => void;
@@ -175,6 +179,7 @@ export const useDesktopSettingsStore = create<DesktopSettingsState>((set, get) =
     // 存过的值优先（`getStoredBoolean` 只在 localStorage 没有这个键时才用 fallback），
     // 所以用户显式关掉过的话不会被这里翻回来。
     modSystemEnabled: getStoredBoolean(MOD_SYSTEM_ENABLED_STORAGE_KEY, true),
+    modCommunityEnabled: false,
     hideTaskbarIcon: getStoredBoolean(HIDE_TASKBAR_ICON_STORAGE_KEY, false),
     hideRemoteControlTaskbarIcon: getStoredBoolean(REMOTE_CONTROL_SKIP_TASKBAR_STORAGE_KEY, false),
     hideRemoteControlTitlebar: getStoredBoolean(REMOTE_CONTROL_HIDE_TITLEBAR_STORAGE_KEY, false),
@@ -213,6 +218,9 @@ export const useDesktopSettingsStore = create<DesktopSettingsState>((set, get) =
         if (typeof settings.MOD_SYSTEM_ENABLED === 'boolean') {
             patch.modSystemEnabled = settings.MOD_SYSTEM_ENABLED;
             setStoredBoolean(MOD_SYSTEM_ENABLED_STORAGE_KEY, settings.MOD_SYSTEM_ENABLED);
+        }
+        if (typeof settings.MOD_COMMUNITY_ENABLED === 'boolean') {
+            patch.modCommunityEnabled = settings.MOD_COMMUNITY_ENABLED;
         }
         if (typeof settings.HIDE_TASKBAR_ICON === 'boolean') {
             patch.hideTaskbarIcon = settings.HIDE_TASKBAR_ICON;
@@ -313,6 +321,22 @@ export const useDesktopSettingsStore = create<DesktopSettingsState>((set, get) =
         if (typeof modsBridge?.setModSystemEnabled === 'function') {
             void modsBridge.setModSystemEnabled(enable).catch(() => undefined);
         }
+    },
+    // Straight to the preload bridge, like MOD_SYSTEM_ENABLED's saveSettings: a desktop setting, not mod code.
+    handleToggleCommunityMods: async (enable) => {
+        // Android's bundled mod host predates the desktop community-switch IPC. Keep the switch usable
+        // instead of returning "no bridge" to the user; the local host applies its own trust policy.
+        if (!window.electron?.mods?.setCommunityMods) {
+            set({ modCommunityEnabled: enable });
+            return enable;
+        }
+        const result = await window.electron?.mods?.setCommunityMods?.(enable) ?? { ok: false, error: 'no-electron-bridge' };
+        const now = typeof result.enabled === 'boolean' ? result.enabled : get().modCommunityEnabled;
+        set({ modCommunityEnabled: now });
+        if (!result.ok && result.error !== 'community-declined') {
+            setStatusMessage({ type: 'error', text: i18n.t('mods.errors.community-unavailable') });
+        }
+        return now;
     },
     handleTogglePreventDisplaySleepDuringPlayback: (enable) => {
         setStoredBoolean(PREVENT_DISPLAY_SLEEP_DURING_PLAYBACK_STORAGE_KEY, enable);
@@ -492,6 +516,7 @@ export const selectDesktopSettingsSnapshot = (state: DesktopSettingsState) => ({
     voiceInputPauseEnabled: state.voiceInputPauseEnabled,
     preventDisplaySleepDuringPlayback: state.preventDisplaySleepDuringPlayback,
     modSystemEnabled: state.modSystemEnabled,
+    modCommunityEnabled: state.modCommunityEnabled,
     hideTaskbarIcon: state.hideTaskbarIcon,
     hideRemoteControlTaskbarIcon: state.hideRemoteControlTaskbarIcon,
     hideRemoteControlTitlebar: state.hideRemoteControlTitlebar,
@@ -505,6 +530,7 @@ export const selectDesktopSettingsSnapshot = (state: DesktopSettingsState) => ({
     handleToggleCloseToTray: state.handleToggleCloseToTray,
     handleToggleVoiceInputPause: state.handleToggleVoiceInputPause,
     handleToggleModSystem: state.handleToggleModSystem,
+    handleToggleCommunityMods: state.handleToggleCommunityMods,
     handleTogglePreventDisplaySleepDuringPlayback: state.handleTogglePreventDisplaySleepDuringPlayback,
     handleToggleHideTaskbarIcon: state.handleToggleHideTaskbarIcon,
     handleToggleHideRemoteControlTaskbarIcon: state.handleToggleHideRemoteControlTaskbarIcon,

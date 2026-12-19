@@ -406,6 +406,13 @@ contextBridge.exposeInMainWorld('electron', {
         getFfmpegStatus: () => ipcRenderer.invoke('folia-mods:ffmpeg-status'),
         openModsDirectory: () => ipcRenderer.invoke('folia-mods:open-directory'),
         installModFromZip: (zipPath) => ipcRenderer.invoke('folia-mods:install-zip', zipPath),
+        setCommunityMods: (enabled) => ipcRenderer.invoke('folia-mods:set-community', enabled),
+        uninstallMod: (modId) => ipcRenderer.invoke('folia-mods:uninstall', modId),
+        allowExpiredModRange: (modIds) => ipcRenderer.invoke('folia-mods:allow-expired-range', modIds),
+        revokeExpiredModRange: (modId) => ipcRenderer.invoke('folia-mods:revoke-expired-range', modId),
+        getMarketCatalog: (options) => ipcRenderer.invoke('folia-mods:market-catalog', options),
+        getMarketReadme: (url) => ipcRenderer.invoke('folia-mods:market-readme', url),
+        installFromMarket: (modId) => ipcRenderer.invoke('folia-mods:market-install', modId),
         getModStorageUsage: (modId) => ipcRenderer.invoke('folia-mods:storage-usage', modId),
         clearModCache: (modId) => ipcRenderer.invoke('folia-mods:clear-cache', modId),
         getModCallStats: () => ipcRenderer.invoke('folia-mods:call-stats'),
@@ -435,6 +442,16 @@ contextBridge.exposeInMainWorld('electron', {
             const listener = (_event, change) => callback(change);
             ipcRenderer.on('folia-mods:secret-changed', listener);
             return () => ipcRenderer.removeListener('folia-mods:secret-changed', listener);
+        },
+        onMarketProgress: (callback) => {
+            const listener = (_event, progress) => callback(progress);
+            ipcRenderer.on('folia-mods:market-progress', listener);
+            return () => ipcRenderer.removeListener('folia-mods:market-progress', listener);
+        },
+        onCommunityModsChanged: (callback) => {
+            const listener = (_event, payload) => callback(payload);
+            ipcRenderer.on('folia-mods:community-changed', listener);
+            return () => ipcRenderer.removeListener('folia-mods:community-changed', listener);
         },
     },
     hifi: {

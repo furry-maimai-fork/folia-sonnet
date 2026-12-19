@@ -1,0 +1,65 @@
+name: iOS Unsigned IPA
+
+# 手动出未签名的 iOS 包：用 macOS runner 验证 Swift / Xcode 工程并上传 .ipa。
+# 签名不在 CI 里做（需要 Apple 证书与描述文件），下载后用 Xcode / AltStore / Sideloadly 签名安装。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-unsigned-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-ios-unsigned:
+    name: Build unsigned IPA (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2026-12 GitHub-hosted macOS 容量紧张：同时排几个可用池，哪个先起就用哪个。
+        runner: [macos-15, macos-26-intel, macos-26, xcode-27]
+    timeout-minutes: 60
+    env:
+      # 与 android-release.yml 一致：Vite 构建在默认堆上限下偶发 OOM。
+      NODE_OPTIONS: --max-old-space-size=6144
+
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Select Xcode 26 or newer
+        run: |
+          set -euo pipefail
+          current="$(xcodebuild -version | awk 'NR==1 {print $2}')"
+          major="${current%%.*}"
+          if [ "$major" -lt 26 ]; then
+            candidate="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)"
+            if [ -n "$candidate" ]; then
+              sudo xcode-select -s "$candidate/Contents/Developer"
+            fi
+          fi
+          xcodebuild -version
+
+      - name: Build unsigned IPA
+        run: npm run build:ios:unsigned
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folia-iOS-unsigned-${{ github.run_number }}-${{ matrix.runner }}
+          path: build/ios/*.ipa
+          if-no-files-found: error
+          retention-days: 14

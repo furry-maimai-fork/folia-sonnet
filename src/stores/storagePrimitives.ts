@@ -47,6 +47,26 @@ export const setStoredString = (key: string, value: string) => {
     storageOrNull()?.setItem(key, value);
 };
 
+export const listStoredKeysStartingWith = (prefixes: readonly string[]): string[] => {
+    const storage = storageOrNull();
+    if (!storage) return [];
+    const keys: string[] = [];
+    for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index);
+        if (key !== null && prefixes.some(prefix => key.startsWith(prefix))) keys.push(key);
+    }
+    return keys;
+};
+
+/** The stored string, or null where there is none (or the storage cannot be read). */
+export const readStoredString = (key: string): string | null => {
+    try {
+        return storageOrNull()?.getItem(key) ?? null;
+    } catch {
+        return null;
+    }
+};
+
 export const getStoredString = (key: string, fallback: string) => {
     const storage = storageOrNull();
     if (!storage) {

@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Theme } from '@/types';
-import { colorWithAlpha } from '@/utils/visualizer/colorMix';
+import { colorWithAlpha } from '@/utils/colorMix';
 import type { FoliumLabel, FoliumMount, FoliumSetting, FoliumSettingAccess, FoliumSettingsPanelContext } from '../folium/contract';
 import { toFoliumTheme } from '../folium/dto';
 import { isFoliumSecretParam, resolveFoliumLabel } from './params';
@@ -10,7 +10,6 @@ import { FoliumSecretField, useFoliumSecretsState } from './FoliumSecretField';
 import { FoliumMountHost, foliumEntryAttributes, type FoliumEntryKind } from '../runtime/FoliumMountHost';
 import type { FoliumHostContext } from '../folium/helpers';
 import { useFoliumListeners, useFoliumNotifyOnChange } from '../runtime/listeners';
-import { Button } from '../../components/ui';
 
 // src/mods/params/FoliumSettingsCard.tsx
 // The themed card for any schema-backed Folium surface (visualizer settings,
@@ -174,13 +173,14 @@ export const FoliumSettingsCard: React.FC<FoliumSettingsCardProps> = ({
             )}
 
             {customPanel || hasPlainFields ? (
-                <Button
+                <button
+                    type="button"
                     onClick={() => access.reset()}
                     className="text-xs underline opacity-50 hover:opacity-80"
                     style={{ color: 'var(--text-secondary)' }}
                 >
                     {t('options.modVisualizerSettingsReset')}
-                </Button>
+                </button>
             ) : null}
         </div>
     );

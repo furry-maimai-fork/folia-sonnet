@@ -1,11 +1,12 @@
-// Android 专用：让内置在 App 里的 Folia Bridge API 模块相信自己正跑在浏览器扩展里，
+// Capacitor 原生壳（Android / iOS）共用：让内置在 App 里的 Folia Bridge API 模块
+// 相信自己正跑在浏览器扩展里，
 // 所有需要特权的动作（Cookie、跨域请求）都转交给原生 Capacitor 插件 FoliaNative。
 //
 // 装好之后，页面侧的 foliaExtensionBridge 发来的 FOLIA_API_REQUEST 会被转给
 // src/nativeBridge/api/folia.js —— 网易云 / QQ / 酷狗的接口代码就在这包里，
 // 因此扫码登录、取曲库这些事不再需要任何外部自建服务器。
 
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 
 const PAGE_SOURCE = 'folia-web-page';
 const BRIDGE_SOURCE = 'folia-extension-bridge';
@@ -136,7 +137,7 @@ const serializeBody = async (body: BodyInit | null | undefined): Promise<{
  * 把 chrome.* 补齐成扩展的样子。
  *
  * 内置的 API 模块是直接从浏览器扩展里搬过来的，它们读写 cookie 走 chrome.cookies、
- * 存登录态走 chrome.storage.local。这里把它们分别接到 Android CookieManager 与 localStorage，
+ * 存登录态走 chrome.storage.local。这里把它们分别接到原生 Cookie 罐与 localStorage，
  * 于是那份代码一行都不用改就能在 App 里跑。
  */
 const installCookieShim = (plugin: NativePlugin) => {
@@ -244,7 +245,7 @@ const installCookieShim = (plugin: NativePlugin) => {
   };
 };
 
-/** 能不能把请求交给原生 OkHttp（安卓且插件已注册）。 */
+/** 能不能把请求交给原生 OkHttp（安卓且插件已注册）。洛雪音源还依赖原生音频回环代理，iOS 没有。 */
 export const hasNativeHttp = (): boolean => isCapacitorAndroid() && getPlugin() != null;
 
 export type NativeHttpOptions = {
@@ -408,7 +409,7 @@ const installMessageBridge = () => {
 
 export const installNativeAndroidBridge = async (): Promise<void> => {
   if (typeof window === 'undefined') return;
-  if (!isCapacitorAndroid()) return;
+    if (!isCapacitorAndroid() && !isCapacitorIOS()) return;
 
   const plugin = getPlugin();
   if (!plugin) {

@@ -739,11 +739,15 @@ export const useSearchNavigationStore = create<SearchNavigationState>((set, get)
                 const results = [...baseResults, ...result.results];
                 const collections = [...(collectionResults || []), ...result.collections];
                 const total = totalOf(result) ?? state.resultTotal;
+                // 平台说还有、这一页却是空的（或游标没往前走）：当作到头了。滚到底会自动接着要，
+                // 不在这里停下，就会对着同一个 offset 一直要下去。
+                const advanced = result.results.length + result.collections.length > 0 && result.nextOffset > offset;
+                const hasMore = result.hasMore && advanced;
                 return {
                     searchResults: results,
                     collectionResults: collections,
                     resultTotal: total,
-                    hasMore: result.hasMore,
+                    hasMore,
                     offset: result.nextOffset,
                     isLoadingMore: false,
                     searchCache: {
@@ -751,7 +755,7 @@ export const useSearchNavigationStore = create<SearchNavigationState>((set, get)
                         [getSearchCacheKey(searchQuery, searchSourceTab, searchKind)]: {
                             results,
                             collections,
-                            hasMore: result.hasMore,
+                            hasMore,
                             offset: result.nextOffset,
                             total,
                             scrollTop: state.scrollTop,

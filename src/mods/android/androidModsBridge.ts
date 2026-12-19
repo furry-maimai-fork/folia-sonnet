@@ -12,6 +12,7 @@
 // （Boolean(window.electron?.mods)）为真 —— 正是需要的区分。
 
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { createAndroidMarketBridge } from './androidMarket';
 import type {
     ModClearCacheResult,
     ModExportProgress,
@@ -54,6 +55,16 @@ const FoliaMods = registerPlugin<FoliaModsPluginShape>('FoliaMods');
 
 /** 没有原生 ffmpeg 时的空状态，与 ipc.ts 的 EMPTY_PAYLOAD.ffmpeg 同形。 */
 const EMPTY_FFMPEG: ModFfmpegStatus = { available: false, path: null, version: null, candidates: [] };
+
+/** The Android host predates Folium 2.1 fields. Everything it loads from the user mods folder can be removed there. */
+const normalizeAndroidMod = (mod: ModRuntimeInfo): ModRuntimeInfo => ({
+    ...mod,
+    tier: mod.tier ?? 'user',
+    uninstallable: mod.uninstallable ?? true,
+    communityBlocked: mod.communityBlocked ?? false,
+    sources: mod.sources ?? [],
+    sourcesOff: mod.sourcesOff ?? false,
+});
 
 /**
  * 安卓上有没有这个原生插件（真机有，浏览器预览没有）。
@@ -220,11 +231,12 @@ export const createAndroidModsBridge = () => {
     };
 
     return {
+        ...createAndroidMarketBridge(),
         // ---- 清单与生命周期
         listMods: () => guarded<ModsListPayload>(async () => {
             const payload = unwrap<ModsListPayload>(await FoliaMods.listMods());
             return {
-                mods: Array.isArray(payload?.mods) ? payload.mods : [],
+                mods: Array.isArray(payload?.mods) ? payload.mods.map(normalizeAndroidMod) : [],
                 ffmpeg: payload?.ffmpeg ?? { available: false, path: null, version: null, candidates: [] },
                 directories: Array.isArray(payload?.directories) ? payload.directories : [],
                 startSkipped: payload?.startSkipped === true,
@@ -233,7 +245,7 @@ export const createAndroidModsBridge = () => {
 
         reloadMods: () => guarded<{ mods: ModRuntimeInfo[] }>(async () => {
             const response = unwrap<{ mods?: ModRuntimeInfo[] }>(await FoliaMods.reloadMods());
-            return { mods: Array.isArray(response?.mods) ? response.mods : [] };
+            return { mods: Array.isArray(response?.mods) ? response.mods.map(normalizeAndroidMod) : [] };
         }, { mods: [] }),
         /**
          * 模组系统总开关。宿主会据此重算「哪些模组该跑」，关掉时把运行中的全部卸载
@@ -245,7 +257,7 @@ export const createAndroidModsBridge = () => {
             );
             return {
                 ok: response?.ok !== false,
-                mods: Array.isArray(response?.list?.mods) ? response.list.mods : [],
+                mods: Array.isArray(response?.list?.mods) ? response.list.mods.map(normalizeAndroidMod) : [],
             };
         }, { ok: false, mods: [] }),
         setModEnabled: (modId: string, enabled: boolean) => guarded<ModSetEnabledResult>(async () => {
@@ -259,7 +271,7 @@ export const createAndroidModsBridge = () => {
             return {
                 ok: response?.ok !== false,
                 error: response?.error,
-                mods: Array.isArray(response?.list?.mods) ? response.list.mods : [],
+                mods: Array.isArray(response?.list?.mods) ? response.list.mods.map(normalizeAndroidMod) : [],
             };
         }, { ok: false, error: 'node-unavailable', mods: [] }),
 
@@ -312,7 +324,7 @@ export const createAndroidModsBridge = () => {
                 const list = unwrap<ModsListPayload>(await FoliaMods.listMods());
                 return {
                     ok: true,
-                    mods: Array.isArray(list?.mods) ? list.mods : [],
+                    mods: Array.isArray(list?.mods) ? list.mods.map(normalizeAndroidMod) : [],
                 };
             },
             { ok: false, error: 'node-unavailable', mods: [] },

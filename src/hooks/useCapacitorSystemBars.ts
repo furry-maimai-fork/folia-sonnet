@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Style, StatusBar } from '@capacitor/status-bar';
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 
 // 当前文件：标记 Capacitor Android 运行时，并让系统栏图标跟随 Folia 明暗主题。
 
@@ -20,6 +20,16 @@ import { isCapacitorAndroid } from '../platform/runtime';
  */
 export const useCapacitorSystemBars = (isDaylight: boolean): void => {
   useEffect(() => {
+    if (isCapacitorIOS()) {
+      // Make the WKWebView itself cover the status bar and home-indicator areas; content inside still
+      // reads env(safe-area-inset-*) for its controls.
+      document.documentElement.dataset.runtime = 'capacitor-ios';
+      void StatusBar.setOverlaysWebView({ overlay: true }).catch(() => undefined);
+      void StatusBar.setStyle({ style: isDaylight ? Style.Dark : Style.Light }).catch(() => undefined);
+      return () => {
+        delete document.documentElement.dataset.runtime;
+      };
+    }
     if (!isCapacitorAndroid()) return;
 
     document.documentElement.dataset.runtime = 'capacitor-android';

@@ -18,6 +18,13 @@ const config: CapacitorConfig = {
     // 属于混合内容，必须显式放行才能发起该请求（明文白名单见 AndroidManifest 的 network_security_config）。
     allowMixedContent: true,
   },
+  ios: {
+    // Fill the device edge-to-edge under the status bar and home indicator; the web app handles the
+    // safe-area padding itself from env(safe-area-inset-*).
+    contentInset: 'never',
+    backgroundColor: '#09090b',
+    allowsLinkPreview: false,
+  },
   plugins: {
     SplashScreen: {
       launchAutoHide: true,

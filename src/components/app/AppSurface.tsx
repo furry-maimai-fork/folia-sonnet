@@ -24,9 +24,12 @@ import { hasLoopedToStart } from '../../services/playedTrackCache';
 import { currentTime, lyricCurrentTime } from '../../stores/motionSignals';
 import { endLoadingToPlay, usePlaybackStore } from '../../stores/usePlaybackStore';
 import ScratchpadHost from './scratchpad/ScratchpadHost';
+import { SongNotePinHost } from '../song-notes/SongNoteProgress';
+import FoliaPlaylistDialogsHost from '../folia-playlists/FoliaPlaylistDialogsHost';
+import { useFoliaPlaylistsStore } from '../../stores/useFoliaPlaylistsStore';
 import { useAppChromeStore } from '../../stores/useAppChromeStore';
-import { PlayerState } from '../../types';
-import { isLocalPlaybackSong, isNavidromePlaybackSong, isStagePlaybackSong } from '../../utils/appPlaybackGuards';
+import { PlayerState, type SongResult } from '../../types';
+import { getPlaybackSongKey, isLocalPlaybackSong, isNavidromePlaybackSong, isStagePlaybackSong } from '../../utils/appPlaybackGuards';
 import { noteAudioEvent } from '../../utils/mediaDiagnostics';
 import CommandPalette from '../command-palette/CommandPalette';
 import { PlayerBottomBarLayoutContext } from '../floating-player/PlayerBottomBarLayoutContext';
@@ -115,6 +118,16 @@ const AppSurface = ({ model }: { model: AppModel }) => {
         visualizerRendererModel, songThemePair, wallHandoff, wallToolsHost, wallpaperMode
     } = model;
     const isPlayerChromeHidden = useAppChromeStore(state => state.isPlayerChromeHidden);
+    const foliaPlaylists = useFoliaPlaylistsStore(state => state.playlists);
+    const foliaFavoriteKeys = useFoliaPlaylistsStore(state => state.favoriteKeys);
+    React.useEffect(() => {
+        void useFoliaPlaylistsStore.getState().refresh();
+    }, []);
+    const isFoliaSongLiked = React.useCallback((song: SongResult | null) => {
+        if (!song) return false;
+        const localSongId = (song as SongResult & { localRef?: { songId?: string } }).localRef?.songId;
+        return foliaFavoriteKeys.has(localSongId ? `local:${localSongId}` : getPlaybackSongKey(song));
+    }, [foliaFavoriteKeys]);
     // The two automix decks are identical and interchangeable. Every handler below ignores the
     // deck that is not currently active, so a track fading out in the background can never drive
     // the progress bar, the duration, the queue, or the player state.
@@ -668,13 +681,11 @@ const AppSurface = ({ model }: { model: AppModel }) => {
                 question about the current song, and a shortcut has to reach it with the panel shut. */}
             <AddToPlaylistHost
                 isDaylight={isDaylight}
-                localPlaylists={localPlaylists}
-                onAddSongsToLocalPlaylist={addPickedSongsToLocalPlaylist}
-                onCreateLocalPlaylistWithSongs={createLocalPlaylistWithSongs}
                 onAddSongsToOnlinePlaylist={addPickedSongsToOnlinePlaylist}
                 onCreateOnlinePlaylistWithSongs={createOnlinePlaylistWithSongs}
                 onAddSongsToNavidromePlaylist={addPickedSongsToNavidromePlaylist}
                 onCreateNavidromePlaylistWithSongs={createNavidromePlaylistWithSongs}
+                isFoliaSongLiked={isFoliaSongLiked}
             />
 
             {/* 从别的应用「用 Folia 打开」音频：问「是否导入 / 导入到哪个歌单」。
@@ -687,6 +698,14 @@ const AppSurface = ({ model }: { model: AppModel }) => {
                 playback={scratchpadPlayback}
                 queue={scratchpadQueue}
                 isHandleHidden={currentView === 'player' && isPlayerChromeHidden}
+            />
+
+            {/* 胶囊槽位「记下这个时刻」弹出的小框：全局一份，钉在点下的那个按钮上方。 */}
+            <SongNotePinHost />
+            <FoliaPlaylistDialogsHost
+                playlists={foliaPlaylists}
+                localSongs={homeModel.surfaceProps.localSongs}
+                isDaylight={isDaylight}
             />
 
             <CommandPalette

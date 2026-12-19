@@ -1,5 +1,5 @@
 import type { PersonalFmLaunch } from '../../../types/personalFm';
-import type { HomeViewTab, LocalLibraryGroup, LocalSong, SongResult } from '../../../types';
+import type { HomeOnlineViewTab, HomeViewTab, LocalLibraryGroup, LocalSong, SongResult } from '../../../types';
 import type { MediaId, ProviderAccountSummary, ProviderCollection, ProviderUser } from '../../../types/onlineMusic';
 import type { NavidromeConfig, SubsonicAlbum, SubsonicArtist, SubsonicPlaylist, SubsonicSong } from '../../../types/navidrome';
 import type { LibraryCollectionDescriptor, NavidromeGridViewCollectionType } from '../collection/collection.contract';
@@ -10,10 +10,16 @@ import type { LibraryDirectoryNode, LibraryDirectorySelectionType, LibraryHidden
 // 首页卡片的视图模型、首页动作（导入、私人 FM、打开卡片）的控制器与端口。任何一套 suite 的首页都按这些类型
 // 拿数据，不依赖网格。只有类型。
 
-/** 首页一级页签（与应用的 HomeViewTab 同一套）。 */
+/**
+ * 首页的一页（与应用的 HomeViewTab 同一套）。首页是两级页签：一级是组（LibraryHomeGroupKey），二级是组里的页。
+ * 在线组有四页；Folia、本地、Navidrome 各只有一页（本地与 Navidrome 的二级页签是各自的 section，由它们的首页模型给）。
+ * 存下来的、命令面板与页签句柄用的都是「页」的 key，组由页推出（core/home/homeSources 的 homeGroupOfTab）。
+ */
 export type LibraryHomeTabKey = HomeViewTab;
 /** 在线来源的页签。探索（explore）是平台自己的推荐页：没有卡片列表，由 suite 自己画（网格挂 ExploreSurface）。 */
-export type LibraryHomeOnlineTab = 'playlist' | 'radio' | 'albums' | 'explore';
+export type LibraryHomeOnlineTab = HomeOnlineViewTab;
+/** 首页的一级组：Folia（聚合歌单）、当前在线音源、本地、Navidrome。模组的首页页面也在一级，由宿主另外交来（extraTabs）。 */
+export type LibraryHomeGroupKey = 'folia' | 'online' | 'local' | 'navidrome';
 
 /** 待翻译的文案：core 只给 i18n key 与插值，翻译在绑定 / 端口里做（fallback 是翻译为空时的兜底）。 */
 export type LibraryHomeMessage = {
@@ -33,6 +39,25 @@ export type LibraryHomeTab = {
 export type LibraryHomeTabView = {
     key: LibraryHomeTabKey;
     label: string;
+    disabledReason?: string;
+};
+
+/**
+ * 一个一级组（已翻译）。`tabs` 是组里的页，顺序同页签条；在线组的页就是它的二级页签，其余各组只有一页。
+ * 在线组的名字是当前在线音源的名字（清单里的列表名），一个音源都没启用时是一个通用的词。
+ */
+export type LibraryHomeGroupView = {
+    key: LibraryHomeGroupKey;
+    label: string;
+    /** 当前页在这个组里。 */
+    active: boolean;
+    tabs: LibraryHomeTabView[];
+    /**
+     * 点这个组去哪一页：组里记住的那一页（在线组是上次停的那一页）可用就是它，否则第一个可用的页。
+     * 一页都不可用时：在线组仍给第一页（组不禁用——那一页自己说明为什么不可用），其余为 null。
+     */
+    target: LibraryHomeTabKey | null;
+    /** 组整个不可用的原因（target 为 null 时）。 */
     disabledReason?: string;
 };
 
@@ -57,14 +82,6 @@ export type LibraryHomeOnlineSource = {
     canUseExplore: boolean;
     /** provider 支持私人 FM 模式（FM 卡的描述显示当前模式）。 */
     hasPersonalFmModes: boolean;
-    /**
-     * 「全部」视图：收藏专辑与电台从这几家读（各家已登录、并且这一项它真的支持）。
-     * 没有时（普通单平台视图）两份数据都只以当前 provider 为归属。
-     */
-    feedOwners?: {
-        albums?: readonly LibraryHomeFeedOwner[];
-        radio?: readonly LibraryHomeFeedOwner[];
-    };
 };
 
 /** 本地曲库能不能用（浏览器要安全上下文与文件系统 API）。 */
@@ -82,10 +99,9 @@ export type LibraryHomeFeedOwner = {
 export type LibraryHomeFeedStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 export type LibraryHomeFeedSnapshot<TData> = {
-    /** 这组数据从哪些「平台 + 账户」读来的（单平台视图是一个，「全部」是各家已登录的）。 */
-    owners: readonly LibraryHomeFeedOwner[];
+    owner: LibraryHomeFeedOwner | null;
     status: LibraryHomeFeedStatus;
-    /** 这组归属下至少成功读到过一次（ensure 据此决定要不要读）。 */
+    /** 这个归属下至少成功读到过一次（ensure 据此决定要不要读）。 */
     loaded: boolean;
     data: TData;
 };
@@ -97,11 +113,8 @@ export type LibraryHomeFeedSnapshot<TData> = {
 export interface LibraryHomeFeedResource<TData> {
     getSnapshot(): LibraryHomeFeedSnapshot<TData>;
     subscribe(listener: () => void): () => void;
-    /**
-     * 换归属（空数组：没有账户或 provider 不支持）：清空数据、作废进行中的读取。同一组归属重复设置不起作用。
-     * 「全部」视图传多家，那时收藏专辑与电台是各家读到的合并结果（见 onlineHomeFeeds）。
-     */
-    setOwners(owners: readonly LibraryHomeFeedOwner[]): void;
+    /** 换归属（null：没有账户或 provider 不支持）：清空数据、作废进行中的读取。同一归属重复设置不起作用。 */
+    setOwner(owner: LibraryHomeFeedOwner | null): void;
     /** 这个归属下还没读到过就读一次；正在读或已读到时什么都不做。 */
     ensure(): Promise<void>;
     /** 不管读没读过都重新读（旧数据保留到新数据到达）；没有归属时什么都不做。 */
@@ -160,12 +173,6 @@ export type LibraryHomeCard = {
     albumDuration?: number;
     /** Navidrome 自建歌单可编辑。 */
     editable?: boolean;
-    /**
-     * 这张卡来自哪家平台（只有「全部」视图里填）：合了各家歌单之后，「哪家来的」不再是整个列表的属性，
-     * 而是每张卡自己的 —— 封面右下角的来源图标靠它，打开歌单也必须用**它自己**的 providerId 去取曲目
-     * （用当前平台去取别家的歌单只会取空或取错）。单平台视图里不填：那时来源就是当前平台，不必每卡都带。
-     */
-    sourceProviderId?: string;
 };
 
 /** 本地扫描进度（导入 / 重扫时曲库服务广播）。 */
@@ -181,8 +188,6 @@ export type LibraryHomeActionsSnapshot = {
     importingFolder: boolean;
     refreshingFolders: boolean;
     importingPlaylist: boolean;
-    /** 扫描设备音乐库（仅安卓原生）。 */
-    scanningDevice?: boolean;
     scan: LibraryHomeScanProgress | null;
 };
 
@@ -191,19 +196,6 @@ export type LibraryHomeActionResult =
     | { ok: true }
     | { ok: false; reason: 'busy' | 'unsupported' | 'failed' };
 
-/**
- * 本地歌曲改名的结果（端口把曲库服务的结果压成这几个字段）。
- * renamedFile 为 false 不一定是失败：安卓改不了磁盘文件名，那边只改曲库里显示的名字。
- */
-export type LibraryHomeRenameResult = {
-    ok: boolean;
-    /** 磁盘上的文件名真的改了。 */
-    renamedFile: boolean;
-    /** 改名之后的显示名；失败时是原来的。 */
-    title: string;
-    reason?: 'invalid' | 'not-found' | 'conflict' | 'no-handle' | 'unsupported' | 'error';
-};
-
 /** 歌单文件导入的结果（端口把曲库服务的结果压成这几个数）。 */
 export type LibraryHomePlaylistImportResult = {
     /** 建出来的歌单名；一首都没匹配上时为 null（不建歌单）。 */
@@ -211,6 +203,8 @@ export type LibraryHomePlaylistImportResult = {
     matchedCount: number;
     /** 没匹配上或匹配到多首的路径数。 */
     skippedCount: number;
+    /** 宿主已经自己把结果告诉用户了（它的导入对话框里有预览和提示）：这边不再发提示。playlistName 为 null 是取消或没写成。 */
+    reported?: boolean;
 };
 
 /** 端口发出的提示：alert 是阻塞式提示框（原先的 window.alert），status 是应用内状态消息。 */
@@ -229,22 +223,10 @@ export interface LibraryHomePort {
     localAvailability(): LibraryHomeLocalAvailability;
     /** 选一个文件夹导入；返回新导入的歌曲数。 */
     importFolder(): Promise<number>;
-    /** 扫描设备音乐库（MediaStore）。只有安卓原生提供；返回新导入的歌曲数。 */
-    scanDeviceMusic?(): Promise<number>;
     /** 重扫全部导入根；返回新导入的歌曲数。 */
     resyncAllFolders(): Promise<number>;
-    /** 用宿主此刻的曲库匹配 m3u 文件里的路径并建歌单。 */
+    /** 读一个歌单文件（Folia 的 JSON 或 M3U）并建歌单；本地歌用宿主此刻的曲库去认。 */
     importPlaylistFile(file: File): Promise<LibraryHomePlaylistImportResult>;
-    /**
-     * 从本地曲库删掉这几首歌（按曲库的 songId）。与集合里的「从歌单挪走」不同：这是真删
-     * —— 库记录、缓存封面，安卓上还有导入时复制的那份音频。
-     */
-    deleteLocalSongs(songIds: readonly string[]): Promise<void>;
-    /**
-     * 给本地歌曲改名。
-     * 桌面会把磁盘上的文件名真改掉（同名歌词一起改）；安卓没有写权限，只改曲库里显示的名字。
-     */
-    renameLocalSong(songId: string, name: string): Promise<LibraryHomeRenameResult>;
     /** 重新读取本地曲库。 */
     refreshLocalSongs(): Promise<void> | void;
     /** 订阅扫描进度；返回退订函数。 */
@@ -266,14 +248,8 @@ export interface LibraryHomeActionsController {
     /** 第一个订阅者到来时开始听扫描进度，最后一个离开时停。 */
     subscribe(listener: () => void): () => void;
     importFolder(): Promise<LibraryHomeActionResult>;
-    /** 扫描设备音乐库（仅安卓原生；端口没有这个方法时返回 unsupported）。 */
-    scanDeviceMusic(): Promise<LibraryHomeActionResult>;
     refreshFolders(): Promise<LibraryHomeActionResult>;
     importPlaylistFile(file: File): Promise<LibraryHomeActionResult>;
-    /** 从本地曲库删歌（管理对话框用）；删完刷新曲库并提示删了几首。 */
-    deleteLocalSongs(songIds: readonly string[]): Promise<LibraryHomeActionResult>;
-    /** 给本地歌曲改名（管理对话框用）；改完刷新曲库并提示改成什么。 */
-    renameLocalSong(songId: string, name: string): Promise<LibraryHomeActionResult>;
     /** 取私人 FM 并从第一首开始播放（取不到歌时什么都不做）。 */
     playPersonalFm(): Promise<LibraryHomeActionResult>;
     /** 打开在线卡片：私人 FM 直接播放，其余交给宿主打开集合。 */
@@ -372,12 +348,15 @@ export interface LibraryHomeListHandle {
 
 export type LibraryHomeTabsState = {
     active: LibraryHomeTabKey;
+    /** 全部的页（各组的页按页签条的顺序排成一排）。 */
     tabs: LibraryHomeTabView[];
+    /** 一级组（两级页签的首页给；列表形态、只按来源分组的 TUI 不给）。 */
+    groups?: LibraryHomeGroupView[];
 };
 
 export interface LibraryHomeTabsHandle {
     getState(): LibraryHomeTabsState;
-    /** 切页签（不存在或不可用时返回 false）。 */
+    /** 切到这一页（它所在的组随之成为当前组；不存在或不可用时返回 false）。 */
     setTab(tab: LibraryHomeTabKey): boolean;
     /**
      * 首页自己的 F6 / Shift+F6 页签循环（bravais），含宿主的扩展页签：从当前项（开着的扩展页签，没有就是原生的当前页签）

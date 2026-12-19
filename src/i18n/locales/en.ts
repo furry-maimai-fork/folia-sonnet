@@ -239,7 +239,12 @@ export default {
                 "v3": "Winding down",
                 "v4": "Quiet hours"
             }
-        }
+        },
+        "saveAllToPlaylist": "Save the whole scratchpad as a playlist…",
+        "tipOpenKey": "Click card",
+        "tipOpen": "see its comments",
+        "tipTagKey": "Group header",
+        "tipTag": "edit the tag"
     },
     "libraryBravais": {
         "suiteName": "Bravais wall",
@@ -293,7 +298,8 @@ export default {
             "album": "Album",
             "artist": "Artist",
             "folder": "Folder",
-            "feed": "Radio"
+            "feed": "Radio",
+            "tag": "Tag"
         }
     },
     "wallTools": {
@@ -376,7 +382,8 @@ export default {
             "navidrome-random": "Random",
             "navidrome-favorites": "Starred"
         },
-        "pageTools": "Page tools"
+        "pageTools": "Page tools",
+        "finiteWall": "Finite wall"
     },
     "libraryRhine": {
         "rendererRhine": "Rhine Lab",
@@ -489,7 +496,16 @@ export default {
         "noPlaylists": "No playlists you can add to",
         "actionFailed": "That didn't work",
         "actionStale": "That item has moved; try again",
-        "actionUnsupported": "This collection does not support that"
+        "actionUnsupported": "This collection does not support that",
+        "deleteMode": "Remove songs",
+        "deleteModeTitle": "Removing songs",
+        "deleteModeHint": "Press × to take a song out of this playlist; files and library stay",
+        "deleteModeCount": "{{count}} taken out · saved when you leave this mode",
+        "deleteModeUndo": "Undo",
+        "deleteModeRedo": "Redo",
+        "deleteModeDone": "Done",
+        "deleteModeRemoveItem": "Remove “{{title}}” from playlist",
+        "deleteModeSaved": "Removed {{count}} from the playlist"
     },
     "libraryBravaisAccount": {
         "notSignedIn": "Not signed in",
@@ -643,7 +659,15 @@ export default {
         "themeSourceCover": "Theme generation now uses cover colors",
         "aiThemeUpdatedCustomPreferred": "AI theme updated, custom theme is still preferred",
         "aiThemeGeneratedCustomPreferred": "AI theme generated, but custom theme is still preferred",
-        "metaphorReset": "Metaphor tuning reset"
+        "metaphorReset": "Metaphor tuning reset",
+        "progressBarChorusMarkerOn": "Progress bar now marks the chorus",
+        "progressBarChorusMarkerOff": "Progress bar chorus marker turned off",
+        "themeModOverride": "The mod \"{{mod}}\" put its own theme over the song's theme",
+        "lyricFallbackOn": "Anonymous lyric fallback on",
+        "lyricFallbackOff": "Anonymous lyric fallback off",
+        "visualizerSwitchedTitle": "Lyrics",
+        "tuneReset": "Tune tuning reset",
+        "themeTitle": "Theme"
     },
     "status": {
         "playerChromeAlwaysHidden": "UI will remain hidden",
@@ -773,7 +797,11 @@ export default {
         "connecting": "Connecting",
         "disconnected": "Disconnected",
         "randomVisualizerModePerSongOn": "Random lyric animation for every song enabled",
-        "randomVisualizerModePerSongOff": "Random lyric animation for every song disabled"
+        "randomVisualizerModePerSongOff": "Random lyric animation for every song disabled",
+        "accountLimited": "Account limited",
+        "songSourceMissingTag": "Source not enabled",
+        "songSourceNotEnabled": "This song's source is not enabled. It plays again once the source is enabled.",
+        "matchingLyrics": "Matching lyrics..."
     },
     "commandPalette": {
         "placeholder": "Type a command or search...",
@@ -2331,11 +2359,196 @@ export default {
             "settings-toggle-shuffle-round-no-repeat": {
                 "title": "Shuffle in rounds",
                 "description": "Toggle keeping songs heard this round after the rest when shuffling, and reshuffling a finished round under list loop"
+            },
+            "stem-mixer-toggle": {
+                "title": "Stem mixer",
+                "description": "Turn the live four-stem mixer on or off"
+            },
+            "stem-mixer-karaoke": {
+                "title": "Stem mixer: karaoke",
+                "description": "Take the vocals out of the playing song"
+            },
+            "stem-mixer-vocals": {
+                "title": "Stem mixer: vocals only",
+                "description": "Keep only the vocals of the playing song"
+            },
+            "stem-mixer-reset": {
+                "title": "Stem mixer: as recorded",
+                "description": "Put all four stems back to 1.0×"
+            },
+            "settings-sources": {
+                "title": "Sources settings",
+                "description": "Open the online sources: enable each, use it only for matching, or disable it"
+            },
+            "settings-alpha-video-export": {
+                "title": "Transparent video export",
+                "description": "Choose the ffmpeg the transparent video export uses and see which formats it can write"
+            },
+            "settings-ui-zoom": {
+                "title": "Interface zoom settings",
+                "description": "Jump to the zoom of the whole main window"
+            },
+            "ui-zoom-toggle": {
+                "title": "Interface zoom",
+                "description": "Turn zooming the whole main window to the chosen size on or off"
+            },
+            "ui-zoom-in": {
+                "title": "Zoom interface in",
+                "description": "Make the whole main window one step larger"
+            },
+            "ui-zoom-out": {
+                "title": "Zoom interface out",
+                "description": "Make the whole main window one step smaller"
+            },
+            "desktop-toggle-community-mods": {
+                "title": "Community mods",
+                "description": "Toggle installing and running mods other than official source mods"
+            },
+            "home-folia": {
+                "title": "Open Folia playlists",
+                "description": "Open the Folia home tab"
+            },
+            "grid-reorder-playlist": {
+                "title": "Reorder playlist songs",
+                "description": "Edit the order of songs in this Folia playlist"
+            },
+            "grid-save-to-folia": {
+                "title": "Save as a Folia playlist",
+                "description": "Save this platform playlist or album as a Folia playlist, optionally played through another source"
+            },
+            "grid-refresh-from-origin": {
+                "title": "Update from the original playlist",
+                "description": "Read the original playlist again and add its new songs to this Folia playlist"
+            },
+            "library-wall-home-finite-toggle": {
+                "title": "Finite home wall",
+                "description": "Lay the home wall out once without repeating, so dragging stops at its edges"
+            },
+            "library-wall-collection-tilt-toggle": {
+                "title": "Collection tilt",
+                "description": "Tilt or straighten the wall on playlist, album and artist pages"
+            },
+            "mods-market": {
+                "title": "Open the mod market",
+                "description": "Browse, install and update mods"
+            },
+            "mods-check-updates": {
+                "title": "Check for mod updates",
+                "description": "Read the mod market again and list the mods that have updates"
+            },
+            "song-notes-mark-moment": {
+                "title": "Mark this moment",
+                "description": "Leave a timeline mark on the current song at this position"
+            },
+            "song-notes-write": {
+                "title": "Write a comment",
+                "description": "Open the Moments page of the scratchpad for the current song"
+            },
+            "settings-toggle-progress-chorus-marker": {
+                "title": "Chorus marker on progress bar",
+                "description": "Toggle the thin tick on the progress bar where the chorus starts, shown when the lyric source gives the chorus position"
+            },
+            "settings-all-settings": {
+                "title": "All settings",
+                "description": "Save every portable setting as one file, or take one"
+            },
+            "settings-local-library": {
+                "title": "Local library settings",
+                "description": "Open the local library settings: online fill, local lyrics priority, folder watch and ignore rules"
+            },
+            "settings-local-library-ignore": {
+                "title": "Local folder ignore rules",
+                "description": "View and edit the .foliaignore files of imported folders, and take ignored subfolders back in"
+            },
+            "local-library-auto-match-lyrics-toggle": {
+                "title": "Fill local song lyrics online",
+                "description": "Turn on or off looking for lyrics online when a local song has none"
+            },
+            "local-library-auto-match-title-toggle": {
+                "title": "Fill local song titles online",
+                "description": "Turn on or off filling in a title the file lacks from an online match"
+            },
+            "local-library-auto-match-artists-toggle": {
+                "title": "Fill local song artists online",
+                "description": "Turn on or off filling in artists the file lacks from an online match"
+            },
+            "local-library-auto-match-album-toggle": {
+                "title": "Fill local song albums online",
+                "description": "Turn on or off filling in an album the file lacks from an online match"
+            },
+            "local-library-auto-match-cover-toggle": {
+                "title": "Fill local song covers online",
+                "description": "Turn on or off using an online cover for local songs with no cover of their own"
+            },
+            "local-library-fill-missing": {
+                "title": "Match all missing local metadata",
+                "description": "Queue every local song that lacks a title, artist, album or cover whose switch is on"
+            },
+            "local-library-restore-all": {
+                "title": "Restore all local songs to file metadata",
+                "description": "Open the confirmation to put back what automatic matching changed in titles, artists, albums and covers"
+            },
+            "settings-visualizer-background": {
+                "title": "Background settings",
+                "description": "Open the background page: the background type and its effect settings"
+            },
+            "lyric-fallback-toggle": {
+                "title": "Anonymous lyric fallback",
+                "description": "Turn on or off fetching lyrics, song details and choruses anonymously when a platform is not installed or not ready"
+            },
+            "playback-edit-local-song-info": {
+                "title": "Match metadata for current song",
+                "description": "Open the metadata match window of the current local song to change its title, artists, album or cover"
+            },
+            "playback-restore-file-metadata": {
+                "title": "Restore current song to file metadata",
+                "description": "Put back the title, artists, album and cover from the file where automatic matching changed them; manual edits stay"
+            },
+            "playback-match-lyrics": {
+                "title": "Match lyrics for current song",
+                "description": "Open the lyric match window of the current song to search each lyric source and save the one you pick"
+            },
+            "visualizer-tune": {
+                "title": "Visualizer: Tune",
+                "description": "Switch to Tune: pixel lyrics drifting over ASCII scenes, with a little character listening along"
+            },
+            "background-nomand-dithering": {
+                "title": "Nomand: Dithering",
+                "description": "Draw the Nomand picture as an ordered dither in theme colors"
+            },
+            "background-nomand-fluted-glass": {
+                "title": "Nomand: Fluted Glass",
+                "description": "Show the Nomand picture through ribbed glass"
+            },
+            "background-nomand-paper-texture": {
+                "title": "Nomand: Paper Texture",
+                "description": "Print the Nomand picture on textured paper"
+            },
+            "background-nomand-halftone-dots": {
+                "title": "Nomand: Halftone Dots",
+                "description": "Print the Nomand picture as halftone dots"
+            },
+            "background-nomand-lens-distortion": {
+                "title": "Nomand: Lens Distortion",
+                "description": "Bend the Nomand picture through a lens with color dispersion"
+            },
+            "background-nomand-ascii": {
+                "title": "Nomand: ASCII",
+                "description": "Draw the Nomand picture as swaying ASCII glyphs"
             }
         },
         "pickerKeepOpen": "Keep open after choosing",
         "pickerKeepOpenHint": "Keep the command palette open after choosing a visualizer, to try several in a row",
-        "searchHistoryRow": "Recent search · {{source}}"
+        "searchHistoryRow": "Recent search · {{source}}",
+        "searchProviderTitle": "Search {{provider}} songs",
+        "searchProviderDescription": "Search songs on {{provider}}",
+        "sourceEnableTitle": "Enable {{source}}",
+        "sourceEnableDescription": "Turn {{source}} on: it shows in the switcher, sign-in and search again",
+        "sourceMatchingTitle": "Use {{source}} only for matching",
+        "sourceMatchingDescription": "Keep {{source}} for lyric and song info matching only, out of the switcher and search",
+        "sourceDisableTitle": "Disable {{source}}",
+        "sourceDisableDescription": "Turn {{source}} off: nothing of it runs; its data and its songs in your lists stay",
+        "sourceSwitched": "{{source}}: {{state}}"
     },
     "ui": {
         "visualizerRandom": "Random",
@@ -2726,7 +2939,45 @@ export default {
         "consoleSpectrum": "Live spectrum",
         "consoleSpectrumNative": "native output",
         "consoleSpectrumWeb": "available with native playback",
-        "visualizerMetaphor": "Metaphor"
+        "visualizerMetaphor": "Metaphor",
+        "syncing": "Syncing…",
+        "reset": "Reset",
+        "themeModOverride": "Theme from the mod \"{{mod}}\"",
+        "themeModOverrideRelease": "Back to the song's theme",
+        "stemMixer": {
+            "title": "Stem mixer",
+            "hint": "Set drums, bass, other and vocals on their own",
+            "toggle": "Stem mixer",
+            "stem": {
+                "drums": "Drums",
+                "bass": "Bass",
+                "other": "Other",
+                "vocals": "Vocals"
+            },
+            "preset": {
+                "reset": "As recorded",
+                "karaoke": "Karaoke",
+                "vocals": "Vocals only"
+            },
+            "status": {
+                "off": "When on, the playing song is separated live on the GPU; what is not separated yet plays as recorded.",
+                "waiting": "Waiting for playback",
+                "separating": "Separating",
+                "ready": "Stems in effect",
+                "failed": "This song cannot be separated; playing it as recorded",
+                "notFollowing": "The playing source does not match the separated one; playing it as recorded",
+                "tooLong": "Longer than 20 minutes; not separated"
+            },
+            "block": {
+                "automix": "Not available while smart transitions are on: both take over the same playback.",
+                "automixAction": "Turn off smart transitions",
+                "hifi": "Not available on HiFi playback: the sound does not pass through here.",
+                "external": "Not available while an external player plays: the sound does not pass through here.",
+                "noGpu": "Not available on this device: it needs WebGPU and the bundled stem model.",
+                "tooSlow": "Separation is too slow on this GPU; turned off for this session."
+            }
+        },
+        "visualizerTune": "Tune"
     },
     "panel": {
         "cover": "Cover",
@@ -2735,7 +2986,10 @@ export default {
         "playlist": "Playlist",
         "videoQuality": "Quality",
         "account": "Quality",
-        "aiDirector": "AI director"
+        "aiDirector": "AI director",
+        "localSongEditTitle": "Edit song info (title)",
+        "localSongEditArtists": "Edit song info (artists)",
+        "localSongEditAlbum": "Edit song info (album)"
     },
     "settingsErrorBoundary": {
         "title": "The settings window hit an error (caught; the app itself is fine)",
@@ -3027,12 +3281,185 @@ export default {
             "storage-usage-failed": "Could not measure how much space this mod uses",
             "cache-clear-failed": "Could not clear the cache",
             "cache-clear-partial": "Part of the cache could not be cleared because the mod is using those files. Disable the mod and try again.",
-            "export-mod-style-not-started": "The mod that provides this lyric style did not start, so nothing was exported"
+            "export-mod-style-not-started": "The mod that provides this lyric style did not start, so nothing was exported",
+            "community-off": "This is a community mod. Turn on Settings → Mods → Community mods to enable it.",
+            "install-community-off": "This package is not an officially signed source mod. To install community mods, turn on Settings → Mods → Community mods first.",
+            "community-unavailable": "Could not switch community mods",
+            "host-range-expired": "This mod says it supports Folia {{range}} only, and this version is outside that range. You can try loading it from its detail",
+            "no-expired-range": "No mod with an expired version range to let through",
+            "range-override-failed": "Could not let it through: {{value}}",
+            "uninstall-not-user-mod": "Only mods in the user mods folder can be uninstalled here",
+            "uninstall-trash-failed": "Could not move the mod's folder to the trash. The mod is stopped; you can delete it from the mods folder",
+            "uninstall-failed": "Uninstall failed: {{value}}",
+            "market-mod-not-found": "This mod is not in the mod market",
+            "market-checksum-mismatch": "The downloaded package does not match its checksum and was discarded",
+            "market-digest-mismatch": "The package's contents differ from what the market lists; refused",
+            "market-id-mismatch": "The package holds a different mod than the market lists; refused",
+            "market-version-mismatch": "The package holds another version than the market lists; refused",
+            "market-signature": "The package's signature does not match the market's channel ({{value}}); refused",
+            "market-signature-invalid": "The package's signature does not verify ({{value}}); refused",
+            "market-http": "The mod market answered with an error (HTTP {{value}})",
+            "market-offline": "Cannot reach the mod market",
+            "market-timeout": "The mod market took too long to answer",
+            "market-too-large": "The package is over the size limit",
+            "market-catalog-format": "The mod market's catalog is in a format this app does not read",
+            "market-readme-url": "This description is not on the mod market",
+            "export-codec-unavailable": "The ffmpeg in use cannot write this transparent format",
+            "export-unavailable": "Export is not available right now",
+            "export-ffmpeg-failed": "ffmpeg failed to encode the video",
+            "export-page-not-ready": "The render window did not get ready",
+            "market-release-unreachable": "Could not download the author’s release from GitHub or the public proxies ({{value}})",
+            "market-release-reserved": "This is a built-in source’s id; it cannot be installed from an outside release",
+            "market-release-replaces-signed": "The installed copy is signed by Folium and is not replaced by an outside release; uninstall it first to use the author’s build"
         },
         "warnings": {
             "export-alpha-unavailable": "This platform did not preserve the alpha channel; the video has an opaque background. Use a text-only mode with Theme background, or run the export on Windows.",
             "export-alpha-not-guaranteed": "Alpha channel may not be preserved on this platform; verify the exported file or use Windows for a guaranteed transparent background."
-        }
+        },
+        "openWindow": "Open",
+        "windowTitle": "Mods",
+        "marketRowDesc": "Installed mods and the mod market: install, update and uninstall",
+        "updatesTag": "Updates: {{count}}",
+        "view": {
+            "searchPlaceholder": "Search mods; filter with @installed, @updates…",
+            "clearSearch": "Clear search",
+            "filterMenu": "Filter",
+            "sortMenu": "Sort",
+            "more": "More actions",
+            "filter": {
+                "installed": "Installed",
+                "updates": "Updates",
+                "enabled": "Enabled",
+                "disabled": "Disabled",
+                "builtin": "Built in",
+                "source": "Sources",
+                "beta": "Beta",
+                "awesome": "Awesome-Folia",
+                "expired": "Expired version range"
+            },
+            "sort": {
+                "updated": "Recently updated",
+                "name": "Name"
+            },
+            "section": {
+                "updates": "Updates",
+                "expired": "Expired version range",
+                "installed": "Installed",
+                "awesome": "Awesome-Folia · Elsewhere"
+            },
+            "categoryOther": "Other",
+            "noResults": "No mods match",
+            "refreshMarket": "Refresh the mod market",
+            "updateAll": "Update all",
+            "reloadMods": "Reload mods",
+            "autoCheck": "Check for mod updates automatically",
+            "openSite": "Open the mod market in the browser",
+            "marketLoading": "Reading the mod market…",
+            "marketUnavailable": "The mod market cannot be reached right now. Click to try again. Installed mods are not affected.",
+            "marketStale": "The mod market cannot be reached right now; showing the catalog read last.",
+            "install": "Install",
+            "update": "Update",
+            "updateTo": "Update to v{{version}}",
+            "uninstall": "Uninstall",
+            "enable": "Enable",
+            "disable": "Disable",
+            "tryLoad": "Try loading anyway",
+            "tryLoadAll": "Try loading all",
+            "revokeForced": "Stop forced loading",
+            "needsFolia": "Needs a newer Folia",
+            "enableCommunity": "Turn on community mods to install",
+            "communityShort": "Community",
+            "openRepository": "Open repository",
+            "installed": "Installed “{{name}}”",
+            "updated": "Updated “{{name}}”",
+            "uninstalled": "Uninstalled {{id}}; its folder is in the trash",
+            "phase": {
+                "download": "Downloading…",
+                "verify": "Checking…",
+                "install": "Installing…",
+                "done": "Done",
+                "error": "Failed"
+            },
+            "back": "Back to the list",
+            "repository": "Source",
+            "reportIssue": "Report a problem",
+            "reportToAuthor": "Report to the author",
+            "marketPage": "Market page",
+            "homepage": "Homepage",
+            "feedbackHint": "Report problems with a mod to its author, not to Folia's repository.",
+            "noFeedback": "This mod lists nowhere to report problems.",
+            "markExternal": "External",
+            "markForced": "Forced",
+            "markExpired": "Range expired",
+            "betaNote": "Beta mods have only passed a security review; they may be incomplete or not work at all.",
+            "expiredNote": "This mod says it supports Folia {{range}} only. This version is outside that range, so it was not loaded. You can try loading it anyway; report any problems to its author.",
+            "expiredInstallNote": "This mod says it supports Folia {{range}} only, which has run out. You can still install it and then try loading it.",
+            "needsFoliaNote": "This mod needs Folia {{range}}. Update Folia first.",
+            "rangeOverriddenDetail": "It says it supports Folia {{range}} only; you let it load anyway. You can stop that under More actions.",
+            "tabReadme": "Details",
+            "tabSettings": "Settings",
+            "tabPermissions": "Permissions",
+            "tabRuntime": "Status",
+            "tabVersion": "Version",
+            "loading": "Loading…",
+            "noReadme": "This mod comes without a description.",
+            "permissionsHeading": "Permissions",
+            "noPermissions": "Asks for no permissions.",
+            "hasMain": "Has a background (Node.js) part, which runs with the app's full permissions.",
+            "embedHeading": "Sites it may embed",
+            "experimentalHeading": "Experimental interfaces it opts into",
+            "experimentalHint": "Experimental interfaces may change, so such mods break more easily when Folia updates.",
+            "compatHeading": "Compatibility",
+            "foliaRange": "Folia versions it supports: {{range}}",
+            "foliaAny": "Names no Folia version.",
+            "foliumVersion": "Uses the Folium {{version}} interface",
+            "installedVersion": "Installed",
+            "marketVersion": "In the market",
+            "where": "Installed in",
+            "channel": "Channel",
+            "originOfficial": "Official",
+            "originCommunity": "Community",
+            "signedAt": "Signed",
+            "updatedAt": "Updated",
+            "key": "Signing key",
+            "digest": "Signed digest",
+            "sha256": "Package SHA-256",
+            "copy": "Copy",
+            "tierBuiltin": "Built into the app",
+            "tierOverride": "Overrides a built-in mod",
+            "tierUser": "User mods folder",
+            "tierRepo": "Development folder",
+            "tierResources": "App resources",
+            "permissions": {
+                "filesystem_data": "Keep files in its own data folder",
+                "playback_read": "Read the playing song and position",
+                "playback_control": "Control playback (play, pause, skip, volume…)",
+                "playback_queue": "Replace the whole queue",
+                "equalizer_control": "Change your sound settings",
+                "visualizer_renderQuality": "Change the lyric canvas render quality",
+                "visualizer_mode": "Switch the lyric style",
+                "visualizer_tuning": "Change the built-in lyric styles' options",
+                "visualizer_beatEffects": "Switch and tune beat effects",
+                "visualizer_background": "Switch the player background",
+                "visualizer_animationIntensity": "Change the animation intensity",
+                "theme_write": "Lay its own theme over the song's",
+                "render_export": "Export videos",
+                "net_fetch": "Use the network",
+                "net_embed": "Embed web pages",
+                "stageLayers": "Draw layers over the player",
+                "platform_netease_read": "Read data with your NetEase account",
+                "platform_netease_write": "Change things with your NetEase account"
+            },
+            "releaseNote": "From the author’s GitHub Release ({{tag}}, {{size}}). The file is not reviewed or signed by Folium; you will be asked again before it runs, and problems go to the author.",
+            "releaseManual": "Download it from GitHub by hand, then drop the zip on the mods list"
+        },
+        "signatureBuiltin": "Built-in",
+        "signatureBuiltinDetail": "A built-in mod installed with the app: it carries no signature file and none is checked; the installation vouches for it.",
+        "kindSource": "Source",
+        "communityOffMark": "Needs community mods",
+        "sourceSwitchHint": "Its sources are each enabled, used only for matching, or disabled on their own.",
+        "sourceSwitchOpen": "Open Settings · Sources",
+        "themeWriteHint": "Can lay its own theme over the song's theme; any theme you choose ends it."
     },
     "account": {
         "syncData": "Sync Data",
@@ -3116,7 +3543,8 @@ export default {
         "syncInterrupted": "Loading interrupted",
         "syncInterruptedProgress": "Interrupted at {{loaded}} / {{total}}",
         "syncFailedHint": "Some songs failed to load ({{error}}). Click to continue from where it stopped",
-        "shufflePlay": "Shuffle play"
+        "shufflePlay": "Shuffle play",
+        "lastUsed": "Last used"
     },
     "search": {
         "placeholder": "Search songs...",
@@ -3316,7 +3744,10 @@ export default {
         "submit": "Submit",
         "submitting": "Submitting…",
         "formErrorUnknown": "Sign-in failed. Check what you entered and try again.",
-        "formLoggedInRefreshFailed": "Signed in, but couldn't load your account. Try again or reopen the login window."
+        "formLoggedInRefreshFailed": "Signed in, but couldn't load your account. Try again or reopen the login window.",
+        "noSourceEnabled": "No source is enabled. Turn one on in Settings → Sources.",
+        "noSourceInstall": "No source is available yet. Install a source mod, or turn one on in Settings → Sources.",
+        "installSourceMod": "Install a source mod"
     },
     "failure": {
         "unreachable": "Cannot connect to {{provider}}",
@@ -3678,7 +4109,24 @@ export default {
         "latticeRadioBackdropQueueWord": "QUEUE",
         "searchHistory": "Recent searches",
         "searchHistoryClear": "Clear",
-        "searchHistoryRemove": "Remove \"{{query}}\" from history"
+        "searchHistoryRemove": "Remove \"{{query}}\" from history",
+        "foliaEmpty": "No playlists yet. Create one, or add songs from any source with “Add to playlist”.",
+        "foliaSectionPlaylists": "Playlists",
+        "foliaSectionTags": "Tags",
+        "foliaTagsEmpty": "No tags yet. Tag songs on the scratchpad’s Moments page and they show up here.",
+        "foliaTagDescription": "Tag",
+        "foliaReorderPlaylists": "Reorder playlists",
+        "foliaPlaylist": "Folia playlist",
+        "searchButton": "Search",
+        "navMenu": "Navigation menu",
+        "searchClose": "Close search",
+        "foliaTab": "Folia",
+        "onlineGroup": "Online",
+        "onlineTabsLabel": "Pages of {{source}}",
+        "noSourcesTitle": "No online source is enabled",
+        "noSourcesBody": "Enable one under Settings → Sources and its playlists, picks and albums show up here.",
+        "noSourcesAction": "Open source settings",
+        "foliaTitle": "Folia playlists"
     },
     "animation": {
         "calm": "calm",
@@ -3947,7 +4395,8 @@ export default {
         "off": "ReplayGain Off",
         "track": "ReplayGain: Track Mode",
         "album": "ReplayGain: Album Mode",
-        "auto": "ReplayGain: Smart Balance"
+        "auto": "ReplayGain: Smart Balance",
+        "subtitle": "ReplayGain"
     },
     "settings": {
         "lyricMatchPriority": "Lyric match priority",
@@ -6293,7 +6742,231 @@ export default {
         "aiServiceProviders": "Provider and key",
         "aiServiceDesc": "Applies to every AI feature: AI theme generation and whatever asks for AI later.",
         "downloadingDifferentialProgress": "Downloading changes ({{percent}}%)",
-        "downloadingFullFallbackProgress": "Patch failed, downloading full installer ({{percent}}%)"
+        "downloadingFullFallbackProgress": "Patch failed, downloading full installer ({{percent}}%)",
+        "settingsPageLocalLibrary": "Local library",
+        "settingsPageSources": "Sources",
+        "bravaisHomeFinite": "Finite home wall",
+        "bravaisHomeFiniteDesc": "The home wall shows each card once, by rank, around the info strip, and stops when you drag to its edge, instead of repeating endlessly. The Explore page keeps its own layout. When off, the home wall loops as usual; filtering and batch mode always use the finite wall.",
+        "bravaisCollectionTilt": "Collection tilt",
+        "bravaisCollectionTiltDesc": "When a playlist, album or artist page opens its info strip, the wall and the strip lean a little to the side. When off, collection pages stay upright; album and artist posters still tilt.",
+        "homeOnlineTabsVisibility": "Pages of the Online Source",
+        "homeOnlineTabsVisibilityDesc": "With all of them off, the home page has no online group.",
+        "showHomeTabFolia": "Show Folia",
+        "localLibraryOnlineFill": "Online fill",
+        "localLibraryOnlineFillFoot": "Only what the file lacks is filled in: tags in the file and your own edits are never replaced by an online result. With all of them off, local songs never go online for lyrics or metadata.",
+        "localLibraryAutoMatchLyrics": "Lyrics",
+        "localLibraryAutoMatchLyricsDesc": "Looked up online when a playing song has no lyrics of its own",
+        "localLibraryAutoMatchTitle": "Title",
+        "localLibraryAutoMatchArtists": "Artists",
+        "localLibraryAutoMatchAlbum": "Album",
+        "localLibraryAutoMatchCover": "Cover",
+        "localLibraryAutoMatchMetadataDesc": "Filled in the background after import when the tags lack it and only the file name tells",
+        "localLibraryAutoMatchAlbumDesc": "Filled in the background after import when the tags have no album",
+        "localLibraryAutoMatchCoverDesc": "An online cover for songs with neither an embedded nor a folder cover",
+        "localLibraryAutoMatchOffNote": "Turned off, what automatic matching filled in here goes back to the file's value; your own edits stay.",
+        "localLibraryAllOff": "All off: local songs never go online for lyrics or metadata.",
+        "localLibraryFillRunning": "Filling in the background: {{running}} in progress, {{queued}} queued",
+        "localLibraryFillDone": "Last fill finished at {{time}}",
+        "localLibraryFillStopped": "Stopped at {{time}}",
+        "localLibraryFillUnreachable": "Sources out of reach: stopped at {{time}}",
+        "localLibraryFillCoversOnly": "Search done, still downloading covers",
+        "localLibraryFillPaused": "Several searches in a row failed: paused until {{time}}",
+        "localLibraryFillRate": "about {{rate}} songs a minute",
+        "localLibraryFillRateCalculating": "working out the speed",
+        "localLibraryFillCovers": "Covers: {{running}} downloading, {{waiting}} queued",
+        "localLibraryFillCoversFailed": "Covers that failed to download: {{count}}",
+        "localLibraryFillNever": "No background fill since the app started",
+        "localLibraryFillCancel": "Stop",
+        "localLibraryFillMissing": "Match all missing",
+        "localLibraryFillMissingDesc": "Queues every song missing a title, artist, album or cover whose switch is on, including ones not found before; songs whose automatic lyric search stopped are searched again when they play",
+        "localLibraryFillMissingAction": "Start",
+        "localLibraryFillMissingSwitchesOff": "Title, artists, album and cover are all off: nothing to fill",
+        "localLibraryFillMissingNoSource": "No source can match local songs right now",
+        "localLibraryFillQueued": "Queued {{count}} songs for filling",
+        "localLibraryFillNothingMissing": "No song is missing anything to fill",
+        "localLibraryFillMissingFailed": "Could not queue the songs",
+        "localLibraryRestoreAll": "Restore all to file metadata",
+        "localLibraryRestoreAllDesc": "Puts back what automatic matching set in titles, artists, albums and covers; your own edits stay",
+        "localLibraryRestoreAllAction": "Restore",
+        "localLibraryRestoreAllRunning": "Restoring…",
+        "localLibraryRestoreAllConfirm": "Every title, artist and album automatic matching set goes back to the file's tags, and online covers switched in automatically go back to the local cover. Your own edits are left alone; the online matches stored by automatic matching are cleared too, while matches you picked yourself are kept. Nothing is filled in again right away: only once you click \"Match all missing\" or a file changes are the gaps in the files filled again. This cannot be undone.",
+        "localLibraryRestoreAllDone": "Restored {{count}} songs",
+        "localLibraryRestoreAllNothing": "No song was changed by automatic matching",
+        "localLibraryRestoreAllFailed": "Restore failed",
+        "localLibraryLyrics": "Lyrics",
+        "localLibraryIgnoreRules": "Ignore rules",
+        "localLibraryIgnoreSyntax": "Rules are written like .gitignore; see",
+        "localLibraryIgnoreSyntaxLink": "the local library guide",
+        "localLibraryIgnoreFiles": ".foliaignore files",
+        "localLibraryIgnoreFilesDesc": "The rule files the last scan read, by imported folder. Saving one rescans its folder.",
+        "localLibraryIgnoreLoading": "Reading…",
+        "localLibraryIgnoreNoFolders": "No local folder imported yet",
+        "localLibraryIgnoreNoFiles": "The last scan read no .foliaignore",
+        "localLibraryIgnoreNotRecorded": "Not listed yet: rescan this folder to list the rule files already in it",
+        "localLibraryIgnoreEdit": "Edit",
+        "localLibraryIgnoreClose": "Close",
+        "localLibraryIgnoreSave": "Save and rescan",
+        "localLibraryIgnoreSaving": "Saving…",
+        "localLibraryIgnoreChecking": "Working out which songs would leave…",
+        "localLibraryIgnorePlaceholder": "One rule per line, such as Cache/ or *.tmp.mp3",
+        "localLibraryIgnoreSaved": "Saved {{path}} and rescanned",
+        "localLibraryIgnoreSavedNoRescan": "Saved {{path}}, but the rescan did not finish",
+        "localLibraryIgnoreWriteDenied": "Not allowed to write to this folder; nothing was saved",
+        "localLibraryIgnoreReadDenied": "Not allowed to read this folder",
+        "localLibraryIgnoreUnavailable": "This folder cannot be reached; rescan it in the library first",
+        "localLibraryIgnoreReadFailed": "Could not read the file",
+        "localLibraryIgnoreWriteFailed": "Could not write the file",
+        "localLibraryIgnoreRemovalTitle": "Songs will leave the library",
+        "localLibraryIgnoreRemovalConfirm_one": "Saving and rescanning with these rules takes {{count}} song out of the library; {{inPlaylists}} of them is in playlists and will be removed from them. The files on disk are not touched.",
+        "localLibraryIgnoreRemovalConfirm_other": "Saving and rescanning with these rules takes {{count}} songs out of the library; {{inPlaylists}} of them are in playlists and will be removed from them. The files on disk are not touched.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_one": "Saving and rescanning with these rules takes {{count}} song out of the library. None of them is in a playlist. The files on disk are not touched.",
+        "localLibraryIgnoreRemovalConfirmNoPlaylists_other": "Saving and rescanning with these rules takes {{count}} songs out of the library. None of them are in a playlist. The files on disk are not touched.",
+        "localLibraryIgnoreRemovalAction": "Save anyway",
+        "localLibraryIgnoreDiscardTitle": "Discard changes?",
+        "localLibraryIgnoreDiscardConfirm": "The open .foliaignore has changes that are not saved. They will be lost.",
+        "localLibraryIgnoreDiscardAction": "Discard",
+        "localLibraryIgnoreNew": "New in {{folder}}",
+        "localLibraryIgnoreNewPlaceholder": "Subfolder such as Album/CD1; empty for the top",
+        "localLibraryIgnoreNewCreate": "New .foliaignore",
+        "localLibraryIgnoreNewMissingFolder": "The last scan has no folder {{folder}}",
+        "localLibraryIgnoredFolders": "Folders ignored in the app",
+        "localLibraryIgnoredFoldersDesc": "Subfolders deleted from the library: skipped by scans, their files on disk untouched",
+        "localLibraryIgnoredFoldersNone": "None",
+        "localLibraryUnignore": "Take back in and rescan",
+        "localLibraryUnignoring": "Rescanning…",
+        "localLibraryUnignoreDone": "{{folder}} is back in",
+        "localLibraryUnignoreFailed": "Could not take the folder back in",
+        "lyricPreferredSourceSkipped": "Preferred source {{source}} {{reason}}; lyrics are matched from {{next}} until it is back.",
+        "crossSourceSkipNotEnabled": "is not enabled",
+        "crossSourceSkipNotConfigured": "is not set up",
+        "crossSourceSkipRuntimeUnavailable": "is not available here",
+        "crossSourceSkipNeedsAccount": "needs you to sign in",
+        "crossSourceSkipMatchingOnly": "is used only for matching",
+        "crossSourceSkipFallbackOff": "cannot be used now and its anonymous fallback is off",
+        "crossSourceSkipFallbackPaused": "cannot be used now and its anonymous fallback is paused for a while",
+        "lyricSourceAnonymous": "Anonymous",
+        "lyricSourceAnonymousTip": "This source is served by the anonymous fallback right now: no sign-in, fetched from the platform’s web interface, so results may differ from a signed-in search.",
+        "progressBarChorusMarker": "Chorus Marker on Progress Bar",
+        "progressBarChorusMarkerDesc": "Marks where the chorus starts with a thin tick on the progress bar. Shown only when the lyric source gives the chorus position; choruses guessed from repeated lines are not marked.",
+        "playerControlSlotAction_markMoment": "Mark this moment",
+        "playerControlSlotsHint": "Drag to arrange the two buttons on the right and the button island",
+        "playerControlLayoutIsland": "Button island",
+        "playerControlLayoutCount": "{{count}} / {{max}}",
+        "playerControlLayoutFull": "The island holds at most {{max}}",
+        "playerControlLayoutIslandEmpty": "Drag here",
+        "playerControlLayoutIslandItem": "{{name}}, {{position}} of {{count}} on the island. Left and right arrow keys move it, Delete takes it off",
+        "playerControlLayoutRemove": "Take {{name}} off the island",
+        "playerControlLayoutSlot": "{{side}}: {{name}}. Choose another",
+        "playerControlLayoutPalette": "Command palette, always last",
+        "playerControlLayoutPool": "Controls not placed",
+        "playerControlLayoutPoolEmpty": "Every control is placed",
+        "playerControlLayoutPoolItem": "{{name}}. Add to the end of the island",
+        "playerControlLayoutReset": "Reset",
+        "playerControlSlotAction_addToPlaylist": "Add to a playlist",
+        "playerControlSlotAction_subtitles": "Subtitle settings",
+        "playerControlSlotAction_lyricStyle": "Lyric style",
+        "alphaExportGroup": "Transparent video export",
+        "alphaExportFfmpeg": "ffmpeg",
+        "alphaExportFfmpegHint": "Transparent export uses a full ffmpeg installed on this computer",
+        "alphaExportFfmpegNote": "When a transparent format is picked under \"Export video\" in the Remote Control window, Folia renders the lyrics frame by frame in the background and has this ffmpeg encode them into a video with an alpha channel (without sound). The automatic search looks on PATH, in winget, Scoop, Chocolatey and Program Files (Windows), Homebrew (macOS) and /usr/bin (Linux), and only uses a full build that reads raw frames and has an encoder with alpha. You can also choose the ffmpeg executable yourself.",
+        "alphaExportSearching": "Searching…",
+        "alphaExportSourceAuto": "Found · {{version}}",
+        "alphaExportSourceManual": "Chosen · {{version}}",
+        "alphaExportSourceNone": "Not found",
+        "alphaExportSearchAgain": "Search again",
+        "alphaExportChoose": "Choose…",
+        "alphaExportManualPath": "Chosen file",
+        "alphaExportUseSearch": "Use the search",
+        "alphaExportRejected": "The chosen file cannot be used: {{reason}}",
+        "alphaExportManualBroken": "The chosen file cannot be used now ({{reason}}); the search result is used instead.",
+        "alphaExportMissing": "No ffmpeg that can export transparent video was found. Install a full ffmpeg (for example winget install Gyan.FFmpeg, brew install ffmpeg, apt install ffmpeg) and search again, or choose the executable. The ordinary window recording is not affected.",
+        "alphaExportFormats": "Transparent formats",
+        "alphaExportFormatsHint": "Formats with alpha this ffmpeg can write",
+        "alphaExportFormatProres": "ProRes 4444",
+        "alphaExportFormatVp9": "VP9 Alpha",
+        "alphaExportFormatQtrle": "QuickTime Animation",
+        "alphaExportProblemNotFound": "the file does not exist",
+        "alphaExportProblemNotRunnable": "it cannot be run",
+        "alphaExportProblemNotFfmpeg": "it is not ffmpeg",
+        "alphaExportProblemNoRawvideo": "this is a stripped-down ffmpeg that cannot read raw frames",
+        "alphaExportProblemNoAlphaEncoder": "this ffmpeg has no encoder with alpha",
+        "enablePlayerPageNativeBlurUnsupported": "Needs Windows 11 22H2 or later; not available on this system",
+        "latticeAutoFocusOnSongChange": "Auto-focus on track change",
+        "latticeAutoFocusOnSongChangeDesc": "When the track changes, bring the playing poster back to the center of the poster wall. When off, the wall stays where you are browsing; the radio wall is not affected.",
+        "uiZoom": "Interface zoom",
+        "uiZoomDesc": "Zoom the whole main window by a fixed step. With a large display scale in Windows the window feels cramped; zoom out to see more. The remote control window keeps its size.",
+        "remoteControlOpen": "Open Remote Control",
+        "remoteControlOpenHint": "You can also open it from the app’s title bar",
+        "enableCommunityMods": "Community mods",
+        "enableCommunityModsDesc": "Allow installing and running mods other than official source mods; while off, only officially signed source mods run",
+        "tuneCharacter": "Character and scenery",
+        "tuneName_original": "Original",
+        "tuneName_chatgpt": "ChatGPT",
+        "tuneName_claude": "Claude",
+        "tuneName_deepseek": "DeepSeek",
+        "tuneName_gemini": "Gemini",
+        "tuneName_folia": "Folia",
+        "tuneName_kimi": "Kimi",
+        "tuneName_glm": "GLM",
+        "tuneFontCredit": "The pixel lyrics use a subset based on Fusion Pixel Font (which merges Ark Pixel, Galmuri and BoutiqueBitmap9x9), under the SIL Open Font License 1.1.",
+        "tuneFontCreditLink": "Font homepage",
+        "tuneScene": "Scene",
+        "tuneSceneNext": "Switch scene",
+        "tuneSceneHint": "Auto picks a scene for each song; pick one to keep it for every song.",
+        "tuneKeywordColors": "Keyword Colors",
+        "tuneKeywordColorsHint": "The theme's keywords take their own colors on the lyric banners; off, they are ink like every other word.",
+        "tuneScene_auto": "Auto",
+        "tuneScene_flight": "Flight",
+        "tuneScene_hills": "Hills",
+        "tuneScene_room": "Room",
+        "tuneScene_snow": "Snow",
+        "beatEffect_tuneActorBeat": "Beat Dance",
+        "beatEffect_tuneActorBeatDesc": "Follows the beats beat_this finds: the character nods or steps on each beat, jumps on the downbeats of loud passages and strums the guitar in time. Off, it guesses the beat from bass onsets instead.",
+        "nomandBackgroundEffectAscii": "ASCII",
+        "nomandBackgroundAsciiScale": "Glyph Size",
+        "nomandBackgroundAsciiMotion": "Sway",
+        "allSettingsGroupMods": "Mods",
+        "allSettingsGroupGraphics": "Performance",
+        "allSettingsGroupDesktop": "Desktop",
+        "allSettingsGroupStorage": "Storage",
+        "allSettingsGroupIntegration": "Integrations",
+        "allSettingsGroupGeneral": "General",
+        "allSettingsGroupInteraction": "Shortcuts",
+        "allSettingsGroupPlayback": "Playback",
+        "allSettingsGroupLyrics": "Lyrics",
+        "allSettingsGroupHome": "Home & Playlists",
+        "allSettingsGroupPlayer": "Player",
+        "allSettingsGroupAppearance": "Appearance",
+        "allSettingsImportReloadHint": "The page reloads once after they are written, so every setting takes effect.",
+        "allSettingsImportMods": "The file lists {{n}} mods. Importing settings installs nothing.",
+        "allSettingsImportSkipped": "{{n}} entries were left out: this build does not know them",
+        "allSettingsImportShowKeys": "Show the settings in this group",
+        "allSettingsImportGroupCount": "{{n}} settings",
+        "allSettingsImportPickNone": "Pick none",
+        "allSettingsImportPickAll": "Pick all",
+        "allSettingsImportSummary": "{{groups}} groups - {{n}} settings would change",
+        "allSettingsImportNothing": "The settings in this file match what is stored here.",
+        "allSettingsImportApply": "Apply {{n}} settings",
+        "allSettingsImportConfirmDesc": "Only the groups you pick are written. Credentials, models and endpoints are never in this file, but addresses such as the player host and the video layer link are.",
+        "allSettingsImportConfirmTitle": "Take these settings?",
+        "allSettingsImportNothingPicked": "Nothing picked, nothing changed",
+        "allSettingsImportApplied": "{{n}} settings written, reloading...",
+        "allSettingsImportFailed": "Import failed",
+        "allSettingsImportUnreadable": "That is not a Folia settings file",
+        "allSettingsDesktopStays": "Tray, wallpaper, window and mod switches stay on the machine they were set on: the main process holds them and writes them back on launch.",
+        "allSettingsExportFailed": "Could not save the settings file",
+        "allSettingsExported": "Settings file saved",
+        "allSettingsFileTooLarge": "That file is larger than 4 MB, too large to be a settings file",
+        "allSettingsChooseFile": "Choose File",
+        "allSettingsPreview": "Preview Changes",
+        "allSettingsImportPlaceholder": "Paste the JSON of a settings file here...",
+        "allSettingsCopyJson": "Copy JSON",
+        "allSettingsDownload": "Download File",
+        "allSettingsImportTitle": "Import All Settings",
+        "allSettingsImportReset": "reset to default",
+        "allSettingsGroupVisualConfig": "Look & feel (config code)",
+        "allSettingsExportTitle": "Export All Settings",
+        "allSettingsTitle": "All Settings"
     },
     "releaseNotes": {
         "v0_7_0": {
@@ -6952,6 +7625,141 @@ export default {
                 "title": "More improvements",
                 "description": "AI settings have their own AI service page. The remote control window has its own settings page and can show two lyric lines. In click-through mode an always-on-top button sits next to the lock. Cover accent colors look better. Songs you uploaded to Apple Music now play."
             }
+        },
+        "v0_8_4": {
+            "intro": "Welcome to 0.8.4, Fresco Update SP1. It fixes the app closing about ten seconds after start on some networks (when GitHub could not be reached and the update check asked the mirrors). If you skipped 0.8.3, here is what the major update brought: NetEase now comes from a community source mod, and lyrics can still be fetched anonymously from platforms you have not installed; the local library trusts your file tags and only fills gaps online; there is a new lyric style, Tune; and the Bravais home info strip opens into two columns on wide windows.",
+            "communitySources": {
+                "title": "NetEase is a community mod",
+                "description": "NetEase is no longer built in: it comes from a community source mod you can install in one click from the mod market, which can now also install and update source mods released on GitHub. Fresh installs have community mods turned on. The built-in Qishui source is gone; existing users can keep the officially signed archived version."
+            },
+            "lyricFallback": {
+                "title": "Anonymous lyrics fallback",
+                "description": "When a platform is not installed or not ready yet, Folia fetches lyrics, song details and the chorus anonymously from the QQ Music, KuGou and NetEase web APIs, marked “Anonymous”. Turn it on or off in Settings → Sources. Matching now also knows artist aliases and translated titles in brackets."
+            },
+            "localLibrary": {
+                "title": "Local library",
+                "description": "Local songs follow your file tags, and online data only fills what is missing. The new Settings → Local library page has the online completion switch, ignore rules and folder watching. Edit a song’s details on the player page and restore them from the file in one click; the Local tab is grouped and can match lyrics and metadata directly."
+            },
+            "tune": {
+                "title": "Lyric style: Tune",
+                "description": "Pixel lyrics drift through an ASCII-art scene while a little character listens with you: it moves to the music and lyrics, does small desktop-pet things when idle, and brings out a prop when a keyword is sung. Switch scenes in one tap from the Controls tab; lyric keywords take the theme’s colors."
+            },
+            "bravaisHome": {
+                "title": "Bravais home",
+                "description": "On wide windows the info strip in the middle of the home page widens into two columns, a spine and a contents page, and the page tools gain a finite wall switch. Folia playlists have a remove mode: press X in the list or on the wall to take songs out."
+            },
+            "moreDetails": {
+                "title": "More improvements",
+                "description": "Fixed the app closing shortly after start on some networks: when a server answers the update check, the mod market or a source with an invalid status, only that request fails now, not the app. Notices now appear on the right, and a repeated notice replaces the last one instead of piling up. Export and import all your settings. The roaming background has a new ASCII-art effect. Exporting video from high-sample-rate sources on Windows no longer fails."
+            }
+        },
+        "v0_8_3": {
+            "intro": "Welcome to 0.8.3, Fresco Update—a major update. NetEase now comes from a community source mod, and lyrics can still be fetched anonymously from platforms you have not installed; the local library trusts your file tags and only fills gaps online; there is a new lyric style, Tune; and the Bravais home info strip opens into two columns on wide windows.",
+            "communitySources": {
+                "title": "NetEase is a community mod",
+                "description": "NetEase is no longer built in: it comes from a community source mod you can install in one click from the mod market, which can now also install and update source mods released on GitHub. Fresh installs have community mods turned on. The built-in Qishui source is gone; existing users can keep the officially signed archived version."
+            },
+            "lyricFallback": {
+                "title": "Anonymous lyrics fallback",
+                "description": "When a platform is not installed or not ready yet, Folia fetches lyrics, song details and the chorus anonymously from the QQ Music, KuGou and NetEase web APIs, marked “Anonymous”. Turn it on or off in Settings → Sources. Matching now also knows artist aliases and translated titles in brackets."
+            },
+            "localLibrary": {
+                "title": "Local library",
+                "description": "Local songs follow your file tags, and online data only fills what is missing. The new Settings → Local library page has the online completion switch, ignore rules and folder watching. Edit a song’s details on the player page and restore them from the file in one click; the Local tab is grouped and can match lyrics and metadata directly."
+            },
+            "tune": {
+                "title": "Lyric style: Tune",
+                "description": "Pixel lyrics drift through an ASCII-art scene while a little character listens with you: it moves to the music and lyrics, does small desktop-pet things when idle, and brings out a prop when a keyword is sung. Switch scenes in one tap from the Controls tab; lyric keywords take the theme’s colors."
+            },
+            "bravaisHome": {
+                "title": "Bravais home",
+                "description": "On wide windows the info strip in the middle of the home page widens into two columns, a spine and a contents page, and the page tools gain a finite wall switch. Folia playlists have a remove mode: press X in the list or on the wall to take songs out."
+            },
+            "moreDetails": {
+                "title": "More improvements",
+                "description": "Notices now appear on the right, and a repeated notice replaces the last one instead of piling up. Export and import all your settings. The roaming background has a new ASCII-art effect. Exporting video from high-sample-rate sources on Windows no longer fails."
+            }
+        },
+        "v0_8_2": {
+            "intro": "Welcome to 0.8.2, Severance Update SP2—the second hotfix for 0.8.0. Since 0.8.1, local folders imported by earlier versions could not be read after a restart, so their songs would not play and importing them again did not stick; now Folia lists those folders at startup, and picking each original folder again restores it, keeping your playlists, matched lyrics and notes. What the Severance Update brought is still below: Every music source is now a mod you can switch on and off, and there is a mod market, Folia playlists that mix songs from any source, Moments for writing notes on songs, and a stem mixer.",
+            "sourceMods": {
+                "title": "Music sources are mods now",
+                "description": "All ten built-in sources are now source mods: turn each on or off, see its storage and clear its data in Settings → Sources. On first launch Folia asks which platforms you use. The new LX Music source lets you import a custom source script."
+            },
+            "modMarket": {
+                "title": "Mod market",
+                "description": "Browse, install, update and uninstall mods in the Mods window. The mod system is on by default; third-party community mods need their switch turned on in the Mods page first."
+            },
+            "foliaPlaylists": {
+                "title": "Folia playlists",
+                "description": "One playlist can hold songs from different sources. Save a platform playlist or album as a Folia playlist, update it from the original later, and export or import it. Your old local playlists have moved in, and home tabs now come in two levels."
+            },
+            "moments": {
+                "title": "Moments",
+                "description": "The scratchpad has a fourth page, Moments: tag songs, write comments and leave marks on the timeline, which show up on the progress bar. Comments can be exported and imported."
+            },
+            "stemMixer": {
+                "title": "Stem mixer",
+                "description": "Audio effects has a new stem mixer: your GPU splits the song live into drums, bass, other and vocals, each with its own level, with one-tap karaoke and vocals-only presets."
+            },
+            "moreDetails": {
+                "title": "More improvements",
+                "description": "The progress bar marks where the chorus starts. The main window can be zoomed as a whole. With a full ffmpeg installed you can export video with a transparent background. Search results load more as you scroll to the end."
+            }
+        },
+        "v0_8_1": {
+            "intro": "Welcome to 0.8.1, Severance Update SP1—a hotfix for 0.8.0. The installer now repairs installs in certain folders that quit right at startup; when security software such as Kaspersky blocks the start, the dialog says why and what to do; QQ Music's Personal FM moves on to the next page as it continues, and songs that were taken down are marked and offered in another version that plays. What the Severance Update brought is still below: Every music source is now a mod you can switch on and off, and there is a mod market, Folia playlists that mix songs from any source, Moments for writing notes on songs, and a stem mixer.",
+            "sourceMods": {
+                "title": "Music sources are mods now",
+                "description": "All ten built-in sources are now source mods: turn each on or off, see its storage and clear its data in Settings → Sources. On first launch Folia asks which platforms you use. The new LX Music source lets you import a custom source script."
+            },
+            "modMarket": {
+                "title": "Mod market",
+                "description": "Browse, install, update and uninstall mods in the Mods window. The mod system is on by default; third-party community mods need their switch turned on in the Mods page first."
+            },
+            "foliaPlaylists": {
+                "title": "Folia playlists",
+                "description": "One playlist can hold songs from different sources. Save a platform playlist or album as a Folia playlist, update it from the original later, and export or import it. Your old local playlists have moved in, and home tabs now come in two levels."
+            },
+            "moments": {
+                "title": "Moments",
+                "description": "The scratchpad has a fourth page, Moments: tag songs, write comments and leave marks on the timeline, which show up on the progress bar. Comments can be exported and imported."
+            },
+            "stemMixer": {
+                "title": "Stem mixer",
+                "description": "Audio effects has a new stem mixer: your GPU splits the song live into drums, bass, other and vocals, each with its own level, with one-tap karaoke and vocals-only presets."
+            },
+            "moreDetails": {
+                "title": "More improvements",
+                "description": "The progress bar marks where the chorus starts. The main window can be zoomed as a whole. With a full ffmpeg installed you can export video with a transparent background. Search results load more as you scroll to the end."
+            }
+        },
+        "v0_8_0": {
+            "intro": "Welcome to 0.8.0, the Severance Update—a major update. Every music source is now a mod you can switch on and off, and there is a mod market, Folia playlists that mix songs from any source, Moments for writing notes on songs, and a stem mixer.",
+            "sourceMods": {
+                "title": "Music sources are mods now",
+                "description": "All ten built-in sources are now source mods: turn each on or off, see its storage and clear its data in Settings → Sources. On first launch Folia asks which platforms you use. The new LX Music source lets you import a custom source script."
+            },
+            "modMarket": {
+                "title": "Mod market",
+                "description": "Browse, install, update and uninstall mods in the Mods window. The mod system is on by default; third-party community mods need their switch turned on in the Mods page first."
+            },
+            "foliaPlaylists": {
+                "title": "Folia playlists",
+                "description": "One playlist can hold songs from different sources. Save a platform playlist or album as a Folia playlist, update it from the original later, and export or import it. Your old local playlists have moved in, and home tabs now come in two levels."
+            },
+            "moments": {
+                "title": "Moments",
+                "description": "The scratchpad has a fourth page, Moments: tag songs, write comments and leave marks on the timeline, which show up on the progress bar. Comments can be exported and imported."
+            },
+            "stemMixer": {
+                "title": "Stem mixer",
+                "description": "Audio effects has a new stem mixer: your GPU splits the song live into drums, bass, other and vocals, each with its own level, with one-tap karaoke and vocals-only presets."
+            },
+            "moreDetails": {
+                "title": "More improvements",
+                "description": "The progress bar marks where the chorus starts. The main window can be zoomed as a whole. With a full ffmpeg installed you can export video with a transparent background. Search results load more as you scroll to the end."
+            }
         }
     },
     "export": {
@@ -7246,7 +8054,44 @@ export default {
         "localInfoSkippedCount": "{{count}} using local info skipped",
         "useLocalInfoForSelected": "Use local info ({{count}})",
         "coverCacheFailed": "Metadata was saved, but the cover could not be cached. The online URL will still be used when available.",
-        "lyricsNotAppliedOtherSaved": "Lyrics were not applied; the other selections were saved."
+        "lyricsNotAppliedOtherSaved": "Lyrics were not applied; the other selections were saved.",
+        "matchLyricsAction": "Match lyrics",
+        "matchMetadataAction": "Match metadata",
+        "titleLabel": "Title",
+        "fieldSourcesLabel": "Where the title, artists, album and cover come from",
+        "infoGroupLabel": "Info",
+        "fieldSourcesHeading": "Source",
+        "fieldSourceTagsHint": "File tags: read from the tags written in the audio file",
+        "fieldSourceFileHint": "File: the picture embedded in the audio file, or a cover image in the same folder",
+        "fieldSourceFilenameHint": "File name: the file has no such tag; read off the file name",
+        "fieldSourceOnlineHint": "Filled online: set by automatic matching from an online result; “Restore file metadata” takes it back",
+        "fieldSourceManualHint": "Manual: picked in a match window or edited by hand; automatic matching and the restore leave it alone",
+        "fieldSourceEmptyHint": "None: the file has none and nothing has filled it in yet",
+        "fieldSourceTags": "File tags",
+        "fieldSourceFile": "File",
+        "fieldSourceFilename": "File name",
+        "fieldSourceOnline": "Filled online",
+        "fieldSourceManual": "Manual",
+        "fieldSourceEmpty": "None",
+        "lyricOriginFile": "Lyric file",
+        "lyricOriginUpload": "Imported by you",
+        "lyricOriginEmbedded": "Embedded in file",
+        "lyricOriginOnline": "Auto-matched",
+        "lyricOriginManual": "Matched by you",
+        "lyricOriginMod": "From a mod",
+        "lyricOriginSearchStopped": "Not found · auto-search stopped",
+        "lyricOriginSearchStoppedHint": "No lyrics were found for this song twice in a row, so they are no longer searched online when it plays. Search or pick lyrics in “Match lyrics”, or run “Auto-match best lyrics”, to resume; a changed title, artist or file, or a new source, resumes it too, as does turning on “Auto Use Best Lyric”.",
+        "restoreToFileMetadata": "Restore file metadata",
+        "restoreToFileMetadataHint": "Put back the title, artists, album and cover from the file where automatic matching changed them; manual edits stay",
+        "restoreToFileMetadataNothing": "Automatic matching changed nothing of this song",
+        "restoreToFileMetadataDone": "Restored to the file metadata",
+        "restoreToFileMetadataFailed": "Could not restore the file metadata",
+        "deletePlaylistMessage": "Only the playlist is deleted; its songs are not affected. This cannot be undone.",
+        "folderUnreadable": "The folder “{{folder}}” cannot be read right now.",
+        "folderScanEmpty": "No files could be read from “{{folder}}”.",
+        "folderUnavailableNote": "The songs already in the library were left as they are. To empty a folder on purpose, remove it from the library.",
+        "playlistExportSkipped_one": "{{count}} song is not a local file and was left out.",
+        "playlistExportSkipped_other": "{{count}} songs are not local files and were left out."
     },
     "localCollectionCover": {
         "menuLabel": "Set cover",
@@ -7945,7 +8790,20 @@ export default {
         "save": "Save",
         "recording": "Recording",
         "startingSoon": "Starting",
-        "openSettings": "Remote Control settings"
+        "openSettings": "Remote Control settings",
+        "startRendering": "Export Transparent",
+        "rowFormat": "Format",
+        "rowBackground": "Background",
+        "exportOpaque": "Opaque",
+        "exportTransparent": "Transparent",
+        "opaqueNote": "Records the window, with sound",
+        "tools": "Tools",
+        "formatProres": "ProRes",
+        "formatVp9": "VP9",
+        "formatQtrle": "Animation",
+        "rendering": "Rendering",
+        "alphaNeedsFfmpeg": "Transparent needs ffmpeg",
+        "alphaNeedsFfmpegHint": "Transparent export needs a full ffmpeg installed on this computer. Choose one in Settings → Remote Control → Transparent video export."
     },
     "aiHelp": {
         "openButton": "Need help?",
@@ -8139,7 +8997,11 @@ export default {
                 "toolsPanel": "Tools panel",
                 "toolsQuick": "One-shot actions",
                 "toolsVolume": "Volume",
-                "toolsAppearance": "Wall appearance"
+                "toolsAppearance": "Wall appearance",
+                "homeSpine": "Spine",
+                "homeContents": "Contents page",
+                "pageTools": "Page tools",
+                "obi": "Sign-in band"
             },
             "audioEqualizer": {
                 "panel": "Audio effects",
@@ -8817,7 +9679,10 @@ export default {
                 "filterSearch": "The magnifier is the online search (on the home page you can also press /): the whole strip turns into a boxed search field, and submitting takes you to the search page.",
                 "toolsQuick": "The button in the bottom-right corner is the wall tools. The row of icons on top holds one-shot actions: locate the playing song, shuffle the queue, generate a theme for this song, the play queue, go to Lattice, open the player. Hover an icon to see its name and shortcut.",
                 "toolsVolume": "In the middle is the volume, the same one as on the player bar; click the icon on its left to mute.",
-                "toolsAppearance": "At the bottom is the wall appearance: transparency cycles through three levels, plus poster tint and lights on / off. Swipe the button left to open the command palette directly."
+                "toolsAppearance": "At the bottom is the wall appearance: transparency cycles through three levels, plus poster tint and lights on / off. Swipe the button left to open the command palette directly.",
+                "homeBook": "When the window is wide enough (1100px or more), the home strip opens like a book: a spine on the left holds the tabs, the account and the app tools; a contents page on the right holds this tab’s sections, shortcuts and page tools. In a narrower window it falls back to a 120px gap with most of the same things, mostly as icons.",
+                "homePageTools": "At the bottom of the contents page are the “Page tools”: “Filter this page” and “Finite wall” come first when the page has them, then this tab’s own actions — directory, import folder and refresh for Local; new playlist, import playlist and so on for Folia. Up to four get a line of their own; the rest are in “⋯”.",
+                "dockObi": "Until you sign in, the avatar is replaced by a band across the spine and the contents page: “Connect a streaming service”, with the current platform and “not signed in” below it. It opens the same sign-in window, shows on the online source and Folia tabs, and turns back into the avatar once you are signed in."
             },
             "queueShuffle": {
                 "noMode": "Folia has no traditional shuffle mode, and the loop button never switches to one. To listen in random order, shuffle the current queue.",
@@ -9278,7 +10143,9 @@ export default {
                 "expand": "The dark square at the right end of the band: “Expand to full page”.",
                 "canvas": "Expanded to a full page, the whole sheet tilts: this page's band runs across the top, every song is a notebook card, still grouped by source, and each group header gains “Select this group”; the column on the right holds the jump list and the controls, and the other two pages fold into thin strips at the lower left. Esc first clears the selection, then goes back to the side panel.",
                 "drag": "Drag cards to reorder them. A card moves only within its own group, and snaps to the nearest place when you let go. On a touch screen, press and hold a card until it lifts, then drag.",
-                "select": "Drag a box on an empty spot to select the cards inside it; {{mod}}-click a card to add or remove it. A panel floats beside the selected cards: add to queue, add to playlist, take out, clear selection. When the selection mixes sources, add to playlist is greyed out."
+                "select": "Drag a box on an empty spot to select the cards inside it; {{mod}}-click a card to add or remove it. A panel floats beside the selected cards: add to queue, add to playlist, take out, clear selection. When the selection mixes sources, add to playlist is greyed out.",
+                "handleDrag": "Press and hold the handle (or press and drag up / down) to move it; release at the height you like and it is saved as the “Side tab height” setting, where it stays next time.",
+                "tabCycle": "You can switch pages without clicking the tabs: with the scratchpad open, Tab goes to the next page and Shift + Tab to the previous one, round the four pages Scratchpad, Play history, Queue and Moments."
             }
         }
     },
@@ -9586,4 +10453,486 @@ export default {
         "offerConfirm": "Start the check",
         "offerLater": "Not now"
     },
+    "songNotes": {
+        "title": "Moments",
+        "hint": "Tag songs, write comments, leave marks on the timeline. Removing a song from the scratchpad keeps its comments.",
+        "idleHint": "Nothing is playing. Open a song you commented on recently, or play one to write about it.",
+        "recent": "Recent comments",
+        "empty": "No comments yet. Play a song and write a line, add a tag, or use \"Mark this moment\" in the command palette (it can also go in a button on the right of the player capsule) to mark a moment.",
+        "viewing": "Viewing",
+        "backToPlaying": "Back to now playing",
+        "tags": "Tags",
+        "addTag": "Tag",
+        "tagPlaceholder": "Type a tag, Enter to add",
+        "removeTag": "Remove tag \"{{tag}}\"",
+        "timeline": "Timeline notes",
+        "seekTo": "Jump to {{at}}",
+        "sortLabel": "Sort",
+        "sortWritten": "By time written",
+        "sortTimeline": "By timeline",
+        "commentCount_one": "{{count}} comment",
+        "commentCount_other": "{{count}} comments",
+        "timedCount_one": "{{count}} mark",
+        "timedCount_other": "{{count}} marks",
+        "tagsOnly_one": "Tags only · {{count}}",
+        "tagsOnly_other": "Tags only · {{count}}",
+        "markOnly": "Marked at {{at}}",
+        "markOnlyShort": "(mark only)",
+        "listLabel": "Comments",
+        "untimedGroup": "Not on the timeline",
+        "noComments": "No comments on this song yet. Write the first one below.",
+        "edit": "Edit",
+        "edited": "edited",
+        "delete": "Delete",
+        "confirmDelete": "Click again to delete",
+        "composerLabel": "Write a comment",
+        "composerPlaceholder": "Write something…",
+        "composerHint": "Enter to save · Shift + Enter for a new line",
+        "pinAt": "At",
+        "pinHint": "Attach this comment to the position when you press Save",
+        "pinUnavailable": "Only the playing song can take a timestamp",
+        "submit": "Save",
+        "pinNow": "Mark this moment",
+        "pinPlaceholder": "Add a line (optional)",
+        "pinKeys": "Enter to save · Esc keeps just the mark",
+        "pinDiscard": "Discard",
+        "markedAt": "Marked at {{at}}",
+        "overviewRemoveHint": "Delete comments on the Moments page",
+        "tooManyComments": "This song already has the most comments it can hold ({{count}})",
+        "tooManyTags": "This song already has the most tags it can hold ({{count}})",
+        "stageSong": "Songs from an external player can't take comments",
+        "catalogNumber": "No. {{number}}",
+        "untagged": "Untagged",
+        "searchPlaceholder": "Search titles, artists, tags, comments",
+        "searchEmpty": "Nothing found. Try another word.",
+        "playGroup": "Play this group",
+        "collectGroup": "Add this group to the scratchpad",
+        "manageTag": "Edit tag",
+        "tagEditorTitle": "Edit tag #{{tag}}",
+        "renameTag": "Rename",
+        "mergeAsk": "There is already a tag #{{tag}}. Merge into it?",
+        "merge": "Merge",
+        "cancel": "Cancel",
+        "moveTagEarlier": "Move earlier",
+        "moveTagLater": "Move later",
+        "deleteTag": "Delete tag",
+        "confirmDeleteTag": "Click again to delete (comments stay)",
+        "tagRenamed": "Renamed to #{{tag}}",
+        "tagMerged": "Merged into #{{tag}}",
+        "tagDeleted": "Deleted tag #{{tag}}",
+        "batchTag": "Tag",
+        "batchTagTitle_one": "Tag {{count}} song",
+        "batchTagTitle_other": "Tag {{count}} songs",
+        "batchTagPlaceholder": "Type a tag, Enter to add",
+        "batchTagApply": "Add",
+        "batchTagExisting": "Your tags",
+        "batchTagPresent": "Tags on these songs (click to remove)",
+        "removeTagFromSelection": "Remove #{{tag}} from the selected songs",
+        "taggedSongs_one": "Tagged {{count}} song #{{tag}}",
+        "taggedSongs_other": "Tagged {{count}} songs #{{tag}}",
+        "taggedSkipped_one": " ({{count}} not tagged: a song from an external player, or its tags are full)",
+        "taggedSkipped_other": " ({{count}} not tagged: songs from an external player, or their tags are full)",
+        "tagNoneTaken_one": "Could not tag {{count}} song: it is from an external player, or its tags are full",
+        "tagNoneTaken_other": "Could not tag any of the {{count}} songs: they are from an external player, or their tags are full",
+        "untaggedSongs_one": "Removed #{{tag}} from {{count}} song",
+        "untaggedSongs_other": "Removed #{{tag}} from {{count}} songs",
+        "alreadyTagged": "These songs already have #{{tag}}",
+        "removeFromTag": "Remove from this tag",
+        "openComments": "Comments and tags",
+        "tagCommandDescription_one": "See the {{count}} song with this tag in the scratchpad’s Moments",
+        "tagCommandDescription_other": "See the {{count}} songs with this tag in the scratchpad’s Moments",
+        "transferLabel": "Moments (song comments and tags)",
+        "transferHint": "Export them as one file and import it on another device. Importing only adds what is missing; your comments and tags stay as they are. Files exported by the Music Notes mod work too.",
+        "exportFile": "Export file",
+        "importFile": "Import file…",
+        "exporting": "Exporting…",
+        "importing": "Importing…",
+        "exportDone_one": "Exported the moments of {{count}} song",
+        "exportDone_other": "Exported the moments of {{count}} songs",
+        "exportDoneSkipped_one": "Exported the moments of {{count}} song; {{skipped}} were left out (local songs no longer in the library, or songs from an unknown source)",
+        "exportDoneSkipped_other": "Exported the moments of {{count}} songs; {{skipped}} were left out (local songs no longer in the library, or songs from an unknown source)",
+        "exportEmpty": "There are no moments to export yet",
+        "exportFailed": "Export failed: the moments could not be read",
+        "importModLabel": "Import from the Music Notes mod",
+        "importModHint_one": "The mod on this device has notes for {{count}} song. Notes become comments, bookmarks become timed comments, tags carry over; only what is missing is added.",
+        "importModHint_other": "The mod on this device has notes for {{count}} songs. Notes become comments, bookmarks become timed comments, tags carry over; only what is missing is added.",
+        "importModButton": "Import",
+        "importConfirmTitle": "Import moments",
+        "importConfirmBody": "Songs: {{songs}} · Comments: {{comments}} · Tags: {{tags}}. Anything already here is not added again.",
+        "importConfirmUnmatched_one": "{{count}} local song is not in the library and will not be imported: {{titles}}",
+        "importConfirmUnmatched_other": "{{count}} local songs are not in the library and will not be imported: {{titles}}",
+        "importConfirmInvalid_one": "{{count}} record could not be read and was skipped.",
+        "importConfirmInvalid_other": "{{count}} records could not be read and were skipped.",
+        "importConfirmLookup": "The mod kept only the names of online songs, so their details are looked up from each source while importing. This can take a moment.",
+        "importEmpty": "There are no songs in it to import",
+        "importDone": "Imported: {{added}} new songs, {{merged}} updated, {{comments}} comments, {{tags}} new tags",
+        "importDoneOverLimit": "Imported: {{added}} new songs, {{merged}} updated, {{comments}} comments, {{tags}} new tags; {{over}} over the limits were left out",
+        "importNothing": "Nothing new to add: everything in it is already here",
+        "importFailed": "Import failed; nothing was changed",
+        "fileErrorNotJson": "This is not a JSON file",
+        "fileErrorUnknownFormat": "Unknown file: it is neither a Folia moments file nor a Music Notes export",
+        "fileErrorNewerVersion": "This file was written by a newer Folia. Update Folia first",
+        "fileErrorDamaged": "The file is damaged and cannot be read",
+        "fileErrorTooLarge": "The file is too large",
+        "fileErrorUnreadable": "The file could not be read",
+        "modHint_one": "The Music Notes mod has notes for {{count}} song that you can import here.",
+        "modHint_other": "The Music Notes mod has notes for {{count}} songs that you can import here.",
+        "modHintImport": "Import",
+        "modHintDismiss": "Don’t show again",
+        "exportTooLarge": "There are too many moments for one file to be read back, so nothing was exported",
+        "importModUnreadable": "The Music Notes mod’s data could not be read",
+        "fileErrorModNewerVersion": "This file comes from a newer version of the Music Notes mod, which this Folia cannot read yet",
+        "saveFailed": "The comment wasn't saved (local storage is unavailable or full)"
+    },
+    "foliaTransfer": {
+        "playViaPartlyFailedNote": "{{source}} could not be asked about {{count}} (it timed out or failed); they were left as they are.",
+        "savedViaPartly": "Saved as Folia playlist “{{name}}”: {{count}} songs, {{swapped}} now played by {{source}}, {{kept}} kept on their original source ({{failed}} of them could not be asked about)",
+        "noPlaylistCreated": "No playlist was created.",
+        "nothingSavable": "None of the {{count}} songs here can go into a playlist",
+        "saved_one": "Saved as Folia playlist “{{name}}” ({{count}} song)",
+        "refreshedNoNewDetached": "“{{name}}” has nothing new; {{detached}} no longer in the original were kept",
+        "refreshedAddedDetached": "Updated “{{name}}”: {{count}} added; {{detached}} no longer in the original were kept",
+        "playViaRetryNote": "The next update from the original will try again.",
+        "savedNotAsked": "Saved as Folia playlist “{{name}}”: {{count}} songs, all on their original source — {{source}} could not be asked ({{reason}})",
+        "savedVia": "Saved as Folia playlist “{{name}}”: {{count}} songs, {{swapped}} now played by {{source}}, {{kept}} kept on their original source",
+        "saveAction": "Save as Folia playlist",
+        "refreshAction": "Update from the original",
+        "saveTitle": "Save as a Folia playlist",
+        "refreshTitle": "Update from the original",
+        "saveConfirm": "Save",
+        "refreshConfirm": "Update",
+        "fileOriginNotice": "Where this playlist came from was written in the file it was imported from; Folia has not checked it. Updating reads the playlist “{{name}}” (ID: {{id}}) from {{source}} and adds its new songs. You are asked only this once.",
+        "fileOriginConfirm": "Confirm and update",
+        "nameLabel": "Playlist name",
+        "playViaLabel": "Play through",
+        "playViaKeep": "Keep the original source ({{source}})",
+        "playViaTarget": "Play through {{source}}",
+        "playViaHint": "Only songs with an exact match are switched; the rest keep their original source.",
+        "refreshHint": "Songs new in the original are added. Songs no longer there, and songs you added yourself, stay in this playlist.",
+        "fromPlaylist": "From the {{source}} playlist “{{name}}”",
+        "fromAlbum": "From the {{source}} album “{{name}}”",
+        "savedAt": "saved {{time}}",
+        "refreshedAt": "last updated {{time}}",
+        "playedVia": "played by {{source}}",
+        "targetNotRegistered": "not installed or not enabled",
+        "targetSwitchedOff": "turned off",
+        "targetNotConfigured": "not set up yet: finish its setup in Settings → Sources first",
+        "targetUnsupported": "it cannot match songs of this source",
+        "targetFailed": "it timed out or failed",
+        "playViaNotAsked": "{{source}} could not be asked ({{reason}}).",
+        "saved": "Saved as Folia playlist “{{name}}” ({{count}} songs)",
+        "savedNothing": "There were no songs to save",
+        "duplicatesNote": "{{count}} repeated in the original were saved once.",
+        "originEmpty": "The original came back empty; “{{name}}” was left as it is",
+        "refreshedAdded": "Updated “{{name}}”: {{count}} added",
+        "refreshedNoNew": "“{{name}}” has nothing new from the original",
+        "swappedNote": "{{count}} now played by {{source}}.",
+        "originSourceMissing": "{{source}} is not installed or not enabled, so the original cannot be read",
+        "originSourceOff": "{{source}} is turned off, so the original cannot be read",
+        "originReadFailed": "Could not read the original from {{source}}",
+        "originReadFailedNote": "You may be signed out of it, or the original may no longer exist. Nothing was changed.",
+        "nothingWritten": "Nothing was changed.",
+        "failed": "Could not finish",
+        "reading": "Reading the original from {{source}}…",
+        "readingProgress": "Reading the original… {{loaded}} / {{total}} songs",
+        "readingCount": "Reading the original… {{loaded}} songs",
+        "asking": "Asking {{source}} for matching songs… (up to about a minute)",
+        "writing": "Saving…",
+        "swappedFrom": "Originally a {{source}} song; now played from another source",
+        "swappedFromUnknown": "Swapped from another source when this playlist was saved"
+    },
+    "foliaPlaylistFile": {
+        "exportTitle": "Export playlist",
+        "exportDescription": "\"{{name}}\" · {{count}} in total",
+        "formatLabel": "Save as",
+        "formatJson": "Folia playlist file (JSON)",
+        "formatJsonNote": "Complete: all {{count}}, with songs of every source, when each was added and where the playlist came from. Folia can read it back.",
+        "formatJsonNoteSkips": "Writes {{count}}, with songs of every source, when each was added and where the playlist came from. {{skipped}} more have no file in the library and cannot be written.",
+        "formatM3u": "M3U8 playlist",
+        "formatM3uNoteAll": "Holds local files only: all {{count}} local songs are written. Other players can open it.",
+        "formatM3uNoteSkips": "Holds local files only: writes {{count}} local songs and leaves out the other {{skipped}}, which are not local files.",
+        "formatM3uNoteNone": "This playlist has no local files, so an M3U8 file would be empty.",
+        "exportConfirm": "Export",
+        "exportSkippedNote": "{{count}} have no file in the library and were not exported.",
+        "exportFailed": "Failed to export the playlist.",
+        "importTitle": "Import playlist",
+        "reading": "Reading the file…",
+        "writing": "Writing the playlist…",
+        "close": "Close",
+        "untitled": "Imported playlist",
+        "detectedJson": "Format: Folia playlist file (JSON)",
+        "detectedM3u": "Format: M3U / M3U8 playlist (local files only)",
+        "nameLabel": "Playlist name",
+        "summary": "The file has {{total}}; {{count}} will be imported",
+        "songCount": "{{count}}",
+        "localMatched": "{{matched}} found in the library",
+        "unavailableNote": "The source of {{count}} is not available on this device right now. They are imported all the same and play once the source is available.",
+        "localUnmatched": "{{count}} local songs have no matching file in the library and will not be imported.",
+        "localUnmatchedNamed": "{{count}} local songs have no matching file in the library and will not be imported: {{titles}}",
+        "duplicateNote": "{{count}} appear more than once in the file; one of each is kept.",
+        "invalidNote": "{{count}} entries in the file could not be read and were skipped.",
+        "mismatchedIdNote": "{{count}} online entries in the file have an id that does not match their source (what is shown may not be what would play) and were not imported.",
+        "m3uSummary": "The file has {{total}} paths; {{count}} match a song in the library",
+        "m3uSkipped": "{{count}} paths match nothing, or more than one song, and will not be imported.",
+        "nothingToImport": "There is nothing to import.",
+        "nothingWritten": "Nothing was written.",
+        "favoriteLabel": "This is an exported \"Liked Songs\"",
+        "existingLabel": "A playlist with this name already exists",
+        "asNew": "Create a new playlist",
+        "asNewNote": "The two playlists will have the same name.",
+        "mergeInto": "Add to \"{{name}}\"",
+        "mergeNote": "Songs already in it are not added again; the new ones go at the end.",
+        "importConfirm": "Import",
+        "imported": "Imported playlist \"{{name}}\": {{count}} in total",
+        "errorNotJson": "The JSON in this file is incomplete or damaged and cannot be read.",
+        "errorNotFoliaPlaylist": "This is a JSON file, but not a Folia playlist file.",
+        "errorNewerVersion": "This playlist file was exported by a newer version of Folia, and this version cannot read it. Update Folia first.",
+        "errorDamaged": "This Folia playlist file is incomplete or damaged.",
+        "errorTooLarge": "The file is too large, or holds more than {{max}} songs.",
+        "errorUnknownFormat": "This file is neither a Folia playlist file (JSON) nor an M3U / M3U8 playlist.",
+        "errorUnreadable": "This file cannot be read."
+    },
+    "foliaPlaylistOrder": {
+        "changed": "The playlists changed. Reopen the editor to load the latest order.",
+        "sortNotice": "Arrange all {{count}} playlists (including staged ones) by name from A to Z? This cannot be undone after saving.",
+        "sortTitle": "Sort all playlists by name?",
+        "sort": "Sort by name",
+        "selectedCount": "{{count}} selected",
+        "finishStaging": "Insert the staged playlists back before saving.",
+        "listEmpty": "Every playlist is staged. Insert them back.",
+        "stageHint": "Put selected playlists here, then insert them back as a group.",
+        "insertHint": "Drag the group between two playlists, or use the insert button at the end of a row.",
+        "insertBefore": "Insert the staged playlists before “{{title}}”",
+        "dragCount": "Move {{count}} playlists",
+        "dragSong": "Drag this playlist or the selected ones",
+        "songCount": "{{count}} playlists",
+        "list": "Playlist order",
+        "edit": "Reorder playlists"
+    },
+    "foliaPlaylist": {
+        "rejectedNote": "{{count}} could not be added",
+        "clearScratchpad": "Clear scratchpad",
+        "noneAdded": "None of these songs can go into a playlist",
+        "allDuplicates": "Already in “{{name}}” ({{duplicates}})",
+        "addedSome": "Added {{added}} to “{{name}}”; {{duplicates}} already in it",
+        "added": "Added {{added}} to “{{name}}”",
+        "created": "Created “{{name}}”",
+        "navidromeUnconfigured": "Navidrome not set up",
+        "localMissing": "File not in the library",
+        "sourceMissing": "Source not installed",
+        "sourceOff": "Source turned off"
+    },
+    "localPlaylistOrder": {
+        "edit": "Reorder playlist songs",
+        "list": "Song order",
+        "songCount_one": "{{count}} song",
+        "songCount_other": "{{count}} songs",
+        "dragSong": "Drag to move this song or the selected songs",
+        "dragCount": "Move {{count}}",
+        "insertBefore": "Insert staged songs before {{title}}",
+        "insertStart": "Insert at start",
+        "insertEnd": "Insert at end",
+        "stageTitle": "Staging",
+        "dragGroup": "Drag the group into the list",
+        "insertHint": "Drag the group between two songs, or use the insert button at the end of a row.",
+        "stageHint": "Put selected songs here, then insert them together where you want them.",
+        "listEmpty": "All songs are staged. Insert them back.",
+        "finishStaging": "Insert the staged songs back into the list before saving.",
+        "unsaved": "Order changed, not saved yet",
+        "selectAll": "Select all",
+        "selectedCount": "{{count}} selected",
+        "stageSelected": "Stage",
+        "sort": "Sort by title",
+        "sortTitle": "Sort the entire playlist by title?",
+        "sortNotice": "Sort all {{count}} songs, including staged ones, by title from A to Z? This can’t be undone after you save.",
+        "undo": "Undo",
+        "redo": "Redo",
+        "changed": "The playlist has changed. Reopen the editor to use its latest order.",
+        "failed": "Couldn’t save the order. Try again.",
+        "saving": "Saving…"
+    },
+    "sourcesSettings": {
+        "groupList": "Sources",
+        "groupNotices": "Takeovers and overrides",
+        "groupInstall": "Install",
+        "groupOther": "Other sources",
+        "searchStates": "Enabled, only for matching, disabled",
+        "listFoot": "A disabled source leaves the switcher, the sign-in window, search and the lyric sources; its songs stay in queues and playlists and come back when it is enabled. \"Only for matching\" just finds lyrics and details for local songs, signed out. The eraser clears data: it signs out and deletes the cache and mod data, after asking; disabling keeps data.",
+        "empty": "No sources were read.",
+        "stateEnabled": "Enabled",
+        "stateMatching": "Only for matching",
+        "stateDisabled": "Disabled",
+        "matchOnlyUnknown": "It has not run on this computer yet: enable it once to find out whether it can be used only for matching",
+        "tierHost": "Built into the app (not a mod yet)",
+        "tierBuiltin": "Built-in mod",
+        "tierOverride": "Override copy",
+        "tierUser": "Third-party mod",
+        "tierTakeover": "Takeover mod",
+        "runHost": "Its main-process part runs as usual",
+        "runHostHidden": "Only hidden in the interface; its main-process part runs as usual",
+        "run_starting": "Starting",
+        "run_stopped": "Not running",
+        "run_mod-off": "Its mod is off on the Mods page; this has no effect for now",
+        "runFailed": "Could not start: {{error}}",
+        "usage": "Data {{data}} · cache {{cache}}",
+        "hostNote": "This platform is not a source mod yet; the app registers it itself. Disabling it or keeping it only for matching only changes where it shows: its main-process part is not affected and runs as usual. Clearing its data comes once it is a mod; to remove the sign-in now, enable it again first, then sign out in the sign-in window.",
+        "selfSignedNote": "When it connects to a server you enter yourself (such as a NAS at home), it accepts that server's self-signed certificate.",
+        "clearData": "Clear data",
+        "clearDataTip": "Clear the data of {{name}}…",
+        "clearDone": "The data of {{name}} was cleared; the next time it runs it is signed out.",
+        "clearPartial": "The data of {{name}} was only partly cleared; what was left is in the runtime log.",
+        "clearFailed": "The data of {{name}} was not cleared: {{reason}}",
+        "externalMissing": "{{name}} · not installed",
+        "externalInstall": "Install the recommended mod",
+        "externalInstalling": "Installing…",
+        "externalFindMods": "Find source mods in the mod market",
+        "externalInstalledOff": "The recommended mod for {{name}} is installed but not switched on; you can switch it on in the Mods page.",
+        "switchFailed": "{{name}} was not switched: {{reason}}",
+        "noticeActionFailed": "\"{{name}}\" was not changed: {{reason}}",
+        "actionAssignClaim": "Let it take over…",
+        "actionConfirmOverride": "Confirm the override…",
+        "notice_claim-unconfirmed": "\"{{mod}}\" claims {{source}} but you have not confirmed it yet, so it runs under its own name. Once confirmed it uses the sign-in you already have on that platform.",
+        "notice_claim-taken": "\"{{mod}}\" also claims {{source}}, but \"{{other}}\" holds {{source}} now, so it was not loaded.",
+        "notice_claim-signature-invalid": "The files of \"{{mod}}\" changed after it was signed, so it cannot take over another source and runs under its own name only.",
+        "notice_claim-unknown-source": "{{source}}, which \"{{mod}}\" claims, is not in the trusted table of built-in sources; it cannot be taken over.",
+        "notice_claim-outside-row": "The old data \"{{mod}}\" claims goes beyond what {{source}} had; it cannot take it over.",
+        "notice_claim-not-official": "{{source}}, which \"{{mod}}\" claims, is no longer built in: only its officially signed archived version may take it over and use the old sign-in, so \"{{mod}}\" runs under its own name.",
+        "notice_override-unconfirmed": "The mods folder holds v{{version}} of \"{{mod}}\" (officially signed, newer than the built-in one); once confirmed it replaces the built-in copy.",
+        "notice_override-not-verified": "v{{version}} of \"{{mod}}\" in the mods folder did not pass the official signature check; the built-in copy stays.",
+        "notice_override-not-newer": "v{{version}} of \"{{mod}}\" in the mods folder is not newer than the built-in copy; the built-in copy stays.",
+        "notice_override-host-range": "v{{version}} of \"{{mod}}\" in the mods folder needs another Folia version; the built-in copy stays.",
+        "notice_override-superseded": "v{{version}} of \"{{mod}}\" was not loaded: \"{{other}}\" already replaces the built-in copy.",
+        "notice_bundled-source-missing": "The installation says it carries {{source}}, but its built-in copy is missing; the installation may be damaged, please reinstall Folia. \"{{mod}}\" was not loaded because of it.",
+        "notice_shadowed": "The built-in \"{{mod}}\" is replaced by \"{{other}}\" now.",
+        "notice_override-running": "\"{{mod}}\" runs v{{version}} from the mods folder in place of the built-in copy.",
+        "installLabel": "Install a source mod",
+        "installHint": "Installed source mods are managed with the other mods; you can also drop a zip onto the mod list.",
+        "installZipLabel": "Install a source mod from a zip",
+        "installZipHint": "While community mods are off, only officially signed source mods install.",
+        "installZipButton": "Choose zip",
+        "installButton": "Open Mods",
+        "navidromeLabel": "Navidrome",
+        "navidromeHint": "A music server you run yourself, not a source mod. Connect it in Settings → Connections.",
+        "navidromeButton": "Connect",
+        "openFromLyrics": "Open it in Sources",
+        "groupFallback": "Anonymous fallback",
+        "fallbackToggle": "Anonymous lyrics and details fallback",
+        "fallbackHint": "When a platform is not installed or not ready, fetch lyrics, song details and choruses anonymously from its web interface; what is sent is the title, artist, duration and the platform’s song id",
+        "fallbackStatus_source": "Provided by its source",
+        "fallbackStatus_fallback": "Fallback in use",
+        "fallbackStatus_switched-off": "You switched this platform off",
+        "fallbackStatus_paused": "Paused until {{time}} (rate-limited or unreachable)",
+        "fallbackStatus_not-in-build": "Not in this build",
+        "fallbackStatus_waiting": "Not started yet (waiting for the sources to start and the setup to be answered)",
+        "errors": {
+            "source-cannot-match-only": "This source cannot be used only for matching",
+            "source-not-found": "The source was not found",
+            "source-not-a-mod": "It is not a source mod yet, so its data cannot be cleared here",
+            "no-electron-bridge": "Only the desktop app can do this",
+            "mod-content-unverifiable": "The mod's files could not be read",
+            "claim-signature-invalid": "The signature does not match the files",
+            "claim-not-official": "only its officially signed archived version may take it over",
+            "mod-does-not-claim": "This mod does not claim it",
+            "source-is-carried": "The installation carries this source; no other mod can take it over",
+            "mod-system-disabled": "The mod system is off, so this cannot be cleared now",
+            "unknown": "Unknown reason"
+        }
+    },
+    "sourcesOnboarding": {
+        "title": "Which platforms do you listen on?",
+        "description": "Tick the platforms you use. Unticked ones are hidden, and the disabled ones do not run in the background; with none ticked, local music still plays.",
+        "nameSeparator": ", ",
+        "noticeSeparator": ": ",
+        "matchingNote_one": "{{names}} stays running in the background even when unticked, only to find lyrics and details for local songs.",
+        "matchingNote_other": "{{names}} stay running in the background even when unticked, only to find lyrics and details for local songs.",
+        "settingsHint": "You can change this later under Options → Sources.",
+        "navidromeNote": "Navidrome is a music server you run yourself. It is not in this list; connect it in Settings.",
+        "navidromeButton": "Connect in Settings",
+        "externalTag": "Third-party mod",
+        "moreSources": "Browse more source mods"
+    },
+    "localFolderAccess": {
+        "title": "Pick your local folders again",
+        "description": "A security change in this update voided the folder access older versions saved, so the songs in the folders below can't play for now. Pick each one again, choosing the same folder as before, to restore it; playlists, matched lyrics and notes are all kept.",
+        "songCount_one": "{{count}} song",
+        "songCount_other": "{{count}} songs",
+        "pick": "Pick again",
+        "result": {
+            "restored": "Restored",
+            "scanning": "Working…",
+            "mismatch": "These songs aren't in that folder. Pick the original folder",
+            "failed": "Couldn't restore it. Try again",
+            "retry": "Click \"Pick again\" once more"
+        },
+        "laterHint": "This page is shown only once. Later, click \"Re-import\" on a local folder to pick it again.",
+        "later": "Not now",
+        "done": "Done",
+        "mismatch": "The songs of \"{{folder}}\" aren't in the folder you picked. Pick the original folder.",
+        "clickAgain": "Click once more to pick the folder of \"{{folder}}\"."
+    },
+    "externalSources": {
+        "sourceNames": {
+            "netease": "NetEase Cloud Music"
+        },
+        "title": "Folia no longer includes {{name}}",
+        "description": "From this version Folia no longer comes with {{name}}. What next:",
+        "onboardingDescription": "{{name}}, ticked on the start page, was not installed. What next:",
+        "removeTitle": "Remove {{name}}",
+        "removeBody": "Stop using {{name}} and clear the sign-in and data it left on this computer. Its songs in your playlists, queue and scratchpad are kept.",
+        "removeAction": "Clear and remove",
+        "removing": "Clearing…",
+        "removeFailed": "Not cleared: {{reason}}",
+        "removedToast": "Cleared the sign-in and data {{name}} left on this computer",
+        "removedPartlyToast": "Only part of the data of {{name}} was cleared; what was left is in the runtime log.",
+        "installTitle": "Download the recommended mod",
+        "thirdPartyTag": "Third-party mod",
+        "installAction": "Download and switch on",
+        "installing": "Installing…",
+        "installFailed": "Not installed: {{reason}}",
+        "notListed": "The mod market’s catalog does not list this mod yet. Try again later, or open the mod market to look at other source mods.",
+        "marketTitle": "Find more in the mod market",
+        "marketBody": "Look at other source mods.",
+        "marketAction": "Open the mod market",
+        "close": "Got it",
+        "laterHint": "You can also install it later in Settings → Sources.",
+        "askAgainHint": "Close it now and you will be reminded at the next start.",
+        "closeWhileInstallingHint": "You can close this window: the install goes on in the background, and you will be told how it ends.",
+        "downloading": "Downloading the recommended mod for {{name}}…",
+        "installedToast": "The recommended mod for {{name}} is installed and switched on",
+        "installFailedToast": "The recommended mod for {{name}} was not installed: {{reason}}"
+    },
+    "qishuiRetired": {
+        "title": "Built-in Qishui Music has been removed",
+        "description": "The third-party library the Qishui Music source relies on was deleted by its author, and we can't maintain the source any more, so this version removes the built-in Qishui Music source. Qishui songs in your playlists, queue and scratchpad are kept. What next:",
+        "keepTitle": "Keep the old Qishui (no longer maintained)",
+        "keepBody": "Install the officially signed archived Qishui from the mod market; it keeps the Qishui sign-in saved on this computer. The archived version fixes the recent problem where no song would play. This is its last update: if Qishui changes its service again and it breaks, it won't be fixed.",
+        "keepAction": "Install and turn on",
+        "keepInstalling": "Installing from the mod market…",
+        "keepFailed": "The archived version was not installed: {{reason}}. The Qishui sign-in on this computer is kept for now; you will be asked again next time Folia starts.",
+        "smtcTitle": "Install the SMTC Bridge mod",
+        "smtcBody": "A community mod, Windows only. Keep playing in the official Qishui Music app; Folia reads what's playing from the system media session and follows along with lyrics in Stage Mode.",
+        "smtcAction": "View in the mod market",
+        "awesomeTitle": "Find a source mod in Awesome-Folia",
+        "awesomeBody": "The Awesome-Folia section of the mod market lists source mods maintained by third-party authors. Have a look around.",
+        "awesomeAction": "Open Awesome-Folia",
+        "signedOutHint": "If you don't keep the old version, the Qishui sign-in on this computer is cleared.",
+        "close": "Got it"
+    },
+    "localLibrarySettings": {
+        "folderReadDenied": "No permission to read \"{{folder}}\"",
+        "folderMatch": {
+            "filled": "Filled in",
+            "nothingToFill": "Nothing to fill: the file has it all",
+            "nothingNew": "Found, but nothing to fill in",
+            "notFound": "Not found",
+            "failed": "Failed",
+            "coverFailed": "cover download failed",
+            "skipped": "Skipped, nothing filled this time",
+            "passedOver": "Skipped: instrumental, matched by hand or set not to auto-match",
+            "notReady": "The file tags are not read yet; try again later",
+            "switchesOff": "The online fill switches for title, artists, album and cover are all off, so nothing is matched.",
+            "noSource": "No source can match local songs right now, so nothing is matched.",
+            "openSettings": "Open local library settings"
+        }
+    }
 } as const;

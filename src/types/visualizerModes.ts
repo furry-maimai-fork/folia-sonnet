@@ -13,7 +13,6 @@ import type { VisualizerBackgroundMode, VisualizerMode } from '../types';
 // 悄悄少两个。
 
 export const BUILTIN_VISUALIZER_MODES = [
-    'blank',
     'cadenza',
     'cappella',
     'claddagh',
@@ -21,7 +20,6 @@ export const BUILTIN_VISUALIZER_MODES = [
     'diorama',
     'fume',
     'hanabi',
-    'kinetic',
     'lumiere',
     'machi',
     'metaphor',
@@ -29,21 +27,18 @@ export const BUILTIN_VISUALIZER_MODES = [
     'nebbia',
     'partita',
     'pendolo',
-    'prompt',
     'sonnet',
     'still',
     'tempera',
     'tilt',
+    'tune',
 ] as const;
 
 export const BUILTIN_VISUALIZER_BACKGROUND_MODES = [
     'common',
     'latent',
     'monet',
-    'mv',
     'nomand',
-    'particles',
-    'sonic',
     'sora',
     'url',
 ] as const;

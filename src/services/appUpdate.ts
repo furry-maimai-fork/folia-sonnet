@@ -32,10 +32,10 @@ import {
  * 与本 fork 的 0.7.29.x 对不上。CI 打出来的产物名是 `folia-sonnet-<version>-release.apk`，
  * 正好能被下面按后缀挑产物的逻辑认出来。
  */
-export const APP_UPDATE_MANIFEST_URL = 'https://api.github.com/repos/Folia-CE/folia-sonnet/releases/latest';
+export const APP_UPDATE_MANIFEST_URL = 'https://api.github.com/repos/furry-maimai-fork/folia-sonnet/releases/latest';
 
 /** 打开发布页的兜底入口：清单里给了 page_url 就用清单的。 */
-export const APP_UPDATE_RELEASES_PAGE = `https://github.com/Folia-CE/folia-sonnet/releases`;
+export const APP_UPDATE_RELEASES_PAGE = `https://github.com/furry-maimai-fork/folia-sonnet/releases`;
 
 /**
  * 请求超时。检查更新是个后台动作，网络对不上时不该让用户对着转圈等，

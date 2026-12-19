@@ -5,7 +5,6 @@ import ConfirmDialog from '../../../shared/ConfirmDialog';
 import { MOTION_SURFACE_IDS, useMotionSettingsStore, type MotionSurfaceId } from '../../../../stores/useMotionSettingsStore';
 import { useDesktopSettingsStore } from '../../../../stores/useDesktopSettingsStore';
 import { usePlayerChromeSettingsStore } from '../../../../stores/usePlayerChromeSettingsStore';
-import { useSwarmSplashStore } from '../../../../stores/useSwarmSplashStore';
 import { UI_ZOOM_STEPS, type UiZoomStep } from '../../../../utils/uiZoom';
 import { useAiInferenceSettingsStore } from '../../../../stores/useAiInferenceSettingsStore';
 import { useThemeSettingsStore } from '../../../../stores/useThemeSettingsStore';
@@ -57,8 +56,6 @@ const O = {
     aiInferenceDisabled: option(PERFORMANCE, 'aiInferenceDisabled', 'options.aiInferenceDisabled', { noteKey: 'options.aiInferenceDisabledDesc' }),
     gpuPreference: option(PERFORMANCE, 'gpuPreference', 'options.gpuPreference', { electronOnly: true, available: () => IS_WINDOWS_DESKTOP }),
     followSystem: option(MOTION, 'reduceMotionFollowSystem', 'options.reduceMotionFollowSystem'),
-    // 启动时播放群体光标建造动画（默认打开）。
-    swarmSplash: option(PERFORMANCE, 'swarmSplashEnabled', 'options.swarmSplashEnabled'),
     // 界面缩放（#1264，移植自上游）：整页按固定挡位缩放。
     uiZoom: option(PERFORMANCE, 'uiZoomEnabled', 'options.uiZoomEnabled'),
     uiZoomStep: option(PERFORMANCE, 'uiZoomStep', 'options.uiZoomStep'),
@@ -100,8 +97,6 @@ const GraphicsPage: React.FC = () => {
     const setAiInferenceDisabled = useAiInferenceSettingsStore(state => state.setAiInferenceDisabled);
     const nativeBlur = usePlayerChromeSettingsStore(state => state.enablePlayerPageNativeBlur);
     const setNativeBlur = usePlayerChromeSettingsStore(state => state.handleTogglePlayerPageNativeBlur);
-    const swarmSplashEnabled = useSwarmSplashStore(state => state.swarmSplashEnabled);
-    const setSwarmSplashEnabled = useSwarmSplashStore(state => state.setSwarmSplashEnabled);
     const uiZoomEnabled = useDesktopSettingsStore(state => state.uiZoomEnabled);
     const uiZoomStep = useDesktopSettingsStore(state => state.uiZoomStep);
     const toggleUiZoom = useDesktopSettingsStore(state => state.handleToggleUiZoom);
@@ -163,9 +158,6 @@ const GraphicsPage: React.FC = () => {
                         />
                     </Row>
                 </Reveal>
-                <Row option={O.swarmSplash} hint={t('options.swarmSplashEnabledDesc')}>
-                    <Toggle checked={swarmSplashEnabled} onChange={setSwarmSplashEnabled} />
-                </Row>
                 <Row option={O.frameRate} hint={t('options.visualizerFrameRateDesc')}>
                     <Toggle
                         checked={frameRateLimited}

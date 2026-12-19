@@ -11,7 +11,7 @@
 // lyricMatchSources.ts, and a step of its own in autoMatchBestLyric.ts, where the automatic pick
 // passes it over until it has one.
 
-interface LyricSourceEntry {
+export interface LyricSourceEntry {
     /** Stored as text with the preferred-source setting and with a song's lyric choice: never rename one. */
     id: string;
     /** Locale key of the name shown for the source. */
@@ -58,11 +58,33 @@ export interface LyricSource extends LyricSourceEntry {
     id: LyricProviderSource;
 }
 
-export const LYRIC_SOURCES: readonly LyricSource[] = ENTRIES;
+export const LYRIC_SOURCES: LyricSource[] = [...ENTRIES];
 
 export const LYRIC_SOURCE_IDS: readonly LyricProviderSource[] = LYRIC_SOURCES.map(source => source.id);
 
 const sourcesById = new Map<unknown, LyricSource>(LYRIC_SOURCES.map(source => [source.id, source]));
+
+// Compatibility seam for the upstream mod runtime. The fork keeps its platforms built in, so its
+// static table above stays authoritative; source mods may still register an entry of their own.
+export const registerLyricSource = (entry: LyricSourceEntry): (() => void) => {
+    const source = { ...entry } as LyricSource;
+    const at = LYRIC_SOURCES.findIndex(known => known.id === entry.id);
+    if (at >= 0) LYRIC_SOURCES[at] = source;
+    else LYRIC_SOURCES.push(source);
+    sourcesById.set(source.id, source);
+    return () => {
+        if (sourcesById.get(source.id) !== source) return;
+        const index = LYRIC_SOURCES.indexOf(source);
+        if (index >= 0) LYRIC_SOURCES.splice(index, 1);
+        sourcesById.delete(source.id);
+    };
+};
+export const getRegisteredLyricSource = (id: string): LyricSource | undefined => sourcesById.get(id);
+const sourceAccess = new Map<string, unknown>();
+export const registerLyricSourceAccess = (id: string, access: unknown): void => { sourceAccess.set(id, access); };
+export const unregisterLyricSourceAccess = (id: string, access?: unknown): void => {
+    if (access === undefined || sourceAccess.get(id) === access) sourceAccess.delete(id);
+};
 
 export const isLyricProviderSource = (value: unknown): value is LyricProviderSource => sourcesById.has(value);
 

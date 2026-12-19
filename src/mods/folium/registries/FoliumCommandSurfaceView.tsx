@@ -2,13 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { Loader2, Play, TriangleAlert, CircleCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Theme } from '@/types';
-import { colorWithAlpha } from '@/utils/visualizer/colorMix';
+import { colorWithAlpha } from '@/utils/colorMix';
 import type { FoliumSetting } from '../contract';
 import { FoliumParamFields, type FoliumParamFieldToken } from '../../params/FoliumParamFields';
 import { mergeFoliumParamValues, resolveFoliumLabel } from '../../params/params';
 import { useFoliumRegistryEntries } from '../../runtime/registry';
 import { commandsRegistry, runFoliumCommand, useFoliumCommandState } from './commands';
-import { Button } from '../../../components/ui';
 
 // src/mods/folium/registries/FoliumCommandSurfaceView.tsx
 // Command-palette body for a mod command that declares params: the same form
@@ -73,7 +72,8 @@ const FoliumCommandSurfaceView: React.FC<FoliumCommandSurfaceViewProps> = ({ com
                 />
             </div>
             <div className="flex items-center gap-3">
-                <Button
+                <button
+                    type="button"
                     disabled={running}
                     onClick={() => void run()}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-50"
@@ -81,7 +81,7 @@ const FoliumCommandSurfaceView: React.FC<FoliumCommandSurfaceViewProps> = ({ com
                 >
                     {running ? <Loader2 size={13} className="animate-spin" /> : <Play size={13} />}
                     {running ? t('mods.running') : t('mods.runCommand')}
-                </Button>
+                </button>
                 {runState?.lastError ? (
                     <span className="flex items-center gap-1.5 text-[11px] text-red-400">
                         <TriangleAlert size={13} />

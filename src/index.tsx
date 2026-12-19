@@ -6,13 +6,13 @@ import { installConsoleLogCapture } from './utils/consoleLogBuffer';
 import { installDebugModule } from './services/debug/debugModule';
 import { installMemorySampleFeed } from './services/debug/memorySamples';
 import { installNativeAndroidBridge } from './services/nativeAndroidBridge';
+import { installAndroidModsBridge } from './mods/android/androidModsBridge';
 import { installAiMemoryGate } from './services/aiMemoryGate';
 import { installPerfDiagnosticsSwitch } from './utils/frameTimingDiagnostics';
 import { setMediaDiagnosticsEnabledReader } from './utils/mediaDiagnostics';
 import { usePerfDiagnosticsStore } from './stores/usePerfDiagnosticsStore';
 import { installDeviceProfilePreference, installPhoneOrientationPreference } from './services/androidPhoneLayout';
 import { installHdrProjectionPreference } from './services/hdrProjection';
-import { installAndroidModsBridge } from './mods/android/androidModsBridge';
 import { isPerfCheckSurface } from './utils/appSurface';
 // import { installCoverSizeAudit } from './services/debug/coverSizeSamples';
 // @ts-ignore
@@ -70,6 +70,7 @@ setMediaDiagnosticsEnabledReader(perfDiagnosticsPort.isEnabled);
 // 本地登录的地基：把内置的接口代码挂到页面与原生之间。它是异步的（要 import 那份 JS），
 // 但装好之前页面发来的请求会被排队，装好后统一补发，所以不用 await。
 void installNativeAndroidBridge();
+installAndroidModsBridge();
 // AI 低内存闸门（issue #401）：读上一回「有没有活到稳定期」算连续被杀次数，并起内存水位轮询。
 // 必须早于任何 AI 入口 —— 闸门关着时 requestAiCompletion 与原生分析模型都不发起（见 utils/aiMemoryGate）。
 installAiMemoryGate();
@@ -92,7 +93,6 @@ installHdrProjectionPreference();
  * 注意这份 shim **不带 `platform`**：`window.electron.platform` 只有 Electron 的 preload
  * 会写，所以凡是靠它判断「是不是桌面端」的代码，在安卓上仍然走非桌面分支。
  */
-installAndroidModsBridge();
 
 void import('./bootstrap');
 // window.__foliaDev and the ?skipStartup / ?mockSong launch flags (src/dev/devLaunchFlags.ts).

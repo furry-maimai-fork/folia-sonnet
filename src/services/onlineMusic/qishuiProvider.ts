@@ -181,7 +181,7 @@ function qishuiNotOurs(): OnlineProviderError {
     return new OnlineProviderError('unsupported', 'Song does not belong to Qishui Music', 'qishui');
 }
 
-export const qishuiProvider: OnlineMusicProvider = {
+const qishuiProviderBase: OnlineMusicProvider = {
     id: 'qishui', displayName: '汽水音乐', shortName: '汽水',
     // 登录窗口里这个平台的记号（一个字 + 一种颜色）；不声明的话窗口会拿短名第一个字配中性灰。
     mark: { letter: '汽', color: '#f97316' },
@@ -485,4 +485,21 @@ export const qishuiProvider: OnlineMusicProvider = {
                 .catch(() => []);
         },
     },
+};
+
+// This fork no longer offers Qishui account login. The source stays registered for public search,
+// recommendations and playable previews; account-only capabilities and the login/login-check flow
+// are withheld so no login row or QR flow is exposed.
+export const qishuiProvider: OnlineMusicProvider = {
+    ...qishuiProviderBase,
+    capabilities: {
+        ...qishuiProviderBase.capabilities,
+        auth: false,
+        userLibrary: false,
+        likes: false,
+        mutations: false,
+        playlistTrackMutations: false,
+    },
+    auth: undefined,
+    mutations: undefined,
 };

@@ -12,6 +12,7 @@ const path = require('path');
 const { unzipSync } = require('fflate');
 
 const { validateManifest } = require('./manifest.cjs');
+const { verifyModSignature, computeSignedDigest } = require('./modSignature.cjs');
 
 // Staged installs and their rollback copies live under this directory inside
 // the user mods folder; discovery skips it (and every other dot-directory).
@@ -36,7 +37,7 @@ const INSTALL_LIMITS = {
  * `loadAll` (run once the new files are in place), `emitLog`, and
  * `serializeError` (a failure as the text the mods page shows).
  */
-const createZipInstall = ({ app, isModSystemEnabled, loadAll, emitLog, serializeError }) => {
+const createZipInstall = ({ app, isModSystemEnabled, isCommunityEnabled = () => true, loadAll, emitLog, serializeError }) => {
     // The per-user writable mod directory (the packaged app's own tree is read-only).
     const getUserModsDirectory = () => path.join(app.getPath('userData'), 'mods');
 
@@ -164,7 +165,7 @@ const createZipInstall = ({ app, isModSystemEnabled, loadAll, emitLog, serialize
      * A replaced mod's stored approval no longer matches the new content
      * digest, so an upgrade always lands disabled and must be confirmed again.
      */
-    const installModFromZip = async (zipPath) => {
+    const installModFromZip = async (zipPath, { expect = null } = {}) => {
         if (!isModSystemEnabled()) {
             return { ok: false, error: 'mod-system-disabled' };
         }
@@ -235,6 +236,27 @@ const createZipInstall = ({ app, isModSystemEnabled, loadAll, emitLog, serialize
             }
             if (validation.value.client && !fs.existsSync(path.join(stagingDir, validation.value.client))) {
                 throw new Error('install-client-missing');
+            }
+            // Third-party packages stay off until the user has enabled community mods. The catalog only
+            // lists packages; the signature over the staged files is what vouches for what is installed.
+            const signature = verifyModSignature(stagingDir, validation.value);
+            if (!isCommunityEnabled() && signature.status !== 'verified') {
+                throw new Error('install-community-off');
+            }
+            if (expect) {
+                if (modId !== expect.id) throw new Error('market-id-mismatch');
+                if (expect.version !== undefined && validation.value.version !== expect.version) {
+                    throw new Error('market-version-mismatch');
+                }
+                const wanted = expect.channel === 'beta' ? 'beta' : 'verified';
+                if (signature.status !== wanted) {
+                    throw new Error(signature.status === 'invalid'
+                        ? `market-signature-invalid:${signature.reason ?? 'invalid'}`
+                        : `market-signature:${signature.status}`);
+                }
+                if (computeSignedDigest(stagingDir) !== expect.digest) {
+                    throw new Error('market-digest-mismatch');
+                }
             }
 
             // Atomic-ish swap: move the old copy aside, move the new one in, and

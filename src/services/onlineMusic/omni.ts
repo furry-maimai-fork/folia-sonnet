@@ -627,6 +627,23 @@ export const omni = {
         return typeof requireOnlineMusicProvider(providerId).recommendations?.getDailySongs === 'function';
     },
 
+    // Whether a source is switched on here: registered providers are available in this build (there is
+    // no per-source off switch on this baseline, so registration is the switch).
+    isSourceSwitchedOn(providerId: OmniProviderId): boolean {
+        return Boolean(getOnlineMusicProvider(providerId));
+    },
+
+    // The names of a registered source, for saved playlist entries whose source may not be loaded now.
+    getProviderNaming(providerId: OmniProviderId): { displayName: string; shortName: string; shortNameKey?: string } | null {
+        const provider = getOnlineMusicProvider(providerId);
+        return provider ? { displayName: provider.displayName, shortName: provider.shortName ?? '', shortNameKey: provider.shortNameKey } : null;
+    },
+
+    // Whether the source's account has liked songs to show; stores without a likes capability never do.
+    sourceHasLikes(providerId: OmniProviderId): boolean {
+        return Boolean(getOnlineMusicProvider(providerId)?.capabilities.likes);
+    },
+
     getProviderLabel(providerId: OmniProviderId): string {
         const provider = getOnlineMusicProvider(providerId);
         return provider?.shortName || provider?.displayName || providerId;

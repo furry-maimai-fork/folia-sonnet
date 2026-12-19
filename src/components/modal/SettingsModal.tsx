@@ -22,6 +22,7 @@ import { PageHeader } from './settings/kit';
 import { GlassLayer } from './settings/kit/GlassLayer';
 import { SettingsKitThemeContext, settingsTokens } from './settings/kit/kitTheme';
 import { kitMotionTokens, useKitReducedMotion } from './settings/kit/motion';
+const ModsWindow = React.lazy(() => import('../../mods/market/ModsWindow'));
 import { parseNumberText } from './settings/kit/numberText';
 import { SETTINGS_PAGES, SETTINGS_PAGE_OPTIONS } from './settings/pages';
 import HelpPage from './settings/pages/HelpPage';
@@ -332,7 +333,8 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
 
     const [showVisPlayground, setShowVisPlayground] = useState(false);
     const [showThemePark, setShowThemePark] = useState(false);
-    const [showSceneWindow, setShowSceneWindow] = useState(false);
+const [showSceneWindow, setShowSceneWindow] = useState(false);
+const [showModsWindow, setShowModsWindow] = useState(false);
     const [showLyricFilterSettings, setShowLyricFilterSettings] = useState(false);
     const [showGlobalLyricOffset, setShowGlobalLyricOffset] = useState(false);
     const [showAiHelpPrompt, setShowAiHelpPrompt] = useState(false);
@@ -1017,6 +1019,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
         onOpenVisPlayground: () => setShowVisPlayground(true),
         onOpenThemePark: () => setShowThemePark(true),
         onOpenSceneWindow: () => setShowSceneWindow(true),
+        onOpenModsWindow: () => setShowModsWindow(true),
         onToggleTransparentPlayerBackground: resolvedToggleTransparentPlayerBackground,
         viewProps: {
             appearance: {
@@ -1406,6 +1409,16 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                     />
                 )}
             </AnimatePresence>
+
+            <React.Suspense fallback={null}>
+                {showModsWindow && (
+                    <ModsWindow
+                        isDaylight={isDaylight}
+                        theme={theme ?? null}
+                        onClose={() => closeSubviewOrModal(() => setShowModsWindow(false))}
+                    />
+                )}
+            </React.Suspense>
 
             <MarketMount />
 

@@ -240,7 +240,6 @@ const LOGIN_COPY_BY_PROVIDER: Readonly<Partial<Record<OnlineProviderId, { title:
     kugou: { title: 'home.loginTitleKugou', note: 'home.loginNoteKugou' },
     bodian: { title: 'home.loginTitleBodian', note: 'home.loginNoteBodian' },
     feiniu: { title: 'home.loginTitleFeiniu', note: 'home.loginNoteFeiniu' },
-    qishui: { title: 'home.loginTitleQishui', note: 'home.loginNoteQishui' },
 };
 const NETEASE_LOGIN_COPY = { title: 'home.loginTitle', note: 'home.loginNote' };
 

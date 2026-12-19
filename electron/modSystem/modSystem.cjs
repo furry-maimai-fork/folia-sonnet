@@ -32,7 +32,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { dialog, ipcMain, protocol, safeStorage, shell } = require('electron');
+const { dialog, ipcMain, protocol, safeStorage, shell, net } = require('electron');
 const Store = require('electron-store').default || require('electron-store');
 
 const { FOLIUM_VERSION, resolveLoadPlan, satisfiesHostRange, parseDependency, permissionGuarding } = require('./manifest.cjs');
@@ -53,6 +53,7 @@ const { createModApproval } = require('./approval.cjs');
 const { createNodeEntryRuntime } = require('./nodeEntry.cjs');
 const { createModSecrets } = require('./modSecrets.cjs');
 const { oldNameWarnings, onOldNameWarning } = require('./deprecated.cjs');
+const { createModMarket, feedbackUrlOf, resolveMarketOrigin } = require('./market.cjs');
 
 const SETTINGS_NAMESPACE = 'mods';
 
@@ -87,7 +88,10 @@ const publicSignatureState = (signature) => ({
     signedAt: signature?.signedAt ?? null,
 });
 
-const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFeatureEnabled }) => {
+const createModSystem = ({
+    app, BrowserWindow, getMainWindow, getLocaleKey, isFeatureEnabled,
+    isCommunityEnabled = null, writeCommunityEnabled = null,
+}) => {
     let store = null;
     try {
         store = new Store({ name: 'mod-system' });
@@ -225,11 +229,28 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
             : null
     );
 
+    /*
+     * Third-party mods from the user mods folders are community mods: while the switch is off they are listed
+     * but never run, and installs are refused. Mods from the development source tree are the developer's own,
+     * and an officially signed mod (verified) is always allowed.
+     */
+    const isCommunityModsEnabled = () => {
+        if (typeof isCommunityEnabled !== 'function') return true;
+        try {
+            return Boolean(isCommunityEnabled());
+        } catch {
+            return false;
+        }
+    };
+    const communityBlocks = (entry) => (
+        !isCommunityModsEnabled() && !entry.devSource && entry.signature?.status !== 'verified'
+    );
     const publicModState = (runtime) => {
         const entry = mods.get(runtime.manifest.id);
         if (!entry) {
             return null;
         }
+        const signature = publicSignatureState(entry.signature);
         return {
             id: entry.manifest.id,
             name: entry.manifest.name,
@@ -237,10 +258,20 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
             author: entry.manifest.author,
             description: entry.manifest.description,
             permissions: entry.manifest.permissions,
+            tags: [],
             experimental: entry.manifest.experimental ?? [],
             embedOrigins: entry.manifest.embedOrigins ?? [],
             folia: entry.manifest.folia ?? null,
             hasMain: Boolean(entry.manifest.main),
+            repository: entry.manifest.repository ?? null,
+            bugs: entry.manifest.bugs ?? null,
+            tier: entry.devSource ? 'repo' : 'user',
+            kind: entry.manifest.kind === 'source' ? 'source' : 'standard',
+            sources: [],
+            sourcesOff: false,
+            mainState: entry.status === 'loaded' ? 'ready' : 'none',
+            rangeOverridden: false,
+            uninstallable: !entry.devSource,
             // Client entries are only exposed for mods that are enabled and
             // loaded; the protocol handler enforces the same rule per request.
             clientUrl: entry.status === 'loaded' ? clientUrl(entry) : null,
@@ -248,8 +279,9 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
             error: entry.error,
             enabled: entry.enabled,
             trustStale: Boolean(entry.trustStale),
-            signature: publicSignatureState(entry.signature),
+            signature,
             devSource: Boolean(entry.devSource),
+            blocked: entry.communityBlocked ? 'community-off' : null,
             // Position in the dependency-resolved load plan; clients activate in this order.
             loadOrder: typeof entry.loadOrder === 'number' ? entry.loadOrder : null,
             // Folium 1.6 only: the old names the mod used (deprecated.cjs).
@@ -315,6 +347,10 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
                 trustStale: trust.trustStale,
             });
         });
+        prepared.forEach((entry) => {
+            entry.communityBlocked = communityBlocks(entry);
+            if (entry.communityBlocked) entry.enabled = false;
+        });
 
         // Only enabled mods are roots of the resolution, and a broken subgraph
         // fails only the mods inside it. A mod nobody enabled — including one
@@ -363,6 +399,7 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
             error,
             enabled: entry.enabled,
             trustStale: entry.trustStale,
+            communityBlocked: Boolean(entry.communityBlocked),
             ...buildModRuntime(entry.manifest, entry),
         });
 
@@ -435,6 +472,10 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
             if (nextMods.has(modId)) {
                 return;
             }
+            if (entry.communityBlocked) {
+                nextMods.set(modId, buildEntry(entry, 'disabled', 'community-off'));
+                return;
+            }
             const failure = plan.failures.get(modId);
             if (failure) {
                 nextMods.set(modId, buildEntry(entry, 'dependency-failed', failure.join('; ')));
@@ -479,6 +520,9 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
         }
         if (!runtime) {
             return { ok: false, error: 'mod-not-found', mods: listMods() };
+        }
+        if (enabled && communityBlocks(runtime)) {
+            return { ok: false, error: 'community-off', mods: listMods() };
         }
         if (!enabled) {
             writeTrust(modId, false, null);
@@ -633,8 +677,116 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
 
     // The user's own mods folder, and installing a .zip into it (zipInstall.cjs).
     const { getUserModsDirectory, pruneStagingDirectory, installModFromZip } = createZipInstall({
-        app, isModSystemEnabled, loadAll, emitLog, serializeError,
+        app, isModSystemEnabled, isCommunityEnabled: isCommunityModsEnabled, loadAll, emitLog, serializeError,
     });
+
+    const market = createModMarket({
+        origin: resolveMarketOrigin({ isPackaged: app.isPackaged }),
+        cacheDir: path.join(app.getPath('userData'), 'mod-market'),
+        fetchImpl: (url, init) => net.fetch(url, init),
+        installModFromZip,
+        onProgress: (progress) => sendToRenderer(IPC.fMarketProgress, progress),
+    });
+
+    const describeMarketCatalog = (result) => {
+        if (!result?.ok) return result;
+        const hostVersion = typeof app.getVersion === 'function' ? app.getVersion() : null;
+        const communityOn = isCommunityModsEnabled();
+        return {
+            ...result,
+            hostVersion,
+            catalog: {
+                ...result.catalog,
+                mods: result.catalog.mods.map((entry) => {
+                    let hostRange = 'ok';
+                    if (entry.folia) {
+                        try {
+                            hostRange = satisfiesHostRange(hostVersion, entry.folia) ? 'ok' : 'too-old';
+                        } catch {
+                            hostRange = 'invalid';
+                        }
+                    }
+                    return {
+                        ...entry,
+                        hostRange,
+                        communityBlocked: !communityOn && !(entry.origin === 'official' && entry.channel === 'release' && entry.kind === 'source'),
+                    };
+                }),
+            },
+        };
+    };
+
+    const confirmCommunityMods = async () => {
+        const win = getMainWindowSafe();
+        const zh = String(getLocaleKey?.() ?? '').toLowerCase().startsWith('zh');
+        const options = {
+            type: 'warning',
+            title: zh ? '启用社区模组' : 'Enable community mods',
+            message: zh ? '启用第三方社区模组？' : 'Enable third-party community mods?',
+            detail: zh
+                ? '社区模组是未经官方审查的第三方代码，运行后拥有与 Folia 相同的权限，可读写文件、访问网络并修改设置。仅启用你信任的模组。'
+                : 'Community mods are third-party code not reviewed by Folia. They run with the full privileges of the app: they can read and write local files, access the network, and change settings. Only enable mods you trust.',
+            buttons: [zh ? '取消' : 'Cancel', zh ? '启用社区模组' : 'Enable community mods'],
+            defaultId: 0,
+            cancelId: 0,
+        };
+        const result = win && !win.isDestroyed()
+            ? await dialog.showMessageBox(win, options)
+            : await dialog.showMessageBox(options);
+        return result.response === 1;
+    };
+
+    const setCommunityMods = async (enabled) => {
+        const wanted = Boolean(enabled);
+        if (typeof writeCommunityEnabled !== 'function') {
+            return { ok: false, error: 'community-unavailable', enabled: isCommunityModsEnabled() };
+        }
+        if (wanted === isCommunityModsEnabled()) {
+            return { ok: true, enabled: wanted, mods: listMods() };
+        }
+        if (wanted && !(await confirmCommunityMods())) {
+            return { ok: false, error: 'community-declined', enabled: false, mods: listMods() };
+        }
+        writeCommunityEnabled(wanted);
+        sendToRenderer(IPC.fCommunityChanged, { enabled: wanted });
+        console.info(`[Mods] community mods switched ${wanted ? 'on' : 'off'}`);
+        return { ok: true, enabled: wanted, mods: loadAll() };
+    };
+
+    const uninstallMod = async (modId) => {
+        if (typeof modId !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(modId)) {
+            return { ok: false, error: 'mod-not-found' };
+        }
+        const runtime = mods.get(modId);
+        if (runtime?.devSource) {
+            return { ok: false, error: 'mod-not-uninstallable' };
+        }
+        const target = path.join(getUserModsDirectory(), modId);
+        const root = getUserModsDirectory();
+        if (!target.startsWith(root + path.sep) || !fs.existsSync(target)) {
+            return { ok: false, error: 'mod-not-found' };
+        }
+        const win = getMainWindowSafe();
+        const zh = String(getLocaleKey?.() ?? '').toLowerCase().startsWith('zh');
+        const options = {
+            type: 'warning',
+            title: zh ? '卸载模组' : 'Uninstall mod',
+            message: zh ? `卸载模组「${modId}」？` : `Uninstall the mod "${modId}"?`,
+            buttons: [zh ? '取消' : 'Cancel', zh ? '卸载' : 'Uninstall'],
+            defaultId: 0,
+            cancelId: 0,
+        };
+        const answer = win && !win.isDestroyed()
+            ? await dialog.showMessageBox(win, options)
+            : await dialog.showMessageBox(options);
+        if (answer.response !== 1) return { ok: false, error: 'uninstall-declined' };
+        try {
+            fs.rmSync(target, { recursive: true, force: true });
+            return { ok: true, id: modId, mods: loadAll() };
+        } catch (error) {
+            return { ok: false, error: serializeError(error) };
+        }
+    };
 
     const openModsDirectory = async () => {
         try {
@@ -729,6 +881,13 @@ const createModSystem = ({ app, BrowserWindow, getMainWindow, getLocaleKey, isFe
         handle(IPC.ffmpegStatus, async () => ({ ffmpeg: await probeFfmpeg() }));
         handle(IPC.openDirectory, () => openModsDirectory());
         handle(IPC.installZip, (_event, zipPath) => installModFromZip(zipPath));
+        handle(IPC.setCommunity, (_event, enabled) => setCommunityMods(enabled));
+        handle(IPC.uninstall, (_event, modId) => uninstallMod(modId));
+        handle(IPC.allowExpiredRange, () => ({ ok: false, error: 'range-override-unavailable' }));
+        handle(IPC.revokeExpiredRange, () => ({ ok: false, error: 'range-override-unavailable' }));
+        handle(IPC.marketCatalog, async (_event, options) => describeMarketCatalog(await market.getCatalog({ force: Boolean(options?.force) })));
+        handle(IPC.marketReadme, (_event, url) => market.getReadme(url));
+        handle(IPC.marketInstall, (_event, modId) => market.install(modId));
         handle(IPC.storageUsage, (_event, modId) => getModStorageUsage(modId));
         handle(IPC.clearCache, (_event, modId) => clearModCache(modId));
         // What the gate counted for each mod's Node entry, for the mod's row in Settings.

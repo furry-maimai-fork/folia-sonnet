@@ -3,16 +3,19 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
     CalendarPlus,
     Check,
+    Compass,
     DiscAlbum,
     Folder,
     FoldHorizontal,
+    Hash,
     History,
     LayoutGrid,
     ListFilter,
     Library,
+    ListMusic,
     Maximize2,
     MicVocal,
-    Minimize2,
+    Radio,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { BravaisLayer, BravaisSeamTab } from './bravaisLayer';
@@ -30,7 +33,6 @@ import BravaisSeamFilterField from './BravaisSeamFilterField';
 import { useBravaisUiStore } from './bravaisUiStore';
 import { openBravaisFilter } from './useBravaisSeamFilter';
 import './bravaisHome.css';
-import { Button } from '../../../components/ui';
 
 // src/library/suites/bravais/BravaisSeamHome.tsx
 // 首页窄缝 / 首页书脊（设计稿 §5「开合」、§10.5）：折叠、竖排「书库」、页签（五个一级页签，竖排并列成一排书脊）、
@@ -88,17 +90,24 @@ export const BravaisSeamAccountSlot: React.FC<{ account: BravaisHomeAccount; com
     </div>
 );
 
-/** 二级切换的图标（本地四行与 Navidrome 的 section 按 key 取；未知的 key 用 LayoutGrid）。 */
+export const seamTabClassName = (tab: BravaisSeamTab) => `bravais-seam-home-tab${tab.active ? ' is-active' : ''}`;
+
+/** 二级切换的图标（在线组的页、本地四行与 Navidrome 的 section 按 key 取；未知的 key 用 LayoutGrid）。 */
 const SECTION_ICONS: Record<string, React.ComponentType<{ 'aria-hidden'?: boolean }>> = {
+    playlist: ListMusic,
+    radio: Radio,
+    explore: Compass,
     folders: Folder,
     albums: DiscAlbum,
     artists: MicVocal,
     playlists: Library,
     'recently-added': CalendarPlus,
     'recently-played': History,
+    // 首页 Folia 的标签页签（速记簿「时刻」里打的标签）。
+    tags: Hash,
 };
 
-const SectionIcon: React.FC<{ section: BravaisHomeSection }> = ({ section }) => {
+export const SectionIcon: React.FC<{ section: BravaisHomeSection }> = ({ section }) => {
     const Icon = SECTION_ICONS[section.key] ?? LayoutGrid;
     return <Icon aria-hidden />;
 };
@@ -146,7 +155,8 @@ export const HomeSeamSections: React.FC<{
                     role="tab"
                     aria-selected={section.active}
                     aria-label={section.label}
-                    title={section.label}
+                    title={section.title ?? section.label}
+                    disabled={section.disabled}
                     data-bravais-section={section.key}
                     className={`bravais-seam-section${section.active ? ' is-active' : ''}`}
                     onClick={() => onSelect?.(section.key)}
@@ -198,8 +208,9 @@ export const HomeSeamShortcuts: React.FC<{
                 {shortcuts.map(shortcut => (measure ? (
                     <span key={shortcut.special} className="bravais-seam-shortcut"><span className="is-label">{name(shortcut)}</span></span>
                 ) : (
-                    <Button
+                    <button
                         key={shortcut.special}
+                        type="button"
                         className="bravais-seam-shortcut"
                         data-bravais-seam-action={`shortcut-${shortcut.special}`}
                         data-bravais-shortcut={shortcut.special}
@@ -208,7 +219,7 @@ export const HomeSeamShortcuts: React.FC<{
                         onClick={() => (onOpen ? onOpen(shortcut) : shortcut.open())}
                     >
                         <span className="is-label" aria-hidden>{name(shortcut)}</span>
-                    </Button>
+                    </button>
                 )))}
                 {entries?.map(entry => (measure ? (
                     <span key={entry.id} className="bravais-seam-shortcut"><span className="is-label">{entry.label}</span></span>
@@ -248,25 +259,26 @@ const HomeSeamHead: React.FC<{
                 {lead}
                 {tabs.length > 0 && (measure ? (
                     <div className="bravais-seam-tabs">
-                        {tabs.map(tab => <span key={tab.key} className="bravais-seam-home-tab">{tab.label}</span>)}
+                        {tabs.map(tab => <span key={tab.key} className={seamTabClassName({ ...tab, active: false })}>{tab.label}</span>)}
                     </div>
                 ) : (
                     <div className={`bravais-seam-tabs${shorts ? ' is-short' : ''}`} role="tablist" aria-label={title} aria-orientation="vertical">
                         {tabs.map((tab, index) => (
-                            <Button
+                            <button
                                 key={tab.key}
+                                type="button"
                                 role="tab"
                                 aria-selected={tab.active}
                                 aria-label={shorts ? tab.label : undefined}
-                                title={tab.label}
+                                title={tab.title ?? tab.label}
                                 disabled={tab.disabled}
                                 data-bravais-tab={tab.key}
                                 data-bravais-tab-short={shorts ? 'true' : undefined}
-                                className={`bravais-seam-home-tab${tab.active ? ' is-active' : ''}`}
+                                className={seamTabClassName(tab)}
                                 onClick={() => onSelectTab?.(tab.key)}
                             >
                                 {shorts ? shorts[index] : tab.label}
-                            </Button>
+                            </button>
                         ))}
                     </div>
                 ))}
@@ -322,29 +334,11 @@ const BravaisSeamHome: React.FC<{
     // 缩减级别变了（标题隐藏、页签缩成一个字、入口挪进 / 挪出菜单）：页头与切换位淡入新的样子，不硬切。
     useBravaisSeamFade(`${level}|${shortcutsInColumn}`, headRef, slotRef, jumpsRef);
     const expand = () => setLevel('full');
-    // fb12（用户实测：书脊上的「展开」之后缝里没有缩回去的按钮）：首页窄缝里加一颗「缩回书脊」，
-    // 与「折叠」并排在页签列上方那一行；书脊上的「展开」与它互为反操作（spine ↔ full）。
-    const collapseToSpine = () => setLevel('spine');
-    const shrinkButton = (
-        <Button className="bravais-seam-icon" data-bravais-seam-action="shrink"
-            onClick={collapseToSpine}
-            aria-label={t('libraryBravais.seamSpine')} title={t('libraryBravais.seamSpine')}>
-            <Minimize2 aria-hidden />
-        </Button>
-    );
     const foldButton = (
-        <Button className="bravais-seam-icon" data-bravais-seam-action="hide" onClick={() => setLevel('hidden')}
+        <button type="button" className="bravais-seam-icon" data-bravais-seam-action="hide" onClick={() => setLevel('hidden')}
             aria-label={t('libraryBravais.seamFold')} title={t('libraryBravais.seamFold')}>
             <FoldHorizontal aria-hidden />
-        </Button>
-    );
-    // 书脊档已经在最窄了：缩回按钮只在首页窄缝里有，测量副本也按这个形状量。
-    const lead = <div className="bravais-seam-home-lead">{!compact && shrinkButton}{foldButton}</div>;
-    const leadMeasure = (
-        <div className="bravais-seam-home-lead">
-            {!compact && <span className="bravais-seam-icon" />}
-            <span className="bravais-seam-icon" />
-        </div>
+        </button>
     );
     return (
         <div className={`bravais-seam-home${compact ? ' is-compact' : ''}${short ? ' has-short-tabs' : ''}`} data-bravais-home-seam
@@ -353,7 +347,7 @@ const BravaisSeamHome: React.FC<{
                 <div className="bravais-seam-home-nav-content">
                     <div ref={headRef}>
                         <HomeSeamHead title={seam.title} hideTitle={level !== 'titled'} tabs={tabs} shorts={short ? shortLabels : null}
-                            lead={lead} onSelectTab={seam.onSelectTab} />
+                            lead={foldButton} onSelectTab={seam.onSelectTab} />
                     </div>
                     {/* fb3：中段在页头与工具格之间的剩余空间里竖直居中。 */}
                     <div ref={middleRef} className="bravais-seam-home-middle">
@@ -368,11 +362,11 @@ const BravaisSeamHome: React.FC<{
                                 {home?.manage && (
                                     <motion.div key="manage" className="bravais-seam-manage" data-bravais-manage={home.manage.mode} {...reveal}>
                                         <span>{home.manage.title}</span>
-                                        <Button aria-pressed={home.manage.mode === 'manage-hidden-only'} data-bravais-seam-action="hidden-only"
+                                        <button type="button" aria-pressed={home.manage.mode === 'manage-hidden-only'} data-bravais-seam-action="hidden-only"
                                             className={home.manage.mode === 'manage-hidden-only' ? 'is-active' : undefined} onClick={home.manage.onToggleHiddenOnly}>
                                             {home.manage.mode === 'manage-hidden-only' && <Check aria-hidden />}{home.manage.hiddenOnlyLabel}
-                                        </Button>
-                                        <Button data-bravais-seam-action="manage-done" onClick={home.manage.onDone}>{home.manage.doneLabel}</Button>
+                                        </button>
+                                        <button type="button" data-bravais-seam-action="manage-done" onClick={home.manage.onDone}>{home.manage.doneLabel}</button>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -391,11 +385,11 @@ const BravaisSeamHome: React.FC<{
                 fb2 第二轮：两份——带标题的全名页头、不带标题的全名页头。fb3：再加一份全名二级切换（容器常在）。 */}
             <div ref={titledHeadRef} className="bravais-seam-home-measure" aria-hidden>
                 <HomeSeamHead title={seam.title} hideTitle={false} tabs={tabs} shorts={null} measure
-                    lead={leadMeasure} />
+                    lead={<span className="bravais-seam-icon" />} />
             </div>
             <div ref={bareHeadRef} className="bravais-seam-home-measure" aria-hidden>
                 <HomeSeamHead title={seam.title} hideTitle tabs={tabs} shorts={null} measure
-                    lead={leadMeasure} />
+                    lead={<span className="bravais-seam-icon" />} />
             </div>
             {/* 全名二级切换的测量副本；直达入口一列的测量副本（fb11：入口贴在中段底部，单独量）。 */}
             <div ref={fullSlotRef} className="bravais-seam-home-measure" aria-hidden>
@@ -416,10 +410,10 @@ const BravaisSeamHome: React.FC<{
                 )}
             </AnimatePresence>
             {seam.filter?.query && compact && (
-                <Button className="bravais-seam-icon is-filtering" data-bravais-seam-action="filter" onClick={openBravaisFilter}
+                <button type="button" className="bravais-seam-icon is-filtering" data-bravais-seam-action="filter" onClick={openBravaisFilter}
                     aria-label={seam.filter.placeholder} title={`${seam.filter.placeholder} · ${seam.filter.query}`}>
                     <ListFilter aria-hidden />
-                </Button>
+                </button>
             )}
             {/* fb4：账户入口贴在工具格正上方（不在中段），平台列表从它往上弹出、盖在导航区上。 */}
             {home?.account && <BravaisSeamAccountSlot account={home.account} compact={compact} />}
@@ -429,10 +423,10 @@ const BravaisSeamHome: React.FC<{
                     menuEntries={entries && !shortcutsInColumn ? entries : null} pageLimit={fit.pageRows * pageLayout.columns} />
             )}
             {compact && (
-                <Button className="bravais-seam-icon" data-bravais-seam-action="expand" onClick={expand}
+                <button type="button" className="bravais-seam-icon" data-bravais-seam-action="expand" onClick={expand}
                     aria-label={t('libraryBravais.seamExpand')} title={t('libraryBravais.seamExpand')}>
                     <Maximize2 aria-hidden />
-                </Button>
+                </button>
             )}
         </div>
     );

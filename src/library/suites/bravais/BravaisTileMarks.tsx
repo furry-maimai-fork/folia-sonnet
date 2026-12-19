@@ -1,15 +1,15 @@
 import React, { type MouseEvent } from 'react';
-import { Check, Eye, EyeOff } from 'lucide-react';
+import { Check, Eye, EyeOff, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { BravaisItem } from './bravaisLayer';
 import { BRAVAIS_SPECIAL_ICONS } from './bravaisSpecialIcons';
-import { Button } from '../../../components/ui';
 
 // src/library/suites/bravais/BravaisTileMarks.tsx
 // 首页磁贴右上角的两种记号（B9，设计稿 §10.5）：
 // - 眼睛按钮：只有歌单类卡片有（core 判定可隐藏），平时悬停才出现，管理隐藏视图里常驻（stage 根节点的
 //   is-managing-hidden）；点它切换隐藏（directory-toggle-hidden），不冒泡到磁贴的点击。
 // - 勾：批量模式里选中的卡片（未选中的由磁贴本身灰度 + 半透明）。
+// - X：集合页删除模式里的歌曲磁贴（item.removable），常驻；点它把这首移出歌单（进草稿，见 useBravaisDeleteMode）。
 // 左上角的类型标签也在这里（BravaisTileBadge）：特殊集合的标签是强调色底 + 小图标。
 
 /**
@@ -35,10 +35,16 @@ export const BravaisTileBadge: React.FC<{ item: BravaisItem; current: boolean }>
 type BravaisTileMarksProps = {
     item: BravaisItem;
     onToggleHidden?: () => void;
+    onRemove?: () => void;
 };
 
-const BravaisTileMarks: React.FC<BravaisTileMarksProps> = ({ item, onToggleHidden }) => {
+const BravaisTileMarks: React.FC<BravaisTileMarksProps> = ({ item, onToggleHidden, onRemove }) => {
     const { t } = useTranslation();
+    const removeLabel = t('libraryBravaisCollection.deleteModeRemoveItem', { title: item.title });
+    const remove = (event: MouseEvent<HTMLButtonElement>) => {
+        event.stopPropagation();
+        onRemove?.();
+    };
     const hidden = Boolean(item.hidden);
     const label = t(hidden ? 'libraryBravaisHome.unhide' : 'libraryBravaisHome.hide');
     const toggle = (event: MouseEvent<HTMLButtonElement>) => {
@@ -48,7 +54,8 @@ const BravaisTileMarks: React.FC<BravaisTileMarksProps> = ({ item, onToggleHidde
     return (
         <>
             {item.hideable && onToggleHidden && (
-                <Button
+                <button
+                    type="button"
                     className={`bravais-tile-eye${hidden ? ' is-hidden' : ''}`}
                     data-bravais-action="toggle-hidden"
                     aria-pressed={hidden}
@@ -57,7 +64,21 @@ const BravaisTileMarks: React.FC<BravaisTileMarksProps> = ({ item, onToggleHidde
                     onClick={toggle}
                 >
                     {hidden ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
-                </Button>
+                </button>
+            )}
+            {item.removable && onRemove && (
+                <button
+                    type="button"
+                    className="bravais-tile-remove"
+                    data-bravais-action="remove-entry"
+                    aria-label={removeLabel}
+                    title={removeLabel}
+                    tabIndex={-1}
+                    onClick={remove}
+                    onDoubleClick={event => event.stopPropagation()}
+                >
+                    <X aria-hidden />
+                </button>
             )}
             {item.selected && (
                 <span className="bravais-tile-check" data-bravais-selected aria-hidden>

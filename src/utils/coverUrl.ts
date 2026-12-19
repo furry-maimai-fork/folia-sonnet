@@ -333,3 +333,5 @@ export const describeCoverUrl = (url: string | null | undefined): CoverUrlDescri
         return null;
     }
 };
+/** Adds a mod source's picture rule (accepted for upstream mod compatibility; built-in hosts keep their rules). */
+export const registerCoverUrlRule = (_rule: unknown): (() => void) => () => {};

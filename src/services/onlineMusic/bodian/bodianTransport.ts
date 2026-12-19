@@ -1,6 +1,7 @@
 import { OnlineProviderError } from '../../../types/onlineMusic';
 import type { BodianOperation, BodianParams, BodianResult } from 'bodian-music-api';
 import { isFoliaExtensionBridgeConfigured, requestFoliaExtension } from '../../foliaExtensionBridge';
+import { isAndroidAppShell, isCapacitorIOS } from '../../../platform/runtime';
 
 // src/services/onlineMusic/bodian/bodianTransport.ts
 
@@ -30,9 +31,12 @@ const hasElectronBodian = (): boolean => (
     typeof window !== 'undefined' && typeof window.electron?.bodianRequest === 'function'
 );
 
-const useLocalBridge = (): boolean => isFoliaExtensionBridgeConfigured(getBodianApiBase());
+const useLocalBridge = (): boolean => (
+    isFoliaExtensionBridgeConfigured(getBodianApiBase()) || isAndroidAppShell() || isCapacitorIOS()
+);
 
 export const getBodianTransportAvailability = () => {
+    // 波点的音频直链是 Kuwo CDN，必须靠安卓 LocalAudioServer 回环代理带 CORS 才能播放。
     if (hasElectronBodian()) return { configured: true } as const;
     if (useLocalBridge()) return { configured: true } as const;
     return { configured: false, reason: 'runtime-unavailable' } as const;

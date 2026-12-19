@@ -35,7 +35,8 @@ type StudioWindowProps = {
     /** At the right end of the header. */
     actions?: React.ReactNode;
     /** The left part: the sample, and what belongs under it. A column; a child with a height of 100% or `flex-1` fills it. */
-    stage: React.ReactNode;
+    /** Left out, the window has no stage or column: `children` gets the whole body. */
+    stage?: React.ReactNode;
     /** The right column, a bare box 420px wide: tabs at the top and a part that scrolls (StudioColumnBody), or a column that brings both. */
     children: React.ReactNode;
     /**
@@ -208,6 +209,9 @@ const glassOn = useGlassSurfaceSettingsStore(state => state.liquidGlassEnabled);
                         <div className="flex min-w-0 flex-1 items-center gap-2">{slot}</div>
                         {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
                     </header>
+                    {stage === undefined ? (
+                        <div inert={hasOver} className="min-h-0 min-w-0 overflow-hidden">{children}</div>
+                    ) : (
                     <div inert={hasOver} className="st-scroll flex min-h-0 flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:overflow-hidden">
                         {/*
                          * The stage's height below `lg`.
@@ -222,6 +226,7 @@ const glassOn = useGlassSurfaceSettingsStore(state => state.liquidGlassEnabled);
                             {children}
                         </aside>
                     </div>
+                    )}
                     {hasOver && <div ref={overRef} className="contents">{over}</div>}
                 </SettingsKitThemeContext.Provider>
             </motion.div>

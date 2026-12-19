@@ -3,6 +3,8 @@
 exports[`store contract > keeps every localStorage key the stores read or write 1`] = `
 [
   "active_online_provider_id",
+  "add_to_playlist_last_folia_playlist",
+  "add_to_playlist_last_pane",
   "auto_hide_player_chrome",
   "background_opacity",
   "background_silent_skip",
@@ -101,7 +103,6 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "folia_prebuild_tracks",
   "folia_scratchpad_entries",
   "folia_search_history_v1",
-  "folia_swarm_splash_enabled",
   "folia_transition_animation",
   "folia_transition_animation_card",
   "folia_transition_effect",
@@ -149,6 +150,7 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "library_suite_prompt_seen",
   "library_wall_backdrop_blur",
   "library_wall_backdrop_lyrics",
+  "library_wall_home_finite",
   "library_wall_look",
   "library_wall_seam_clear",
   "library_wall_seam_direction",
@@ -196,6 +198,7 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "playback_entry_view",
   "playback_entry_view_chosen",
   "player_bottom_bar_offset",
+  "player_capsule_island",
   "player_chrome_hidden",
   "player_control_slot_primary",
   "player_control_slot_secondary",

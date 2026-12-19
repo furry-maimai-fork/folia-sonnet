@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { LocalLibraryGroup, LocalPlaylist, LocalSong } from '../../../types';
+import type { LocalLibraryGroup, LocalSong } from '../../../types';
 import type { LibraryDirectoryBatchConfig, LibraryDirectoryBatchController, LibraryDirectoryNode, LibraryDirectorySelectionType } from '../directory/directory.contract';
 import type { LibraryLocalCatalogSnapshot } from './home.contract';
 import type { LibraryHomeCard, LibraryLocalDirectoryTreesResource, LibraryLocalDirectoryTreesSnapshot } from './homeModel.contract';
@@ -16,17 +16,11 @@ import {
 import { getLocalCoverAssetUrl } from '../../../services/localCoverAssetUrl';
 import { applyLocalCollectionCoverOverrides } from '../collection/cover/localCollectionCover';
 import { useLocalCollectionCoverUrls } from '../collection/cover/useLocalCollectionCoverUrls';
-import { backfillLocalCovers } from '../../../services/localCoverBackfill';
 
 // src/library/core/home/useLibraryHomeLocal.ts
-// 本地页签的模型：四组条目（core/home/localHomeModel，曲库实体用宿主那份 catalog）、四个 section 的文案与卡片、
+// 本地页签的模型：三组条目（core/home/localHomeModel，曲库实体用宿主那份 catalog）、三个 section 的文案与卡片、
 // 当前 section 与它的批量类型；以及本地文件夹树（首页宿主持有的 core/directory/localDirectoryTrees.service，跟着曲库重读）。
-// 文件夹、专辑、歌单设了自定义封面的（core/collection/cover），分组与卡片带的是那张封面。
-
-/** 一次补多少首歌的封面。开屏时不该对着一整屏卡片发几十个请求。 */
-const COVER_BACKFILL_LIMIT = 12;
-/** 一次最多给多少首歌去联网要封面 —— 本地抽封面是便宜的 IO，联网不是。 */
-const ONLINE_COVER_FETCH_LIMIT = 8;
+// 文件夹、专辑设了自定义封面的（core/collection/cover），分组与卡片带的是那张封面。Folia 聚合歌单的列表在 useLibraryHomeFolia。
 
 export type LibraryHomeLocalSection = {
     key: LocalHomeSectionKey;
@@ -46,12 +40,10 @@ export type LibraryHomeLocal = {
 
 export const useLibraryHomeLocal = ({
     localSongs,
-    localPlaylists,
     catalog,
     activeRow,
 }: {
     localSongs: LocalSong[];
-    localPlaylists: LocalPlaylist[];
     /** 宿主的曲库实体快照（与应用其它地方同一份；没读好时按歌曲的原始标签分组）。 */
     catalog: LibraryLocalCatalogSnapshot;
     activeRow: number;
@@ -60,18 +52,16 @@ export const useLibraryHomeLocal = ({
     const { ready, entities, assignments } = catalog;
     const builtGroups = useMemo(() => buildLocalHomeGroups(
         localSongs,
-        localPlaylists,
         t,
         ready ? { entities, assignments } : undefined,
         getLocalCoverAssetUrl,
-    ), [assignments, entities, localPlaylists, localSongs, ready, t]);
+    ), [assignments, entities, localSongs, ready, t]);
     // 自定义封面盖在自动封面上：分组本身照旧按歌推出来，换封面不必重新分组。
     const coverOverrides = useLocalCollectionCoverUrls();
     const groups = useMemo(() => ({
         folders: applyLocalCollectionCoverOverrides(builtGroups.folders, coverOverrides),
         albums: applyLocalCollectionCoverOverrides(builtGroups.albums, coverOverrides),
         artists: builtGroups.artists,
-        playlists: applyLocalCollectionCoverOverrides(builtGroups.playlists, coverOverrides),
     }), [builtGroups, coverOverrides]);
 
     const sections = useMemo<LibraryHomeLocalSection[]>(() => LOCAL_HOME_SECTIONS.map(section => {
@@ -88,34 +78,6 @@ export const useLibraryHomeLocal = ({
 
     const activeKey = localHomeSectionOfRow(activeRow).key;
     const activeSection = sections.find(section => section.key === activeKey) ?? sections[0];
-
-    /*
-     * 补封面：本地歌的内嵌封面原本只在导入和播放那一刻抽，从没打开过的歌单因此一直是空白
-     * 卡片 —— 点开一次才有。这里从当前分组里挑几首还没有封面的排进队列，抽到之后界面自己
-     * 会重建（见 services/localCoverBackfill）。只在首页本地页签做，别的地方不付这份 IO。
-     *
-     * 两件事原来都收得太紧，于是「占位色」补不完：
-     *
-     * 1. **每组只取前 2 首**。一个专辑 / 歌单里几十首歌，只有开头两首会被考虑，
-     *    剩下的不管等多久都不会自动有封面。改成整组摊平，由 limit 决定碰多少首。
-     * 2. **只抽内嵌、不联网**。文件里压根没有内嵌封面的歌，`ensureLocalSongCoverAsset`
-     *    对它就到头了，而联网那条路只挂在导入 / 扫描上 —— 平时打开资料库根本不跑。
-     *    这里开 `fallbackToOnline`，让本地抽不出来那部分继续走在线匹配。
-     *
-     * 候选是「看上去还没封面」的歌：已经有在线封面的不占名额，否则一次 12 个名额
-     * 全被「有在线封面、只是文件里没内嵌图」的歌吃掉，真正空白的那些排不上。
-     */
-    useEffect(() => {
-        const candidates = sections
-            .flatMap(section => section.groups)
-            .flatMap(group => group.songs)
-            .filter(song => !song.localCoverAssetId && !song.onlineMetadata?.coverUrl);
-        backfillLocalCovers(candidates, COVER_BACKFILL_LIMIT, {
-            fallbackToOnline: true,
-            onlineLimit: ONLINE_COVER_FETCH_LIMIT,
-        });
-    }, [sections]);
-
     return {
         sections,
         activeSection,

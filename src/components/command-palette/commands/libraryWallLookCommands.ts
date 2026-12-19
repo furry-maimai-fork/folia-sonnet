@@ -1,4 +1,4 @@
-import { Blinds, Captions, Droplets, GalleryVerticalEnd, Grid2x2, Palette, Rows3, SquareDashed } from 'lucide-react';
+import { Blinds, Captions, Droplets, Frame, GalleryVerticalEnd, Grid2x2, Palette, Rows3, SquareDashed } from 'lucide-react';
 import type { CommandPaletteCommand, CommandPaletteContext } from '../types';
 import { createSettingsAnchorCommand, createToggleCommand, defineCommand } from '../commandFactories';
 import {
@@ -63,6 +63,15 @@ export const libraryWallLookCommands: CommandPaletteCommand[] = [
         placeholder: context => context.shared.t('commandPalette.pickerFilterPlaceholder', 'Type to filter, then click or press Enter'),
         execute: () => false,
     }),
+    createToggleCommand(
+        'library-wall-home-finite-toggle',
+        'settings',
+        'Finite home wall',
+        'Lay the home wall out once without repeating, so dragging stops at its edges',
+        ['finite wall', 'no repeat', 'no loop', 'home wall', 'bravais', '有限墙', '不重复', '不循环', '首页墙'],
+        context => context.settings.toggleLibraryWallHomeFinite(),
+        { icon: Frame, isAvailable: isLibraryWallLookCommandAvailable },
+    ),
     createToggleCommand(
         'library-wall-stack-edges-toggle',
         'settings',

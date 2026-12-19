@@ -5,6 +5,7 @@ import type { CollectionResourceKind } from '../../shared/resource.contract';
 import type { LibraryCapability } from '../../shared/capability.contract';
 import type { LibraryMutationPort } from '../../shared/ports.contract';
 import { supportsLocalCollectionCover } from '../cover/localCollectionCover';
+import { getPlaybackSongKey } from '../../../../utils/appPlaybackGuards';
 import type {
     CollectionMutationBranches,
     CollectionMutationCapabilities,
@@ -16,6 +17,12 @@ import type {
 // （isLocalPlaylistCollection、canEditOwnedPlaylist、showSubscribeButton……），网格、TUI 与命令面板
 // 都问这里，同一个集合给出同一个答案。纯函数：要问 provider 的（能不能改歌单、能不能订阅、是不是云盘）
 // 由调用方算好传进来。
+
+/** A song's entry key in a Folia playlist: local songs use their library id, other sources the playback key. */
+export const foliaPlaylistEntryKeyOf = (track: SongResult): string => {
+    const localSongId = (track as UnifiedSong).localRef?.songId;
+    return localSongId ? `local:${localSongId}` : getPlaybackSongKey(track);
+};
 
 export type CollectionMutationBranchInput = {
     descriptor: LibraryCollectionDescriptor | null;

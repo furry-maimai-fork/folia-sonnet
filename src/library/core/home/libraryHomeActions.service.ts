@@ -1,4 +1,4 @@
-import type { PersonalFmLaunch, PersonalFmSelection } from '../../../types/personalFm';
+import type { PersonalFmLaunch } from '../../../types/personalFm';
 import type { LocalLibraryGroup } from '../../../types';
 import type { NavidromeGridViewCollectionType } from '../collection/collection.contract';
 import type {
@@ -94,29 +94,6 @@ export const createLibraryHomeActions = (port: LibraryHomePort): LibraryHomeActi
             }
         },
 
-        scanDeviceMusic: async () => {
-            if (isHomeImportBusy(snapshot)) return BUSY;
-            // ⚠ 宿主没接这条能力时要**说出来**。以前这里是静默 return：按钮点了没反应、
-            // 不申请权限、也不提示，看着就像界面坏了（安卓上「扫描设备音乐」就是这样
-            // 静了很久 —— 能力没接进 port，而失败又不吭声）。
-            if (typeof port.scanDeviceMusic !== 'function') {
-                port.notify({ kind: 'alert', message: { key: 'localMusic.scanDeviceUnavailable' } });
-                return UNSUPPORTED;
-            }
-            patch({ scanningDevice: true });
-            try {
-                const imported = await port.scanDeviceMusic();
-                if (imported > 0) void port.refreshLocalSongs();
-                return OK;
-            } catch (error) {
-                console.error('[LibraryHome] Failed to scan device music:', error);
-                port.notify({ kind: 'alert', message: { key: 'localMusic.scanDeviceFailed' } });
-                return FAILED;
-            } finally {
-                patch({ scanningDevice: false });
-            }
-        },
-
         refreshFolders: async () => {
             if (isHomeImportBusy(snapshot)) return BUSY;
             patch({ refreshingFolders: true });
@@ -137,6 +114,10 @@ export const createLibraryHomeActions = (port: LibraryHomePort): LibraryHomeActi
             patch({ importingPlaylist: true });
             try {
                 const result = await port.importPlaylistFile(file);
+                if (result.reported) {
+                    if (result.playlistName) await port.refreshLocalSongs();
+                    return result.playlistName ? OK : FAILED;
+                }
                 if (!result.playlistName) {
                     port.notify({ kind: 'status', type: 'error', message: { key: 'localMusic.playlistImportNoMatches' } });
                     return FAILED;
@@ -156,77 +137,9 @@ export const createLibraryHomeActions = (port: LibraryHomePort): LibraryHomeActi
             }
         },
 
-        /**
-         * 从本地曲库删歌。与导入共用「忙」：正在导入时删会让两边看到的曲库不一致
-         * （删掉的歌可能正被重扫带回来），所以直接回 busy。
-         */
-        deleteLocalSongs: async (songIds) => {
-            const ids = Array.from(new Set(songIds));
-            if (ids.length === 0) return OK;
-            if (isHomeImportBusy(snapshot)) return BUSY;
-            await port.deleteLocalSongs(ids);
-            await port.refreshLocalSongs();
-            port.notify({
-                kind: 'status',
-                type: 'success',
-                message: { key: 'localMusic.songsRemoved', values: { count: ids.length } },
-            });
-            return OK;
-        },
-
-        /**
-         * 给本地歌曲改名。不跟导入共用「忙」：改名只动一首、也不重扫目录，导入进行中改也不会
-         * 让两边看到的曲库打架（导入按路径认歌，改名后路径是同步改过的）。
-         */
-        renameLocalSong: async (songId, name) => {
-            try {
-                const result = await port.renameLocalSong(songId, name);
-                if (!result.ok) {
-                    port.notify({
-                        kind: 'status',
-                        type: 'error',
-                        message: {
-                            key: result.reason === 'conflict'
-                                ? 'localMusic.renameNameTaken'
-                                : result.reason === 'invalid'
-                                    ? 'localMusic.renameInvalidName'
-                                    : 'localMusic.renameFailed',
-                        },
-                    });
-                    return FAILED;
-                }
-                await port.refreshLocalSongs();
-                // 磁盘文件没改成也算成功：安卓改不了文件名、桌面可能是文件夹授权失效，
-                // 这两种情况只改了显示名，得跟用户说清楚。
-                port.notify({
-                    kind: 'status',
-                    type: result.renamedFile ? 'success' : 'info',
-                    message: {
-                        key: result.renamedFile ? 'localMusic.renameSuccessFile' : 'localMusic.renameSuccessTitle',
-                        values: { name: result.title },
-                    },
-                });
-                return OK;
-            } catch (error) {
-                console.error('[LibraryHome] Failed to rename local song:', error);
-                port.notify({ kind: 'status', type: 'error', message: { key: 'localMusic.renameFailed' } });
-                return FAILED;
-            }
-        },
-
         playPersonalFm,
 
-        /**
-         * 打开在线卡片。`providerId` 是**当前平台**，只有单平台视图里才是卡片的归属平台。
-         *
-         * 「全部」视图把各家的歌单合在一屏，每张卡自己来自哪家记在 `sourceProviderId` 上（见
-         * homeModel.contract 的注释）：这时必须按**卡片自己的**平台去取曲目，拿当前平台去问别家的
-         * 歌单只会取空、取错，或者拿别家的歌单 id 撞上当前平台的接口（404；「我喜欢的」各家都有，
-         * 于是点 QQ 的那张打开的是当前平台那一份）。
-         */
         openOnlineCard: async (card: LibraryHomeCard, providerId: string, open: LibraryHomeOpenCollection) => {
-            if (isPersonalFmCard(card)) return playPersonalFm((card.raw as { personalFm?: PersonalFmSelection } | undefined)?.personalFm, providerId);
-            open(port.describeOnlineCollection(onlineCardCollection(card), card.sourceProviderId ?? providerId));
             if (isPersonalFmCard(card)) return playPersonalFm((card.raw as { personalFm?: PersonalFmLaunch } | undefined)?.personalFm, providerId);
             open(port.describeOnlineCollection(onlineCardCollection(card), providerId));
             return OK;

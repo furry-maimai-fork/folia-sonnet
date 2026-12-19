@@ -98,6 +98,7 @@ export const BEAT_EFFECT_IDS = {
     pendoloJewelGlow: 'pendolo.jewelGlow',
     temperaSeamPulse: 'tempera.seamPulse',
     metaphorAnnihilation: 'metaphor.annihilation',
+    tuneActorBeat: 'tune.actorBeat',
 } as const;
 
 /**
