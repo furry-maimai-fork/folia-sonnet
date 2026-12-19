@@ -118,8 +118,12 @@ export const downloadIosFontArchive = async (fontId: string): Promise<{
 export const readIosMarketFontFile = async (path: string, fileName?: string): Promise<{ file: File | null; error: string | null }> => {
     const picked = cache.get(path);
     if (!picked) return { file: null, error: '字体文件不存在' };
+    const buffer = picked.bytes.buffer.slice(
+        picked.bytes.byteOffset,
+        picked.bytes.byteOffset + picked.bytes.byteLength,
+    ) as ArrayBuffer;
     return {
-        file: new File([picked.bytes], fileName || picked.fileName, { type: picked.mime }),
+        file: new File([buffer], fileName || picked.fileName, { type: picked.mime }),
         error: null,
     };
 };
