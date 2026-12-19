@@ -160,7 +160,7 @@ final class FoliaAutomixService {
         if let session = beatSession { return session }
         let url = try FoliaAutomixModelStore.verifiedExistingFile(for: "beat_this")
         let cores = ProcessInfo.processInfo.activeProcessorCount
-        let threads = cores >= 4 ? 2 : 1
+        let threads: Int32 = cores >= 4 ? 2 : 1
         let session = try createSession(
             path: url.path,
             kind: 0,
