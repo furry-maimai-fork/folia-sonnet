@@ -119,7 +119,7 @@ describe('native Capacitor bridge on iOS', () => {
 
         vi.stubEnv('VITE_BODIAN_API_BASE', 'extension');
         const { getBodianTransportAvailability } = await import('@/services/onlineMusic/bodian/bodianTransport');
-        expect(getBodianTransportAvailability()).toEqual({ configured: false, reason: 'runtime-unavailable' });
+        expect(getBodianTransportAvailability()).toEqual({ configured: true });
         vi.unstubAllEnvs();
     });
 });
