@@ -26,7 +26,8 @@ let package = Package(
             path: "ios/OnnxBridge",
             publicHeadersPath: "include",
             cxxSettings: [
-                .headerSearchPath("include")
+                .headerSearchPath("include"),
+                .headerSearchPath("onnxruntime-headers")
             ],
             linkerSettings: [
                 .linkedLibrary("c++")
