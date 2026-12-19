@@ -178,6 +178,18 @@ export const compareAppVersions = (a: string, b: string): number => {
 };
 
 /**
+ * 从 GitHub Release 的 tag 里取版本号。`v0.8.4` 照常读，`mobile-0.8.4` / `mobile-0.8.4.1`
+ * 这种带前缀的标签也取出其中的版本，避免把前缀当作版本、或把 `mobile-` 开头的标签误判成更新。
+ */
+export const versionFromReleaseTag = (value: string): string => {
+    const raw = value.trim();
+    const direct = raw.replace(/^v/i, '');
+    if (parseAppVersion(direct)) return direct;
+    const matched = /(?:^|[^0-9A-Za-z.])v?(\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)/.exec(raw);
+    return matched?.[1] ?? direct;
+};
+
+/**
  * 解析产物后缀名。`folia-sonnet-0.7.19-release.apk` → `apk`。
  * 带查询串的地址也认（GitHub 的 browser_download_url 不带，但别的地方可能带）。
  */
@@ -231,7 +243,7 @@ const nonEmptyString = (value: unknown): string | null => (
 const toReleaseInfo = (payload: UpdateManifestPayload): AppReleaseInfo | null => {
     const rawVersion = nonEmptyString(payload.version);
     if (!rawVersion) return null;
-    const version = rawVersion.replace(/^v/i, '');
+    const version = versionFromReleaseTag(rawVersion);
 
     const downloadUrl = nonEmptyString(payload.download_url) ?? '';
     const assets = Array.isArray(payload.assets) ? payload.assets : [];

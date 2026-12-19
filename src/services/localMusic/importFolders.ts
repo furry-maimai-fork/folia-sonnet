@@ -12,6 +12,7 @@ import {
     setLocalFolderIgnored,
 } from '../localLibraryFolderIgnore';
 import { isAndroidNativeRuntime, pickAndroidLocalMusic, scanAndroidDeviceMusic } from '../nativeLocalMusic';
+import { pickVirtualDirectoryHandle, supportsDirectoryInput } from './fileListDirectoryHandle';
 import { findImportedRootForHandle, getImportDirectoryHandle } from './fileHandles';
 import { getLocalSongRootFolderName } from './folderPaths';
 import { collectImportDiffPlan } from './importPlan';
@@ -137,6 +138,13 @@ export async function importFolder(expectedRootName?: string): Promise<LocalSong
      */
     if (isAndroidNativeRuntime()) {
         return await pickAndroidLocalMusic();
+    }
+    const pickDirectory = (window as unknown as { showDirectoryPicker?: unknown }).showDirectoryPicker;
+    if (!expectedRootName && typeof pickDirectory !== 'function') {
+        if (!supportsDirectoryInput()) throw new Error('Local directory input is unavailable');
+        const picked = await pickVirtualDirectoryHandle();
+        if (!picked) return [];
+        return await runLocalFolderMutation(() => importFolderContents(picked as unknown as FileSystemDirectoryHandle, expectedRootName));
     }
 
     // Request access in the user gesture before waiting for other library writes.

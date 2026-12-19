@@ -20,7 +20,9 @@ public class FoliaNativePlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     private static let defaultMaxResponseBytes = 4 * 1024 * 1024
-    private static let hardMaxResponseBytes = 8 * 1024 * 1024
+    // Font archives and background-market images can exceed the 8 MiB default; the
+    // explicit maxBytes on those calls still bounds what crosses the bridge.
+    private static let hardMaxResponseBytes = 48 * 1024 * 1024
     private static let responseTooLargeMessage = "Native HTTP response exceeds the bridge size limit"
     private static let requiredBodyMethods: Set<String> = ["POST", "PUT", "PATCH"]
 

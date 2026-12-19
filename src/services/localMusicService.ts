@@ -11,6 +11,7 @@ import { applyMatchedMetadata } from './localLibraryCatalogService';
 import { buildLyricSearchQuery } from '../utils/lyrics/searchQuery';
 import { buildLocalSongLyricMatchContext, shouldRefreshLocalSongLyricsFromMetadata } from '../utils/lyrics/localSongMatchContext';
 import { isAndroidNativeRuntime, pickAndroidLocalMusic } from './nativeLocalMusic';
+import { pickVirtualDirectoryHandle, supportsDirectoryInput } from './localMusic/fileListDirectoryHandle';
 import { buildImportedMetadataSnapshot } from '../utils/localSongMetadata';
 import { getLocalLibraryCatalogSnapshot } from './localLibraryEntityRepository';
 import { resolveLocalSongMetadata } from './playbackAdapters';
@@ -1142,6 +1143,16 @@ export async function importFolder(expectedRootName?: string): Promise<LocalSong
      */
     if (isAndroidNativeRuntime()) {
         return await pickAndroidLocalMusic();
+    }
+
+    // Safari / iOS：webkitdirectory 仍可用，只是没有 showDirectoryPicker。把选出的 FileList 包成
+    // 同形的目录句柄，直接复用下面同一套扫描、快照与播放链路。
+    const pickDirectory = (window as unknown as { showDirectoryPicker?: unknown }).showDirectoryPicker;
+    if (!expectedRootName && typeof pickDirectory !== 'function') {
+        if (!supportsDirectoryInput()) throw new Error('Local directory input is unavailable');
+        const picked = await pickVirtualDirectoryHandle();
+        if (!picked) return [];
+        return await runLocalFolderMutation(() => importFolderContents(picked as unknown as FileSystemDirectoryHandle));
     }
 
     // Request access in the user gesture before waiting for other library writes.

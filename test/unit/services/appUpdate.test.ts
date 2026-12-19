@@ -4,6 +4,7 @@ import {
   compareAppVersions,
   parseAppVersion,
   pickReleaseAsset,
+  versionFromReleaseTag,
 } from '../../../src/services/appUpdate';
 
 // test/unit/services/appUpdate.test.ts
@@ -40,6 +41,14 @@ describe('parseAppVersion', () => {
   it('非版本号返回 null', () => {
     expect(parseAppVersion('nightly')).toBeNull();
     expect(parseAppVersion('')).toBeNull();
+  });
+});
+
+describe('versionFromReleaseTag', () => {
+  it('普通标签与带前缀的移动发布标签都取出版本号', () => {
+    expect(versionFromReleaseTag('v0.8.4')).toBe('0.8.4');
+    expect(versionFromReleaseTag('mobile-0.8.4')).toBe('0.8.4');
+    expect(versionFromReleaseTag('mobile-0.8.4.1')).toBe('0.8.4.1');
   });
 });
 
@@ -155,6 +164,19 @@ describe('checkForAppUpdate（update.json 版本清单）', () => {
         if (result.status === 'failed') throw new Error(result.message);
         expect(result.release.version).toBe('0.7.19');
         expect(result.release.tag).toBe('v0.7.19');
+    });
+
+    it('mobile-0.8.4 标签不会把同版本误判成有更新', async () => {
+        vi.stubGlobal('__APP_VERSION__', '0.8.4');
+        stubManifest({
+            tag_name: 'mobile-0.8.4',
+            html_url: 'https://github.com/furry-maimai-fork/folia-sonnet/releases/tag/mobile-0.8.4',
+            assets: [{ name: 'Folia-0.8.4-android.apk', browser_download_url: 'https://example.com/a.apk', size: 1 }],
+        });
+        const result = await checkForAppUpdate();
+        if (result.status === 'failed') throw new Error(result.message);
+        expect(result.status).toBe('up-to-date');
+        expect(result.release.version).toBe('0.8.4');
     });
 
     it('清单版本不比当前新时是 up-to-date', async () => {

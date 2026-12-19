@@ -12,6 +12,8 @@
 import { downloadMarketFont, readMarketFontFile } from '../../platform/foliaWallpaper';
 import { useTypographySettingsStore } from '../../stores/useTypographySettingsStore';
 import { describeFontsCnError } from './fontsNetCn';
+import { isCapacitorIOS } from '../../platform/runtime';
+import { downloadIosFontArchive, readIosMarketFontFile } from './iosFontArchive';
 
 export interface InstallMarketFontResult {
     ok: boolean;
@@ -44,7 +46,7 @@ export const installFontsCnFont = async (
     options?: { applyToApp?: boolean },
 ): Promise<InstallMarketFontResult> => {
     const applyToApp = options?.applyToApp === true;
-    const download = await downloadMarketFont(fontId);
+    const download = isCapacitorIOS() ? await downloadIosFontArchive(fontId) : await downloadMarketFont(fontId);
     if (!download.downloaded || !download.path) {
         return {
             ok: false,
@@ -55,7 +57,9 @@ export const installFontsCnFont = async (
         };
     }
 
-    const read = await readMarketFontFile(download.path, download.fileName);
+    const read = isCapacitorIOS()
+        ? await readIosMarketFontFile(download.path, download.fileName)
+        : await readMarketFontFile(download.path, download.fileName);
     if (!read.file) {
         return {
             ok: false,

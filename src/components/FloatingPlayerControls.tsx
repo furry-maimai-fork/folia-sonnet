@@ -9,7 +9,6 @@ import LyricsTimelineModal from './modal/LyricsTimelineModal';
 import TrackTitleNavigator from './floating-player/TrackTitleNavigator';
 import PlayerControlSlotButton from './floating-player/PlayerControlSlotButton';
 import PlayerBottomBarPositioner from './floating-player/PlayerBottomBarPositioner';
-import { usePlayerBarScrollSlide } from './floating-player/usePlayerBarScrollSlide';
 import PlayerControlSlotPicker from './floating-player/PlayerControlSlotPicker';
 import PlayerControlSlotSuggestion from './floating-player/PlayerControlSlotSuggestion';
 import CapsuleQuickActions, { useCapsuleQuickActionsDwell } from './floating-player/CapsuleQuickActions';
@@ -126,11 +125,6 @@ interface FloatingPlayerControlsProps {
     theme?: Theme;
     isDaylight: boolean;
     isHidden?: boolean;
-    /**
-     * 跟着列表往下滚暂时收到屏幕下面（只用于搜索页这类整屏列表：它末尾的「查看更多」被胶囊压住）。
-     * 和 isHidden 不同，这里只是移出视口，不做淡出 —— 往上一滚就滑回来。
-     */
-    isScrollHidden?: boolean;
     hideControlBar?: boolean;
     controlsDisabled?: boolean;
     trackNavigation?: TrackNavigation | null;
@@ -182,7 +176,6 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
     theme,
     isDaylight,
     isHidden: isChromeHidden = false,
-    isScrollHidden = false,
     hideControlBar = false,
     controlsDisabled = false,
     trackNavigation = null,
@@ -209,11 +202,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
     const { slotPicker, closeSlotPicker, slotSuggestion } = slotCustomization;
     // 自动隐藏播放页控件只看鼠标移动：盯着更换浮层看选项时不动鼠标，浮层不能跟着整条控制条一起淡出。
     const isHidden = isChromeHidden && slotPicker === null;
-    const { ref: layoutRef, invalidate: invalidateLayout } = usePlayerOverlayObstacle(
-        'player-controls',
-        'playback',
-        !isHidden && !isScrollHidden,
-    );
+    const { ref: layoutRef, invalidate: invalidateLayout } = usePlayerOverlayObstacle('player-controls', 'playback', !isHidden);
     // 命令面板从胶囊原地长出来时要量它，所以胶囊节点除了交给遮挡登记，也留一份自己的。
     const capsuleElementRef = useRef<HTMLDivElement | null>(null);
     const capsuleRef = useCallback((element: HTMLDivElement | null) => {
@@ -229,7 +218,6 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
     useEffect(() => {
         wasMorphedRef.current = isMorphedIntoPalette;
     }, [isMorphedIntoPalette]);
-    // const isDaylight = theme?.name === 'Daylight Default'; // Deprecated, passed as prop
     // 胶囊自己的描边和投影；换按钮的浮层、上方的浮动命令照这个底色做成 capsuleGlass，边沿另用面板那条线。
     const glassBgExpanded = isDaylight ? 'bg-white/60 border border-white/20 shadow-xl' : 'bg-black/40 border border-white/5';
     const glassBgCollapsed = isDaylight ? 'bg-white/40 border border-white/20 shadow-lg hover:bg-white/50' : 'bg-black/20 border border-white/5 hover:bg-black/30';
@@ -595,12 +583,6 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
         0,
         Math.round(Math.min(HOVER_HITBOX_BOTTOM_BUFFER_PX, capsuleBaseBottomPx) - (savedBottomBarOffset - PLAYER_BOTTOM_BAR_BASE_OFFSET_PX)),
     );
-    // 整屏列表往下滚时把胶囊整条移出视口；位移走 CSS 过渡（合成线程），不跟 framer 那层抢 transform。
-    const {
-        isSliding: isScrollSliding,
-        layoutAnimationEnabled: scrollLayoutAnimationEnabled,
-        layerStyle: scrollSlideStyle,
-    } = usePlayerBarScrollSlide(isScrollHidden, savedBottomBarOffset);
 
     // 槽位上下文：调用方给的那份，加上胶囊自己掌握的循环模式、歌词时间轴和相邻曲目可用性。
     const resolvedSlotContext = useMemo<PlayerControlSlotContext>(() => ({
@@ -741,12 +723,6 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                 style={{ bottom: bottomBarBottomPx }}
                 onUpdate={invalidateLayout}
             >
-            {/* 收起/放回的位移层：位移走 CSS 过渡（合成线程），和 framer 那层分开，样式见
-                usePlayerBarScrollSlide。 */}
-            <div
-                className="w-full flex justify-center pointer-events-none"
-                style={scrollSlideStyle}
-            >
             {/* 这一层的透明度、位移和缩放全由下面的 animate 驱动，不再叠一层 CSS transition：
                 那样 framer 每帧写的值又被 CSS 拖慢 300ms，变成命令面板那一刻胶囊没法立刻让出来。 */}
             <motion.div
@@ -760,7 +736,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                 }}
                 // 面板接手的那一刻胶囊立刻让出来；交还时在面板最后的淡出里很快接上，两边只交叉一下。
                 transition={{ duration: isMorphedIntoPalette ? 0 : morphJustEnded ? 0.1 : 0.26, ease: 'easeOut' }}
-                style={{ pointerEvents: isHidden || isScrollHidden || isMorphedIntoPalette ? 'none' : 'auto' }}
+                style={{ pointerEvents: isHidden || isMorphedIntoPalette ? 'none' : 'auto' }}
                 onClick={(e) => e.stopPropagation()}
             >
                 <div
@@ -847,8 +823,7 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                             // 多出快捷行那一截的高度（grow 从这里往上展开）：手指 44 一格，鼠标 32，加分隔线和间距。
                             '--compact-quick-h': showTouchQuickActions ? '65px' : '53px',
                         } as React.CSSProperties}
-                        className={`overflow-hidden rounded-full relative transition-colors duration-300
-                            ${isScrollSliding ? 'shadow-none' : 'backdrop-blur-xl shadow-2xl'}
+                        className={`backdrop-blur-xl shadow-2xl overflow-hidden relative transition-colors duration-300
                             ${isPositioning ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'}
                             ${isCompact
                                 // 紧凑档收起和展开同一个宽度、同一个圆角（展开是圆角卡片，不是更高的胶囊），内边距交给里面的排布。
@@ -929,7 +904,6 @@ const FloatingPlayerControls: React.FC<FloatingPlayerControlsProps> = ({
                     </div>
                 </div>
             </motion.div>
-            </div>
             </motion.div>
 
             {slotPicker && (

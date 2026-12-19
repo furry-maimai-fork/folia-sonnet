@@ -24,6 +24,7 @@ import { applyMarketBackground } from '../../../../../../services/backgroundMark
 import { subscribeBackgroundProgress } from '../../../../../../services/backgroundMarket/progress';
 import MarketApplyDialog, { type ApplyTargetChoice } from './MarketApplyDialog';
 import MarketRotationSection from './MarketRotationSection';
+import { isCapacitorIOS } from '../../../../../../platform/runtime';
 
 /**
  * part 同 MarketFontSection：'all' 整段、'filters' 只画筛选、'content' 只画卡片。
@@ -42,6 +43,7 @@ const MarketBackgroundSection: React.FC<{ part?: 'all' | 'filters' | 'content' }
     const setKeyword = (next: string) => setFilter({ backgroundKeyword: next });
     const { items, loading, error, hasMore, loadMore, reload } = useBackgroundMarket(source, category, keyword);
     const { target, setTarget } = useBackgroundApplyTarget();
+    const iosAppOnly = isCapacitorIOS();
 
     const [pending, setPending] = useState<BackgroundMarketItem | null>(null);
     const [progress, setProgress] = useState<number | null>(null);
@@ -66,10 +68,11 @@ const MarketBackgroundSection: React.FC<{ part?: 'all' | 'filters' | 'content' }
      * 而不是出现了再禁用（禁用的项用户会一直点）。
      */
     const choices: ApplyTargetChoice<BackgroundTarget>[] = useMemo(() => {
-        const entries: ApplyTargetChoice<BackgroundTarget>[] = [
-            { id: 'wallpaper', label: t('options.marketTargetBackground_wallpaper'), hint: t('options.marketTargetBackgroundWallpaperHint') },
-            { id: 'app', label: t('options.marketTargetBackground_app'), hint: t('options.marketTargetBackgroundAppHint') },
-        ];
+        const entries: ApplyTargetChoice<BackgroundTarget>[] = [];
+        if (!iosAppOnly) {
+            entries.push({ id: 'wallpaper', label: t('options.marketTargetBackground_wallpaper'), hint: t('options.marketTargetBackgroundWallpaperHint') });
+        }
+        entries.push({ id: 'app', label: t('options.marketTargetBackground_app'), hint: t('options.marketTargetBackgroundAppHint') });
         if (!pending || pending.kind === 'image') {
             entries.push({
                 id: 'monet',
@@ -78,7 +81,7 @@ const MarketBackgroundSection: React.FC<{ part?: 'all' | 'filters' | 'content' }
             });
         }
         return entries;
-    }, [t, pending]);
+    }, [t, pending, iosAppOnly]);
 
     // 订阅下载进度（视频才有，图片通常是瞬时的）
     useEffect(() => {
@@ -310,7 +313,7 @@ const MarketBackgroundSection: React.FC<{ part?: 'all' | 'filters' | 'content' }
                  * 两个地方差别很大（一个动系统壁纸，一个动 App 内背景），
                  * 不该替他一起决定。想两处都换就自己再点一下。
                  */
-                defaults={['wallpaper']}
+                defaults={iosAppOnly ? ['app'] : ['wallpaper']}
                 progress={progress}
                 progressLabel={progressLabel}
                 error={applyError}

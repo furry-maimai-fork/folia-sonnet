@@ -15,7 +15,8 @@
 // 「只切模式、不切来源」是踩过的坑：monet 默认画的是封面派生图，
 // 用户从市场选了图却仍看到封面，只会认为功能无效。
 
-import { isCapacitorAndroid } from '../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
+import { createNativeFetch } from '../nativeHttpFetch';
 import { useVisualizerSettingsStore } from '../../stores/useVisualizerSettingsStore';
 import { useVideoLayerSettingsStore } from '../../stores/useVideoLayerSettingsStore';
 import { resolveMarketMediaUrl, type BackgroundMarketItem } from './index';
@@ -56,7 +57,8 @@ export interface ApplyBackgroundResult {
  */
 const fetchAsFile = async (url: string, name: string): Promise<File | null> => {
     try {
-        const response = await fetch(url);
+        const send = isCapacitorIOS() ? createNativeFetch(60_000, 32 * 1024 * 1024) : fetch;
+        const response = await send(url);
         if (!response.ok) return null;
         /*
          * 「App 内」这条路原先是没有进度的：一个 `response.blob()` 闷头下完，
@@ -267,7 +269,9 @@ const applyVideoToVisualizer = async (
      * 几十 MB 的视频在界面上就是「一直转圈、进度条不动」。
      * 和桌面壁纸那条路用的是同一个 id —— 同一时刻只会有一个背景在下载。
      */
-    const downloaded = await downloadNativeVideoLayerFile(mediaUrl, 'background-market');
+    const downloaded = isCapacitorIOS()
+        ? { ok: true, url: mediaUrl, name: null, error: null, path: null }
+        : await downloadNativeVideoLayerFile(mediaUrl, 'background-market');
     if (!downloaded.ok || !downloaded.url) {
         return { error: downloaded.error ?? '视频下载失败', path: null };
     }
@@ -321,8 +325,11 @@ export const applyMarketBackground = async (
     targets: BackgroundTarget[],
     rotation = 0,
 ): Promise<ApplyBackgroundResult> => {
-    if (!isCapacitorAndroid()) {
+    if (!isCapacitorAndroid() && !isCapacitorIOS()) {
         return { ok: false, error: '背景市场目前只支持安卓' };
+    }
+    if (isCapacitorIOS() && targets.includes('wallpaper')) {
+        return { ok: false, error: 'iOS 不支持把背景应用到桌面，只能应用到应用内' };
     }
 
     let mediaUrl: string | null = null;

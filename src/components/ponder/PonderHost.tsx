@@ -8,7 +8,6 @@ import { usePonderHoldToEnter } from './hold/usePonderHoldToEnter';
 import { usePagePonderShortcut } from './hold/usePagePonderShortcut';
 import { findPonderTarget } from './ponderRegistry';
 import PonderHintCapsule from './PonderHintCapsule';
-import PagePonderTouchButton from './PagePonderTouchButton';
 import PonderNavigationPage from './PonderNavigationPage';
 import type { Theme } from '../../types';
 
@@ -74,8 +73,6 @@ const PonderHost: React.FC<PonderHostProps> = ({ theme, isDaylight }) => {
             </AnimatePresence>
 
             <PonderNavigationPage theme={theme} isDaylight={isDaylight} />
-
-            <PagePonderTouchButton theme={theme} isDaylight={isDaylight} />
 
             {/* 教程层自己带进出场，AnimatePresence 负责在 session 清掉之后留住它把退场播完。 */}
             <AnimatePresence>

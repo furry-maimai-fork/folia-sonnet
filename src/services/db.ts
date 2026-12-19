@@ -31,6 +31,7 @@ import { clearSessionValues, putSessionValue, readSession } from './repositories
 import { readThemeRegistryEntries, writeThemeRegistryEntries } from './repositories/themeRegistryRepository';
 import { clearCoverAssets, getCoverAssetUsage } from './binaryAssetStore';
 import { clearLocalCoverBinaries } from './localCoverBinaryStore';
+import { restoreVirtualDirectoryHandle } from './localMusic/fileListDirectoryHandle';
 import { resetFoliaPlaylistStorage } from './foliaPlaylist/foliaPlaylistStorage';
 import {
     cancelLocalCoverAssetMigration,
@@ -300,9 +301,15 @@ export const saveDirHandles = async (handles: Record<string, FileSystemDirectory
     await saveToCache('local_dir_handles', handles);
 };
 
-export const getDirHandles = async (): Promise<Record<string, FileSystemDirectoryHandle>> => (
-    (await getFromCache<Record<string, FileSystemDirectoryHandle>>('local_dir_handles')) || {}
-);
+export const getDirHandles = async (): Promise<Record<string, FileSystemDirectoryHandle>> => {
+    const raw = (await getFromCache<Record<string, unknown>>('local_dir_handles')) || {};
+    const handles: Record<string, FileSystemDirectoryHandle> = {};
+    Object.entries(raw).forEach(([name, value]) => {
+        handles[name] = restoreVirtualDirectoryHandle(value)
+            ?? (value as FileSystemDirectoryHandle);
+    });
+    return handles;
+};
 
 export const deleteDirHandle = async (rootFolderName: string): Promise<void> => {
     const handles = await getDirHandles();

@@ -3174,7 +3174,7 @@ export default {
         "enabled": "Đã bật",
         "disabled": "Đã tắt",
         "desktopOnly": "Mod chỉ khả dụng trên ứng dụng máy tính.",
-        "iosAnimationOnly": "iOS chỉ hiển thị các mod hoạt ảnh lời bài hát. Hãy cài đặt và bật chúng trên máy tính hoặc Android.",
+        "iosAnimationOnly": "Trên iOS, chỉ hiển thị và cài đặt được các mod hoạt ảnh lời bài hát thuần phía máy khách.",
         "systemOffTitle": "Hệ thống mod đang tắt",
         "systemOffHint": "Bật công tắc hệ thống mod ở trên để hiển thị các mod đã cài đặt.",
         "count_one": "{{count}} mod",

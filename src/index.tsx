@@ -7,6 +7,7 @@ import { installDebugModule } from './services/debug/debugModule';
 import { installMemorySampleFeed } from './services/debug/memorySamples';
 import { installNativeAndroidBridge } from './services/nativeAndroidBridge';
 import { installAndroidModsBridge } from './mods/android/androidModsBridge';
+import { installIosWebModsBridge } from './mods/ios/iosModsBridge';
 import { installAiMemoryGate } from './services/aiMemoryGate';
 import { installPerfDiagnosticsSwitch } from './utils/frameTimingDiagnostics';
 import { setMediaDiagnosticsEnabledReader } from './utils/mediaDiagnostics';
@@ -71,6 +72,7 @@ setMediaDiagnosticsEnabledReader(perfDiagnosticsPort.isEnabled);
 // 但装好之前页面发来的请求会被排队，装好后统一补发，所以不用 await。
 void installNativeAndroidBridge();
 installAndroidModsBridge();
+installIosWebModsBridge();
 // AI 低内存闸门（issue #401）：读上一回「有没有活到稳定期」算连续被杀次数，并起内存水位轮询。
 // 必须早于任何 AI 入口 —— 闸门关着时 requestAiCompletion 与原生分析模型都不发起（见 utils/aiMemoryGate）。
 installAiMemoryGate();

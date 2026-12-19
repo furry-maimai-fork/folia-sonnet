@@ -440,6 +440,39 @@ html[data-runtime='capacitor-android'] [data-folia-artistgrid-header='true'] {
   padding-right: calc(1.5rem + var(--folia-safe-area-right, 0px));
 }
 
+/* iOS 同样走 WebKit 的 safe-area-env：顶部胶囊、网格首页标题/设置/搜索，以及目录/艺术家网格页
+ * 的顶栏都要让开状态栏与挖孔。Android 的数值来自原生物理像素桥，这里读 env() 即可。 */
+html[data-runtime='capacitor-ios'] [data-folia-safe-top='shift'] {
+  margin-top: var(--folia-safe-area-top, 0px);
+}
+
+html[data-runtime='capacitor-ios'] [data-folia-safe-top='pad'] {
+  padding-top: var(--folia-safe-area-top, 0px);
+}
+
+html[data-runtime='capacitor-ios'] [data-folia-safe-top='nudge'] {
+  position: relative;
+  top: var(--folia-safe-area-top, 0px);
+}
+
+html[data-runtime='capacitor-ios'] [data-folia-home-header] {
+  padding-top: var(--folia-safe-area-top, 0px);
+  padding-left: var(--folia-safe-area-left, 0px);
+  padding-right: var(--folia-safe-area-right, 0px);
+}
+
+html[data-runtime='capacitor-ios'] [data-folia-gridmap-header='true'] {
+  padding-top: calc(1.25rem + var(--folia-safe-area-top, 0px));
+  padding-left: calc(1.5rem + var(--folia-safe-area-left, 0px));
+  padding-right: calc(1.5rem + var(--folia-safe-area-right, 0px));
+}
+
+html[data-runtime='capacitor-ios'] [data-folia-artistgrid-header='true'] {
+  padding-top: calc(1.5rem + var(--folia-safe-area-top, 0px));
+  padding-left: calc(1.5rem + var(--folia-safe-area-left, 0px));
+  padding-right: calc(1.5rem + var(--folia-safe-area-right, 0px));
+}
+
 /* 播放页歌词里的曲目信息（歌手 / 曲名 / 专辑）用 nudge：Monet 那块在 `justify-center`
  * 的列里，加内外边距只挪一半（居中算的是含边距的整个盒子），`relative; top` 才是整份位移。 */
 

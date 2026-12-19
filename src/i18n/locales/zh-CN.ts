@@ -3190,7 +3190,7 @@ export default {
         "enabled": "已启用",
         "disabled": "已禁用",
         "desktopOnly": "模组仅在桌面端可用。",
-        "iosAnimationOnly": "iOS 仅展示歌词动画类模组；安装与启用请在桌面端或 Android 端进行。",
+        "iosAnimationOnly": "iOS 仅展示并安装纯前端的歌词动画类模组，可直接在这里启用或停用。",
         "systemOffTitle": "模组系统未开启",
         "systemOffHint": "打开上方的模组系统开关后，这里会列出已安装的模组。",
         "count_one": "{{count}} 个模组",
