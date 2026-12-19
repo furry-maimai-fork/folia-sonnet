@@ -16,6 +16,7 @@ import {
     type ExternalAudioPayload,
 } from '../../services/nativeLocalMusic';
 import type { LocalPlaylist } from '../../types';
+import { consumePendingLxSourceScript } from '../../services/onlineMusic/lxmusic/lxExternalOpen';
 import ConfirmDialog from '../shared/ConfirmDialog';
 import PlaylistSelectionDialog from '../shared/PlaylistSelectionDialog';
 import TextInputDialog from '../shared/TextInputDialog';
@@ -92,6 +93,23 @@ const ExternalAudioImportHost: React.FC<ExternalAudioImportHostProps> = ({ isDay
         void takeExternalAudioTracks().then(payload => mergePending(payload.tracks));
         return unsubscribe;
     }, [mergePending]);
+
+    // 「用 Folia 打开 .js」：原生把文件文本暂存，轮询取走后直接导入洛雪音源。
+    useEffect(() => {
+        let disposed = false;
+        const consume = async () => {
+            const result = await consumePendingLxSourceScript();
+            if (!result || disposed) return;
+            if (result.ok) alert(t('lxmusic.importedOk', { name: result.source.meta.name }));
+            else alert(result.error);
+        };
+        void consume();
+        const timer = window.setInterval(() => { void consume(); }, 2000);
+        return () => {
+            disposed = true;
+            window.clearInterval(timer);
+        };
+    }, [t]);
 
     const reset = useCallback(() => {
         setPending([]);

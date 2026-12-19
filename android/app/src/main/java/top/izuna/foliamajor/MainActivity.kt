@@ -324,6 +324,7 @@ class MainActivity : BridgeActivity() {
         // 这次启动是不是被「用 Folia 打开这个音频」叫起来的：是就把文件交给插件去拷，
         // Web 层起来后取走再问用户要不要导入（ExternalAudioImportHost）。
         handleIncomingAudioIntent(intent)
+        handleIncomingSourceIntent(intent)
         /*
          * 起「简易悬浮歌词」的巡检。
          *
@@ -518,6 +519,22 @@ class MainActivity : BridgeActivity() {
         // 不接的话第二次分享进来什么都不会发生。
         setIntent(intent)
         handleIncomingAudioIntent(intent)
+        handleIncomingSourceIntent(intent)
+    }
+
+    /** 文件管理器点「导入音源」打开一个 .js：把脚本文本交给 Web，由洛雪音源页导入。 */
+    private fun handleIncomingSourceIntent(intent: Intent?) {
+        if (intent == null || intent.action != Intent.ACTION_VIEW) return
+        val uri = intent.data ?: return
+        val name = queryExternalDisplayName(uri) ?: return
+        if (!name.endsWith(".js", ignoreCase = true)) return
+        try {
+            contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use {
+                FoliaNativePlugin.noteExternalSourceScript(name, it.readText())
+            }
+        } catch (_: Exception) {
+            // 读不到（授权过期 / 非文本文件）时忽略；用户仍可在音源页手动选文件。
+        }
     }
 
     /**

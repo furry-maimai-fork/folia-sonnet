@@ -16,8 +16,25 @@ public class FoliaNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "cookiesGet", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cookiesSet", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cookiesRemove", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "cookiesRemoveBatch", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "cookiesRemoveBatch", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "takeExternalSourceScript", returnType: CAPPluginReturnPromise)
     ]
+
+    private static var pendingSourceScript: [String: String]?
+
+    /// AppDelegate 打开文件时调用：暂存 .js 的文本，等网页起来后由 takeExternalSourceScript 取走。
+    public static func noteExternalSourceUrl(_ url: URL) {
+        guard url.pathExtension.lowercased() == "js",
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return }
+        pendingSourceScript = ["name": url.lastPathComponent, "text": text]
+    }
+
+    @objc public func takeExternalSourceScript(_ call: CAPPluginCall) {
+        let pending = Self.pendingSourceScript
+        Self.pendingSourceScript = nil
+        guard let pending = pending else { call.resolve(); return }
+        call.resolve(pending)
+    }
 
     private static let defaultMaxResponseBytes = 4 * 1024 * 1024
     // Font archives and background-market images can exceed the 8 MiB default; the

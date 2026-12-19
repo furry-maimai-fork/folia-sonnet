@@ -111,6 +111,14 @@ class FoliaNativePlugin : Plugin() {
         @Volatile
         private var instance: FoliaNativePlugin? = null
 
+        /** 通过系统「用 Folia 打开」送进来的洛雪 JS 音源，等 Web 启动后取走。 */
+        @Volatile
+        private var pendingSourceScript: Pair<String, String>? = null
+
+        fun noteExternalSourceScript(name: String, text: String) {
+            pendingSourceScript = name to text
+        }
+
         /** 外部送进来的音频（externalAudio 事件名）。 */
         const val EXTERNAL_AUDIO_EVENT = "externalAudio"
 
@@ -1506,6 +1514,20 @@ class FoliaNativePlugin : Plugin() {
      * 拷好的曲目只能先停在 pendingExternalTracks；页面起来后调一次这个方法把它们取走。
      * 取完即清空 —— 下一步用户回答的是「是否导入」，不是「要不要再拷一次」。
      */
+    @PluginMethod
+    fun takeExternalSourceScript(call: PluginCall) {
+        val pending = pendingSourceScript
+        pendingSourceScript = null
+        if (pending == null) {
+            call.resolve()
+            return
+        }
+        val out = JSObject()
+        out.put("name", pending.first)
+        out.put("text", pending.second)
+        call.resolve(out)
+    }
+
     @PluginMethod
     fun takeExternalAudioUris(call: PluginCall) {
         val tracks = JSArray()
