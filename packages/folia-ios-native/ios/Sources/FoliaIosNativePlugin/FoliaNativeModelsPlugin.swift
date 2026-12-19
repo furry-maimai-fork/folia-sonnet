@@ -4,9 +4,9 @@ import Capacitor
 // 当前文件：iOS 本地大模型插件 FoliaAutomixModels（与 Android 同名同 JS 契约）。
 // 提供模型状态、beat_this 节拍分析、SCNet 四轨分离；重计算全部在共享串行队列上。
 
-@objc(FoliaAutomixModelsPlugin)
-public class FoliaAutomixModelsPlugin: CAPPlugin, CAPBridgedPlugin {
-    public let identifier = "FoliaAutomixModelsPlugin"
+@objc(FoliaNativeModelsPlugin)
+public class FoliaNativeModelsPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "FoliaNativeModelsPlugin"
     public let jsName = "FoliaAutomixModels"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "getStatus", returnType: CAPPluginReturnPromise),
