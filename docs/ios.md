@@ -8,6 +8,8 @@
 
 Android 专属的原生播放器、锁屏 / 壁纸 / 状态栏歌词、模组 Node 运行时、ONNX 分析模型、本地曲库原生扫描和 APK 自更新都没有搬到 iOS；依赖这些能力的入口在 iOS 上按 Web 逻辑回退、隐藏或不可用。汽水、B 站、YouTube Music、Spotify、Apple Music 的专用链路同样没有 iOS 实现。
 
+模组窗口在 iOS 上不显示「仅桌面端可用」的占位，而是复用模组市场的只读目录，按 Folia-Lite 的动画模组白名单和工具黑名单过滤后只展示歌词动画类模组；iOS 没有模组宿主，安装和启用仍在桌面端或 Android 端进行。
+
 音频回环代理（`registerRemoteAudio` / `registerScopedRemoteAudio`）也没有 iOS 实现。波点的登录和搜索仍可走内置桥，但它和洛雪音源、飞牛一样，CDN 直链若没有 CORS 响应头就会被 Web 播放器拦下；需要真机确认各源的实际可播性。
 
 ## 环境

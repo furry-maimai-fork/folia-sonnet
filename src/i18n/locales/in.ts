@@ -3174,6 +3174,7 @@ export default {
         "enabled": "Aktif",
         "disabled": "Nonaktif",
         "desktopOnly": "Mod hanya tersedia di aplikasi desktop.",
+        "iosAnimationOnly": "iOS hanya menampilkan mod animasi lirik. Pasang dan aktifkan di desktop atau Android.",
         "systemOffTitle": "Sistem mod nonaktif",
         "systemOffHint": "Aktifkan sakelar sistem mod di atas, lalu mod yang terpasang akan tampil di sini.",
         "count_one": "{{count}} mod",

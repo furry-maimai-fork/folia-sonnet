@@ -4,6 +4,8 @@ import type { Theme } from '@/types';
 import StudioWindow from '../../components/shared/StudioWindow';
 import { MOD_KIT_CLASSES } from '../manager/modManagerClasses';
 import { ModsWorkbench } from './ModsWorkbench';
+import { isCapacitorIOS } from '../../platform/runtime';
+import { IosAnimationMods } from '../ios/IosAnimationMods';
 
 // src/mods/market/ModsWindow.tsx
 // The mods window: Settings → Mods → Open, and the palette's "Open the mod market". The settings window's
@@ -27,7 +29,9 @@ const ModsWindow: React.FC<ModsWindowProps> = ({ isDaylight, theme, onClose }) =
             isDaylight={isDaylight}
             theme={theme ?? undefined}
         >
-            <ModsWorkbench classes={MOD_KIT_CLASSES} isDaylight={isDaylight} theme={theme} fill />
+            {isCapacitorIOS()
+                ? <IosAnimationMods fill />
+                : <ModsWorkbench classes={MOD_KIT_CLASSES} isDaylight={isDaylight} theme={theme} fill />}
         </StudioWindow>
     );
 };

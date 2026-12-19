@@ -3174,6 +3174,7 @@ export default {
         "enabled": "Enabled",
         "disabled": "Disabled",
         "desktopOnly": "Mods are available in the desktop app only.",
+        "iosAnimationOnly": "iOS shows lyric-animation mods only. Install and enable them on desktop or Android.",
         "systemOffTitle": "The mod system is off",
         "systemOffHint": "Turn on the mod system switch above and your installed mods will be listed here.",
         "count_one": "{{count}} mod",
