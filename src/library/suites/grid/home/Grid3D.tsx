@@ -9,7 +9,6 @@ import LocalGrid3DView from './LocalGrid3DView';
 import NavidromeGrid3DView from './NavidromeGrid3DView';
 import { useGrid3DTabKeys } from './useGrid3DTabKeys';
 import DesktopGrid3DSurface from './DesktopGrid3DSurface';
-import OnlineProviderAccountlessPanel from '../account/OnlineProviderAccountlessPanel';
 import HomeLoginPanel from '../../../../components/login/HomeLoginPanel';
 import SwitcherPill from '../../../../components/login/SwitcherPill';
 import ExploreSurface from '../../../../components/app/home/explore/ExploreSurface';
@@ -171,7 +170,6 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
     });
     const { tab: homeViewTab, setTab: setHomeViewTab, isOnlineTab, online, tabs: homeTabs } = homeSources;
     const activeProviderId = online.providerId;
-    const activeProviderLabel = online.providerLabel;
     const activeUser = online.user;
     const activeAccountView = online.accountView;
     const activeProviderNeedsRelogin = online.needsRelogin;
@@ -185,10 +183,10 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
         providerId: activeProviderId,
         localRow: localMusicState.activeRow,
     });
-    // 在线列表只在账户已就绪时显示（无账户 / 解析中 / 未登录各有面板）。探索页签没有卡片列表：它是平台自己的推荐页。
+    // 在线列表只在账户已就绪时显示（解析中 / 未登录各有面板）。无账户的平台（洛雪与模组音源）
+    // 不再整页挡住：它们自己的公开接口就是曲库。探索页签没有卡片列表：它是平台自己的推荐页。
     const showOnlineList = isOnlineTab
         && homeViewTab !== 'explore'
-        && activeAccountView !== 'accountless'
         && activeAccountView !== 'resolving'
         && activeAccountView !== 'guest';
     // On the explore tab the wall (队列拼贴) shows the page's entries, not the play queue: it is
@@ -532,12 +530,6 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
                         onPlaySong={(song, queue) => onPlaySong(song, queue)}
                         onPlayAll={onPlayAll}
                         onAddAllToQueue={onAddAllToQueue}
-                    />
-                ) : isOnlineTab && activeAccountView === 'accountless' && activeProviderId !== 'lxmusic' ? (
-                    <OnlineProviderAccountlessPanel
-                        providerLabel={activeProviderLabel}
-                        isDaylight={isDaylight}
-                        onSearch={() => searchInputRef.current?.focus()}
                     />
                 ) : isOnlineTab && activeAccountView === 'resolving' ? (
                     <div className="flex flex-1 w-full items-center justify-center" aria-busy="true">
