@@ -19,8 +19,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 2026-12 GitHub-hosted macOS 容量紧张：同时排几个可用池，哪个先起就用哪个。
-        runner: [macos-15, macos-26-intel, macos-26, xcode-27]
+        # 2026-12 GitHub-hosted macOS 容量紧张：macos-26 池曾排队十分钟以上仍未启动，
+        # 保留已验证能及时调度的三个池（Xcode 26 与 27 都覆盖），避免整条 run 等一个池。
+        runner: [macos-15, macos-26-intel, xcode-27]
     timeout-minutes: 60
     env:
       # 与 android-release.yml 一致：Vite 构建在默认堆上限下偶发 OOM。
