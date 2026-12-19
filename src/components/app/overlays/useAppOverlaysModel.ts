@@ -130,7 +130,6 @@ export const useAppOverlaysModel = (deps: AppOverlaysDeps): AppOverlaysModel => 
         cardPositioning,
         currentView,
         isSearchOpen,
-        isSearchResultsBarHidden,
         isListeningArchiveOpen,
         isDaylight,
         isDevDebugOverlayVisible,
