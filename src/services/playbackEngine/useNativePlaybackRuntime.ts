@@ -8,6 +8,7 @@ import { currentTime } from '../../stores/motionSignals';
 import { nativePlaybackEngine } from './nativePlaybackEngine';
 import { publishNativeResume, takeNativeResume, usePendingResumeStore } from '../../stores/usePendingResumeStore';
 import { getSongAlbumLabel, getSongArtistLabel, getSongCoverUrl } from '../onlineMusic/songMetadata';
+import { isCapacitorAndroid } from '../../platform/runtime';
 
 // src/services/playbackEngine/useNativePlaybackRuntime.ts
 //
@@ -186,6 +187,20 @@ export const useNativePlaybackRuntime = ({
                 // 它真正产生的时刻，直接写采样值会丢掉这段换算。
                 currentTime.set(nativePlaybackEngine.getPositionSec());
             }
+            /*
+             * iOS：原生事件是播放状态的权威来源。锁屏 / 控制中心 / 耳机暂停、来电中断、
+             * 原生队列自己换到下一条并起播 —— 这些都没有经过 Web 的按钮，store 里的
+             * PlayerState 只能靠这里跟着原生走。Android 的状态由前台服务命令与 JS 自己写，
+             * 这里不改它的行为。
+             */
+            if (!isCapacitorAndroid()) {
+                const live = usePlaybackStore.getState().playerState;
+                if ((event.type === 'playing' || event.type === 'position') && event.playing === true) {
+                    if (live !== PlayerState.PLAYING) setPlayerState(PlayerState.PLAYING);
+                } else if (event.type === 'paused' && live !== PlayerState.PAUSED) {
+                    setPlayerState(PlayerState.PAUSED);
+                }
+            }
             switch (event.type) {
                 case 'ready':
                     if (typeof event.durationMs === 'number' && event.durationMs > 0) {
@@ -193,13 +208,27 @@ export const useNativePlaybackRuntime = ({
                     }
                     break;
                 case 'ended':
-                    // 原生服务已经处理 ended 并推进队列；Web 只观察，不能再次 requestSkip。
+                    /*
+                     * Android 的前台服务已经处理 ended 并推进队列，Web 只观察，不能再次 requestSkip。
+                     *
+                     * iOS 相反：FoliaNativePlayer 只有在原生队列的下一首已经带可用地址时才会
+                     * 自己换源（那种情况不发 ended，而是 syncTo 让 Web 认领），收到 ended 就是
+                     * 「该由 Web 的队列决定下一首 / 队尾停止」——交回与 <audio> 路径同一个 onEnded。
+                     */
+                    if (!isCapacitorAndroid()) callbacksRef.current.onEnded?.();
                     break;
                 case 'remoteNext':
                     callbacksRef.current.onNext?.();
                     break;
                 case 'remotePrevious':
                     callbacksRef.current.onPrevious?.();
+                    break;
+                case 'playing':
+                case 'paused':
+                case 'position':
+                case 'buffering':
+                case 'idle':
+                    // 状态同步已在上面做过；界面其余部分由引擎状态与 store 驱动。
                     break;
                 case 'error':
                     console.error('[NativePlayer] player error', event.message);

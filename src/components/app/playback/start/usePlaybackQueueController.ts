@@ -55,7 +55,7 @@ import type { LocalLibraryDisplayCatalog } from '../../../../services/playbackAd
 import type { SearchKind, SearchReturnView, SearchSource } from '../../../../stores/useSearchNavigationStore';
 import { dispatchSearchTrackAction } from '../../search/searchTrackActions';
 import { playbackFade } from '../../../../services/playbackFade';
-import { isCapacitorAndroid } from '../../../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../../../platform/runtime';
 import { getProviderSongMetadata } from '../../../../services/onlineMusic/songMetadata';
 import { setStatusMessage as setStatusMsg, beginStatusLoading, completeStatusLoading, failStatusLoading, cancelStatusLoading, reviseStatusLoading, withStatusLoadingResult } from '../../../../stores/useStatusMessageStore';
 import { setAudioSrc, setCachedCoverUrl, setCurrentLineIndex, setCurrentSong, setDuration, setIsFmMode, setPlayQueue, setPlayerState, startLoadingToPlay, usePlaybackStore } from '../../../../stores/usePlaybackStore';
@@ -689,9 +689,10 @@ export function usePlaybackQueueController({
         // 两轨合一的分派点：原生播放激活时，App 内点歌不再由 JS 解析地址、起 <audio>，
         // 而是把「这首歌 + 手里最新的队列」整体交给原生执行（原生解析、播放、推回
         // syncTo 认领对齐界面）。JS 只做 UI 认领，不再与原生抢歌。
-        //  · 只有 Android 有这套原生队列服务（FoliaPlayback / FoliaNativePlayer 的解析器）。
-        //    iOS 的 FoliaNativePlayer 只负责放 JS 给的地址：这里必须走 Web 流程解析出
-        //    audioSrc，再由 useNativePlaybackRuntime 交给原生 AVPlayer 引擎。
+        //  · 只有 Android 有这套「原生解析地址 + 原生队列」的完整服务（FoliaPlayback /
+        //    FoliaNativePlayer 的解析器）。iOS 的原生队列只接管已经带可用地址的条目
+        //    （预热 / 上一次 prepare），App 内点歌仍走下面的 Web 流程解析出 audioSrc，
+        //    再由 useNativePlaybackRuntime 交给原生 AVPlayer 引擎。
         //  · FM / automix / beforePlay 钩子的播放保持 Web 流程（它们有自己的语义）；
         //  · 原生没接住（未激活 / 队列里定位不到 / 解析失败）→ 会话级黑名单 + 回退 Web
         //    全流程，不重试不卡住。
@@ -1634,9 +1635,10 @@ export function usePlaybackQueueController({
         // 认领对齐界面。FM / 随机（尾部重排是 Web 的活）/ 混音接管（automix）/ 失败
         // 恢复（fromSong）的步进有自己的语义，留在 Web。原生定位不到相邻首会回
         // skipped=false，这里照旧走 Web 逻辑（它兜得住队尾停止、FM 补货这些分支）。
-        // 与 playSong 的同一条判定：原生队列的「跳过」只有 Android 服务认得，iOS 走下面的
-        // Web 流程（playSong 会用引擎的 nativePlaybackEngine 放）。
-        if (isCapacitorAndroid() && nativePlaybackRef?.current && !isFmMode && loopMode !== 'shuffle' && !heldSong
+        // iOS 的 FoliaPlayback.requestSkip 只在相邻曲已经带可用地址（预热过）时才返回
+        // skipped=true 并由原生换源 + syncTo 认领；否则回 false 走下面的 Web 流程
+        // （playSong 解析地址后用 nativePlaybackEngine 的 AVPlayer 放）。
+        if ((isCapacitorAndroid() || isCapacitorIOS()) && nativePlaybackRef?.current && !isFmMode && loopMode !== 'shuffle' && !heldSong
             && !options?.isAutomixAdvance && !options?.fromSong && playQueue.length > 0 && currentSong) {
             if (await requestNativeSkip(1)) {
                 if (shouldNavigateToPlayer) navigateToPlaybackView();
@@ -1764,7 +1766,7 @@ export function usePlaybackQueueController({
         if (heldSong) endHeldTransition?.();
 
         // 两轨合一：上一首同样分流给原生（见 handleNextTrack 的注释）。
-        if (isCapacitorAndroid() && nativePlaybackRef?.current && !isFmMode && loopMode !== 'shuffle' && !heldSong) {
+        if ((isCapacitorAndroid() || isCapacitorIOS()) && nativePlaybackRef?.current && !isFmMode && loopMode !== 'shuffle' && !heldSong) {
             if (await requestNativeSkip(-1)) {
                 if (shouldNavigateToPlayerOnTrackChange) navigateToPlaybackView();
                 return;

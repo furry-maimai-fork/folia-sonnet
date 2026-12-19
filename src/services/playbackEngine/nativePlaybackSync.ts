@@ -1,7 +1,9 @@
-import { isCapacitorAndroid } from '../../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../../platform/runtime';
 
 // 原生快照认领期间，Web 的恢复 / effect 不得反向覆盖仍在播放的原生状态。
-let reconciling = isCapacitorAndroid();
+// iOS 的原生队列（FoliaPlaybackQueue）也走同一条认领路径：挂载 / 回到前台时先关回写闸门、
+// 拉快照认领，再放开前台同步。
+let reconciling = isCapacitorAndroid() || isCapacitorIOS();
 const listeners = new Set<() => void>();
 let readGeneration = 0;
 export const beginNativePlaybackRead = (): number => ++readGeneration;

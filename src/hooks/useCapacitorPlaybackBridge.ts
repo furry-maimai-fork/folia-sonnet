@@ -1,6 +1,6 @@
 import React from 'react';
 import { registerPlugin } from '@capacitor/core';
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 import type { SongResult } from '../types';
 import { getProviderSongMetadata, getSongAlbumLabel, getSongArtistLabel } from '../services/onlineMusic/songMetadata';
 import { getPlaybackSongKey } from '../utils/appPlaybackGuards';
@@ -8,7 +8,7 @@ import { nativePlaybackEngine } from '../services/playbackEngine/nativePlaybackE
 import { applyNativeLikeOverrides, omni, type NativeLikeOverrideInput } from '../services/onlineMusic/omni';
 import { useOnlineProviderAccountStore } from '../stores/useOnlineProviderAccountStore';
 import { buildQueueMirrorEntries, getMirrorDurationMs, resolveLikeIdentity } from '../utils/queueMirrorEntry';
-import type { NativeQueueState } from '../services/nativeQueueBridge';
+import { writeNativeQueueEntryUrl, type NativeQueueState } from '../services/nativeQueueBridge';
 import { isNativePlaybackReconciling } from '../services/playbackEngine/nativePlaybackSync';
 import { useNativePlaybackReconciliation } from './useNativePlaybackReconciliation';
 
@@ -197,6 +197,12 @@ type UseCapacitorPlaybackBridgeOptions = {
    * 原生兜底切到哪一首，通知栏那颗心都不会消失。
    */
   likeStateOf?: (song: SongResult) => { liked: boolean; canLike: boolean } | undefined;
+  /**
+   * iOS：某首歌已预热、且仍是有效 http(s) 地址的播放地址（查不到回 null）。
+   * iOS 原生队列没有平台取流网关，靠这份地址才能在自动下一首 / 锁屏切歌时直接换源；
+   * 查不到就发 ended / remoteNext 交回 Web 流程，行为不受影响。Android 不使用。
+   */
+  prefetchUrlOf?: (song: SongResult) => string | null;
 };
 
 /**
@@ -224,8 +230,17 @@ export const useCapacitorPlaybackBridge = ({
   onSyncToSong,
   onNativeSnapshot,
   onNativePlayFailed,
+  prefetchUrlOf,
 }: UseCapacitorPlaybackBridgeOptions): void => {
   const enabled = isCapacitorAndroid();
+  /*
+   * iOS 没有 Android 那套前台服务与通知栏元数据（Now Playing 由 FoliaNativePlayer 自己维护），
+   * 但原生队列（FoliaPlaybackQueue + iOS 版 FoliaPlayback 插件）与 Android 共用同一条
+   * 镜像 + 认领路径：队列镜像 / 游标照推，syncTo 也照收；其余 effect 仍只属于 Android。
+   */
+  const iosNative = isCapacitorIOS();
+  const prefetchUrlRef = React.useRef(prefetchUrlOf);
+  prefetchUrlRef.current = prefetchUrlOf;
 
   // 这三个回调是每次渲染都可能换身份的内联函数，进 effect 依赖会把订阅反复重建。
   const callbacksRef = React.useRef({ getCurrentTime, onSeek, onToggleLike, onSyncToSong, onNativePlayFailed });
@@ -258,7 +273,9 @@ export const useCapacitorPlaybackBridge = ({
 
   // 通知栏/锁屏/耳机的控制键走这里回到 Web 层。
   React.useEffect(() => {
-    if (!enabled) return;
+    // iOS 只需要这条通道收原生的 syncTo（原生队列自己换源后让 Web 拉快照认领）；
+    // play / pause / next / seek 等系统命令由 FoliaNativePlayer 在原生侧直接执行。
+    if (!enabled && !iosNative) return;
     let dispose: { remove: () => Promise<void> | void } | undefined;
     let cancelled = false;
     void FoliaPlayback.addListener('foliaPlaybackCommand', ({ command, positionMs, songKey }) => {
@@ -329,7 +346,7 @@ export const useCapacitorPlaybackBridge = ({
       cancelled = true;
       void dispose?.remove();
     };
-  }, [enabled, mediaSessionPlayRef, mediaSessionPauseRef, mediaSessionPrevRef, mediaSessionNextRef]);
+  }, [enabled, iosNative, mediaSessionPlayRef, mediaSessionPauseRef, mediaSessionPrevRef, mediaSessionNextRef]);
 
   // 元数据：切歌时更新一次。
   //
@@ -426,7 +443,7 @@ export const useCapacitorPlaybackBridge = ({
   const mirrorSourceRef = React.useRef({ queue, likeStateOf, currentSong });
   mirrorSourceRef.current = { queue, likeStateOf, currentSong };
   React.useEffect(() => {
-    if (!enabled || reconciling || isNativePlaybackReconciling()) return;
+    if ((!enabled && !iosNative) || reconciling || isNativePlaybackReconciling()) return;
     const { queue: list, likeStateOf: stateOf, currentSong: activeSong } = mirrorSourceRef.current;
     if (!list || list.length === 0) return;
     // 飞牛的凭据要在队列之前到位：登录可能发生在插件可用之前（重启后桥晚一步），
@@ -435,18 +452,56 @@ export const useCapacitorPlaybackBridge = ({
     omni.syncNativeGatewayCredentials();
     const entries = buildQueueMirrorEntries(list, stateOf);
     const index = activeSong ? list.findIndex((song) => getPlaybackSongKey(song) === getPlaybackSongKey(activeSong)) : -1;
+    // iOS：当前曲附近已经预热到可用地址的条目一并带上 url，原生下一首就能直接接上。
+    // （后续预热完成的地址由下面的 setEntryUrl effect 补推，不必等这份全量镜像再变。）
+    if (iosNative && index >= 0) {
+        const from = Math.max(0, index - 2);
+        const to = Math.min(list.length - 1, index + 4);
+        for (let position = from; position <= to; position += 1) {
+            const url = prefetchUrlRef.current?.(list[position]);
+            if (url) entries[position].url = url;
+        }
+    }
     void FoliaPlayback.setQueueMirror({ queueJson: JSON.stringify(entries), index });
     // likeSignal 不进依赖数组的「语义」，只当「红心状态变了」的触发器用。
     // eslint 层面它确实被 effect 体间接读到，所以照实列上。
-  }, [enabled, queue, likeSignal, reconciling]);
+  }, [enabled, iosNative, queue, likeSignal, reconciling]);
 
   // 游标：队列没变、换了一首正播的。几百 KB 的全量 JSON 不跟着切歌过桥。
   React.useEffect(() => {
-    if (!enabled || reconciling || isNativePlaybackReconciling() || !currentSong || !queue || queue.length === 0) return;
+    if ((!enabled && !iosNative) || reconciling || isNativePlaybackReconciling() || !currentSong || !queue || queue.length === 0) return;
     const index = queue.findIndex((song) => getPlaybackSongKey(song) === getPlaybackSongKey(currentSong));
     if (index < 0) return;
     void FoliaPlayback.setQueueMirrorIndex({ index });
-  }, [enabled, currentSong, queue, reconciling]);
+  }, [enabled, iosNative, currentSong, queue, reconciling]);
+
+  // iOS：把预热缓存里相邻曲的有效地址补给原生队列（setEntryUrl）。
+  // 预热是异步落进缓存的（prefetchNearbySongs / warmupSongAudio），全量镜像推完之后才到位，
+  // 所以这里轻量地看一眼——同一个地址只推一次；没有可用地址时什么都不发。
+  React.useEffect(() => {
+    if (!iosNative || reconciling || isNativePlaybackReconciling()) return undefined;
+    if (!queue || queue.length === 0 || !currentSong) return undefined;
+    const pushed = new Set<string>();
+    const push = () => {
+      const activeIndex = queue.findIndex((song) => getPlaybackSongKey(song) === getPlaybackSongKey(currentSong));
+      if (activeIndex < 0) return;
+      const from = Math.max(0, activeIndex - 1);
+      const to = Math.min(queue.length - 1, activeIndex + 3);
+      for (let position = from; position <= to; position += 1) {
+        if (position === activeIndex) continue;
+        const song = queue[position];
+        const url = prefetchUrlRef.current?.(song);
+        if (!url) continue;
+        const signature = `${getPlaybackSongKey(song)}|${url}`;
+        if (pushed.has(signature)) continue;
+        pushed.add(signature);
+        void writeNativeQueueEntryUrl(getPlaybackSongKey(song), url);
+      }
+    };
+    push();
+    const timer = window.setInterval(push, 3000);
+    return () => { window.clearInterval(timer); };
+  }, [iosNative, queue, currentSong, reconciling]);
 
   // 播放状态：playing 时服务进入前台，这是后台网络不被节流的关键。
   //

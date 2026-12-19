@@ -1,6 +1,6 @@
 // src/services/nativeQueueBridge.ts
-// 原生播放队列的读写口。**播放链路的真相在原生**（NativePlayQueue + FoliaPlaybackService），
-// 前台只下发意图、订阅状态。
+// 原生播放队列的读写口。**播放链路的真相在原生**（Android：NativePlayQueue +
+// FoliaPlaybackService；iOS：FoliaPlaybackQueue + FoliaPlayback 插件），前台只下发意图、订阅状态。
 //
 // 分工：
 //   · 前台 → 原生：播这个队列、切到第几首、设循环模式。发完就不管了。
@@ -11,9 +11,13 @@
 //
 // 唯一的例外是渲染：歌词与主题要按当前曲目重新拉，因为那是界面的事（原生给的是
 // songKey，怎么画由前台决定）。
+//
+// iOS 的能力范围小一些：它没有原生的平台取流网关，队列条目只有带现成可用地址
+// （JS 已 prepare 过 / 预热过）时原生才能直接换源；没有地址时照常回退 Web 流程。
+// 对调用方来说接口不变。
 
 import { registerPlugin } from '@capacitor/core';
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 import type { NativePlaybackSnapshot } from './playbackEngine/nativePlayerPlugin';
 
 export type NativeLoopMode = 'off' | 'all' | 'one';
@@ -72,10 +76,13 @@ type NativeQueuePlugin = {
     getQueueState: () => Promise<NativeQueueState>;
     setLoopMode: (options: { mode?: string; shuffle?: boolean }) => Promise<Record<string, unknown>>;
     setQueueMirror: (options: { queueJson?: string; index?: number }) => Promise<void>;
+    /** iOS 的 FoliaPlayback 额外提供：给队列里的某一首补一条已解析地址。Android 没有这个方法。 */
+    setEntryUrl?: (options: { songKey: string; url: string }) => Promise<void>;
 };
 
 const nativeQueuePlugin = registerPlugin<NativeQueuePlugin>('FoliaPlayback');
-const plugin = (): NativeQueuePlugin | null => isCapacitorAndroid() ? nativeQueuePlugin : null;
+const plugin = (): NativeQueuePlugin | null =>
+    (isCapacitorAndroid() || isCapacitorIOS()) ? nativeQueuePlugin : null;
 
 /** 拉一次完整状态。非安卓返回 null，调用方按既有（Web 全流程）路径走。 */
 export const readNativeQueueState = async (): Promise<NativeQueueState | null> => {
@@ -104,6 +111,22 @@ export const writeNativeLoopMode = async (
         return true;
     } catch (error) {
         console.warn('[nativeQueue] 下发循环模式失败', error);
+        return false;
+    }
+};
+
+/**
+ * iOS 专用：把预热好的相邻曲地址补给原生队列，原生下一首 / 锁屏切歌时就能直接接上。
+ * Android 的网关自己解析地址，没有这个方法；失败静默（地址过期时原生会回退 Web 流程）。
+ */
+export const writeNativeQueueEntryUrl = async (songKey: string, url: string): Promise<boolean> => {
+    if (!isCapacitorIOS()) return false;
+    const api = plugin();
+    if (!api?.setEntryUrl) return false;
+    try {
+        await api.setEntryUrl({ songKey, url });
+        return true;
+    } catch {
         return false;
     }
 };

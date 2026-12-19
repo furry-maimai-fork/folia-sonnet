@@ -17,6 +17,7 @@ import { useScreenAwake } from '../../../hooks/useScreenAwake';
 import { useTranscodeFallback } from '../../../hooks/useTranscodeFallback';
 import { getSongArtistLabel } from '../../../services/onlineMusic/songMetadata';
 import { loadOnlineSongLyrics } from '../../../services/onlinePlayback';
+import { getPrefetchedData } from '../../../services/prefetchService';
 import { nativePlaybackEngine } from '../../../services/playbackEngine/nativePlaybackEngine';
 import { useNativePlaybackRuntime } from '../../../services/playbackEngine/useNativePlaybackRuntime';
 import { currentTime } from '../../../stores/motionSignals';
@@ -62,7 +63,7 @@ type Input =
 
 export const useAppPlaybackBridges = (model: Input) => {
     const {
-        analyserRef, animationFrameRef, audioContextRef, audioRef, audioSrc, automix, automixEnabled,
+        analyserRef, animationFrameRef, audioContextRef, audioRef, audioQuality, audioSrc, automix, automixEnabled,
         cachePlayedOutRef, cachedCoverUrl, currentSong, currentView, cyclePlayerChromeVisibilityMode,
         displayCoverUrl, displayPlayerState, displaySong, duration, effectiveLoopMode,
         effectiveLyricTimelineOffsetMs, gainNodeRef, getCoverUrl, getNowPlayingDisplayTime, getPlayerCapDisplayTime,
@@ -332,6 +333,15 @@ export const useAppPlaybackBridges = (model: Input) => {
          * 全量镜像每一条的红心状态都落到 false，原生兜底切到哪一首那颗心都是空的。
          */
         queue: playQueue,
+        // iOS 原生队列没有平台取流网关：把预热缓存里相邻曲的有效地址交给它，原生才能自己接下一首。
+        prefetchUrlOf: (song) => {
+            try {
+                const url = getPrefetchedData(song, audioQuality)?.audioUrl;
+                return url && url !== 'CACHED_IN_DB' && /^https?:\/\//i.test(url) ? url : null;
+            } catch {
+                return null;
+            }
+        },
         likeStateOf: (song) => ({
             liked: resolveSongLiked(song, { isLocalSongLiked, starredNavidromeSongIds }),
             canLike: !resolveLikeAvailability(song, false, isNowPlayingStageActive).disabled,

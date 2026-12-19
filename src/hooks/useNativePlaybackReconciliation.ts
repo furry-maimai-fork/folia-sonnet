@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 import { readNativeQueueState, type NativeQueueState } from '../services/nativeQueueBridge';
 import { beginNativePlaybackRead, isLatestNativePlaybackRead, isNativePlaybackReconciling, setNativePlaybackReconciling, subscribeNativePlaybackSync } from '../services/playbackEngine/nativePlaybackSync';
 import { subscribeBackgroundRenderSuspended } from '../utils/backgroundRenderGate';
@@ -14,7 +14,9 @@ export const useNativePlaybackReconciliation = (
     callback.current = onSnapshot;
     const pending = useSyncExternalStore(subscribeNativePlaybackSync, isNativePlaybackReconciling, () => false);
     useEffect(() => {
-        if (!isCapacitorAndroid()) return;
+        // Android 的原生服务与 iOS 的 FoliaPlayback / FoliaPlaybackQueue 都提供同一份
+        // NativeQueueState 快照（iOS 侧原生缓存地址的条目还能自己换源），认领流程共用。
+        if (!isCapacitorAndroid() && !isCapacitorIOS()) return;
         let disposed = false;
         let inFlight: Promise<void> | null = null;
         let rerun = false;

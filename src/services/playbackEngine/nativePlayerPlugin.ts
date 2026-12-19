@@ -375,6 +375,25 @@ interface FoliaNativePlayerPlugin {
     /** 「设置 → 存储」里的总开关：预先拆分音轨。原生存一份，通知栏起播也能读到。 */
     setPrebuildTracksEnabled(options: { enabled: boolean }): Promise<void>;
     /**
+     * iOS：模型推理完成之后登记某一首的两条分离音轨（本地 file:// 或 http(s) URL）。
+     * 登记后 setVocalTrackMode('vocal' | 'instrumental') 会真正把 AVPlayer 切到对应轨
+     * （保留进度与播放意图），getInstrumentalState().state 变为 ready。
+     * 模型推理由 FoliaNativeModelsPlugin 负责；这里只接收结果，不跑模型。
+     * 兼容 path 字段（vocalPath / instrumentalPath、vocalsUrl / vocalsPath）。
+     */
+    registerSeparatedTracks(options: {
+        songKey: string;
+        vocalUrl: string;
+        instrumentalUrl: string;
+        durationMs?: number | null;
+    }): Promise<{ ok: boolean }>;
+    /** 汇报分离任务进度 / 失败：state = 'building' | 'ready' | 'failed' | 'idle'，percent = 0..100。 */
+    reportSeparationStatus(options: {
+        songKey?: string | null;
+        state: 'idle' | 'building' | 'ready' | 'failed';
+        percent?: number | null;
+    }): Promise<{ ok: boolean }>;
+    /**
      * 「关闭人声」此刻的状态。
      *
      * idle / building / ready / failed —— ready 表示播的是离线分离好的伴奏，
@@ -454,6 +473,10 @@ export const nativePlayer = {
     prepareSongTracks: (url: string, songKey: string | null) =>
         FoliaNativePlayer.prepareSongTracks({ url, songKey }),
     setPrebuildTracksEnabled: (enabled: boolean) => FoliaNativePlayer.setPrebuildTracksEnabled({ enabled }),
+    registerSeparatedTracks: (options: Parameters<FoliaNativePlayerPlugin['registerSeparatedTracks']>[0]) =>
+        FoliaNativePlayer.registerSeparatedTracks(options),
+    reportSeparationStatus: (options: Parameters<FoliaNativePlayerPlugin['reportSeparationStatus']>[0]) =>
+        FoliaNativePlayer.reportSeparationStatus(options),
     getInstrumentalState: () => FoliaNativePlayer.getInstrumentalState(),
     getSpectrum: () => FoliaNativePlayer.getSpectrum(),
     getSnapshot: () => FoliaNativePlayer.getSnapshot(),
