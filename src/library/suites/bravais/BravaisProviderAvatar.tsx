@@ -1,5 +1,6 @@
 import React from 'react';
 import { platformMarkOf } from '../../../components/login/PlatformMark';
+import { getProviderAppIcon, PROVIDER_APP_ICONS } from '../../../assets/providers/appIcons';
 
 // src/library/suites/bravais/BravaisProviderAvatar.tsx
 // 已登录的账户显示头像，没有头像时退回平台的记号。记号（字和颜色）是平台自己声明的，和登录窗口、grid 的切换器
@@ -20,6 +21,10 @@ const BravaisProviderAvatar: React.FC<{ providerId: string; name: string; avatar
 }) => {
     if (avatarUrl) {
         return <img className={`bravais-account-avatar${className ? ` ${className}` : ''}`} src={resolveAvatarSrc(avatarUrl)} alt="" aria-hidden
+            draggable={false} data-bravais-account-avatar="image" />;
+    }
+    if (providerId in PROVIDER_APP_ICONS) {
+        return <img className={`bravais-account-avatar${className ? ` ${className}` : ''}`} src={getProviderAppIcon(providerId)} alt="" aria-hidden
             draggable={false} data-bravais-account-avatar="image" />;
     }
     const mark = platformMarkOf(providerId, name);

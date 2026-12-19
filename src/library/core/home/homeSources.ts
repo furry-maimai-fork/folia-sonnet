@@ -66,7 +66,10 @@ export const resolveHomeOnlineSource = ({
         providerLabel: provider?.shortName || provider?.displayName || fallbackLabel,
         provider,
         user,
-        accountView: resolveOnlineProviderAccountView({ provider, hasUser: Boolean(user), platformAvailable }),
+        // 洛雪没有登录账户，但它有公开曲库和本地歌单/榜单/专辑；不能走模组音源的 accountless。
+        accountView: providerId === 'lxmusic'
+            ? 'authenticated'
+            : resolveOnlineProviderAccountView({ provider, hasUser: Boolean(user), platformAvailable }),
         needsRelogin: provider?.error === 'auth-required',
         collections: provider?.collections || [],
         canUsePlaylists: capabilities.userLibrary && capabilities.playlists,

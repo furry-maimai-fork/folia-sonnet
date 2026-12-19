@@ -533,7 +533,7 @@ export const Grid3D: React.FC<Grid3DProps> = (props) => {
                         onPlayAll={onPlayAll}
                         onAddAllToQueue={onAddAllToQueue}
                     />
-                ) : isOnlineTab && activeAccountView === 'accountless' ? (
+                ) : isOnlineTab && activeAccountView === 'accountless' && activeProviderId !== 'lxmusic' ? (
                     <OnlineProviderAccountlessPanel
                         providerLabel={activeProviderLabel}
                         isDaylight={isDaylight}

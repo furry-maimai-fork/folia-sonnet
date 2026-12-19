@@ -212,6 +212,10 @@
                 <data android:scheme="file" android:mimeType="application/javascript" />
                 <data android:scheme="file" android:mimeType="text/javascript" />
                 <data android:scheme="file" android:mimeType="application/x-javascript" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:scheme="content" android:mimeType="text/plain" />
+                <data android:scheme="file" android:mimeType="application/octet-stream" />
+                <data android:scheme="file" android:mimeType="text/plain" />
             </intent-filter>
             <intent-filter android:label="导入音源">
                 <action android:name="android.intent.action.VIEW" />
@@ -223,6 +227,8 @@
                 <data android:mimeType="*/*" />
                 <data android:pathPattern=".*\\.js" />
                 <data android:pathPattern=".*\\.mjs" />
+                <data android:pathSuffix=".js" />
+                <data android:pathSuffix=".mjs" />
             </intent-filter>
         </activity>
 
