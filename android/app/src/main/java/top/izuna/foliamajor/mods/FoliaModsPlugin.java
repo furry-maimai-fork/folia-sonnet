@@ -3,11 +3,11 @@
 // 桌面端的渲染进程只有一个入口能问模组系统：`window.electron.mods`（preload.cjs 里那 22 个
 // 方法）。安卓没有 preload，所以这里在原生的 Node 运行时装一条同样的通道：
 //
-//   渲染端  →  FoliaModsPlugin.call({ op, args })  →  Node（U 线程消息通道）
-//   Node    →  FoliaModsPlugin.notifyListeners("modsEvent")  →  渲染端
+//   渲染端  →  FoliaModsPlugin.call({ op, args }) → FoliaNodeRuntime.request → HTTP /host
+//   Node 事件（HTTP /events 轮询）→ notifyListeners("modsEvent") → 渲染端
 //
-// 插件本身不含业务逻辑，只是转发；所有判断都在 assets/folia-node/host.js 里，
-// 与桌面端共用同一份 modSystem/*.cjs。
+// 插件本身不含业务逻辑，只是转发；所有判断都在 assets/node/modHost.cjs 里。
+// 安装包管理（zip 暂存、删除目录、打开目录）仍是原生实现。
 
 package top.izuna.foliamajor.mods;
 
@@ -28,25 +28,11 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @CapacitorPlugin(name = "FoliaMods")
 public class FoliaModsPlugin extends Plugin implements FoliaNodeRuntime.MessageListener {
 
     private static final String TAG = "FoliaMods";
-
-    /** 请求号 → 还在等的调用。Node 的应答靠它找回对应的 PluginCall。 */
-    private static final ConcurrentHashMap<String, PluginCall> PENDING = new ConcurrentHashMap<>();
-
-    private static final AtomicLong SEQ = new AtomicLong(1);
-
-    /** 一个请求最多挂多久。下载 64MB 的包偶尔要慢一点，给足余量。 */
-    private static final long REQUEST_TIMEOUT_MS = 180_000L;
-
-    /** 悬浮窗与 IPC 总线。懒建：用不到 overlay 的模组不该为此付出代价。 */
-    private OverlayWindowManager overlays = null;
-    private OverlayBridge overlayBridge = null;
 
     @Override
     public void load() {
@@ -448,335 +434,6 @@ public class FoliaModsPlugin extends Plugin implements FoliaNodeRuntime.MessageL
         forward(call, "ffmpeg-status", new JSObject());
     }
 
-    /* ------------------------------------------------------- overlay 窗口 */
-
-    /**
-     * 建一个系统悬浮窗。参数是桌面端 `new BrowserWindow({...})` 的那套键。
-     *
-     * 对应 Node 宿主里 `BrowserWindow` 替身的构造。返回 null 有两种原因，用 `error`
-     * 区分：没有悬浮窗权限（`no-overlay-permission`）或系统拒绝挂载（`overlay-failed`）。
-     */
-    @PluginMethod
-    public void createOverlayWindow(PluginCall call) {
-        JSObject rawOptions = call.getObject("options");
-        JSONObject options;
-        try {
-            options = rawOptions == null ? new JSONObject() : new JSONObject(rawOptions.toString());
-        } catch (JSONException error) {
-            options = new JSONObject();
-        }
-        OverlayWindowManager.OverlayWindow window = overlayManager().create(options);
-        JSObject result = new JSObject();
-        if (window == null) {
-            result.put("ok", false);
-            result.put("error", overlayManager().canDrawOverlays() ? "overlay-failed" : "no-overlay-permission");
-            call.resolve(result);
-            return;
-        }
-        result.put("ok", true);
-        result.put("id", window.id);
-        call.resolve(result);
-    }
-
-    /** 把 HTML 灌进窗口（`loadURL` 的安卓实现），顺带挂上页面脚本。 */
-    @PluginMethod
-    public void loadOverlayHtml(PluginCall call) {
-        long id = call.getLong("id", -1L);
-        OverlayWindowManager.OverlayWindow window = overlayManager().find(id);
-        JSObject result = new JSObject();
-        if (window == null) {
-            result.put("ok", false);
-            result.put("error", "window-not-found");
-            call.resolve(result);
-            return;
-        }
-        overlayManager().loadHtml(window, call.getString("html", ""), call.getString("injection", ""));
-        window.onPageFinished = () -> notifyOverlayEvent(id, "did-finish-load", null);
-        result.put("ok", true);
-        call.resolve(result);
-    }
-
-    /** 窗口几何 / 穿透 / 显隐。`op` 与桌面端方法名对应。 */
-    @PluginMethod
-    public void controlOverlayWindow(PluginCall call) {
-        long id = call.getLong("id", -1L);
-        String op = call.getString("op", "");
-        OverlayWindowManager.OverlayWindow window = overlayManager().find(id);
-        JSObject result = new JSObject();
-        if (window == null) {
-            result.put("ok", false);
-            result.put("error", "window-not-found");
-            call.resolve(result);
-            return;
-        }
-        switch (op == null ? "" : op) {
-            case "set-bounds": {
-                // 缺省的几项取窗口**当前**的几何，而 params 里存的是物理像素；
-                // setBounds 收的是 CSS 像素（自己会再换回物理），这里得先换过去，
-                // 否则没传的那一项会被二次放缩（实测窗口尺寸被连乘 density）。
-                int[] current = overlayManager().getBounds(window);
-                overlayManager().setBounds(window,
-                        call.getInt("x", current[0]),
-                        call.getInt("y", current[1]),
-                        call.getInt("width", current[2]),
-                        call.getInt("height", current[3]));
-                break;
-            }
-            case "set-ignore-mouse":
-                overlayManager().setIgnoreMouseEvents(window, Boolean.TRUE.equals(call.getBoolean("ignore", false)));
-                break;
-            case "set-visible":
-                overlayManager().setVisible(window, !Boolean.FALSE.equals(call.getBoolean("visible", true)));
-                break;
-            case "set-draggable":
-                window.draggable = Boolean.TRUE.equals(call.getBoolean("draggable", false));
-                break;
-            case "destroy":
-                overlayManager().destroy(window);
-                break;
-            default:
-                result.put("ok", false);
-                result.put("error", "unknown-op:" + op);
-                call.resolve(result);
-                return;
-        }
-        result.put("ok", true);
-        call.resolve(result);
-    }
-
-    /** 主进程 → 页面（`webContents.send`）。 */
-    @PluginMethod
-    public void sendOverlayMessage(PluginCall call) {
-        JSObject result = new JSObject();
-        try {
-            overlayBridge.sendToWindow(call.getLong("id", -1L), call.getString("channel", ""),
-                    call.getObject("payload"));
-            result.put("ok", true);
-        } catch (Throwable error) {
-            result.put("ok", false);
-            result.put("error", String.valueOf(error.getMessage()));
-        }
-        call.resolve(result);
-    }
-
-    /** 读窗口几何，给 `getBounds` / `getSize` 用。 */
-    @PluginMethod
-    public void getOverlayBounds(PluginCall call) {
-        OverlayWindowManager.OverlayWindow window = overlayManager().find(call.getLong("id", -1L));
-        JSObject result = new JSObject();
-        if (window == null) {
-            result.put("ok", false);
-            result.put("error", "window-not-found");
-            call.resolve(result);
-            return;
-        }
-        int[] bounds = overlayManager().getBounds(window);
-        result.put("ok", true);
-        result.put("x", bounds[0]);
-        result.put("y", bounds[1]);
-        result.put("width", bounds[2]);
-        result.put("height", bounds[3]);
-        result.put("visible", overlayManager().isVisible(window));
-        call.resolve(result);
-    }
-
-    /** 屏幕工作区与最后落点（`screen.*` 替身）。 */
-    @PluginMethod
-    public void getOverlayScreen(PluginCall call) {
-        JSObject result = new JSObject();
-        result.put("workArea", toJsArray(overlayManager().workAreaCss()));
-        result.put("cursor", toJsArray(overlayManager().cursorPoint()));
-        result.put("canDrawOverlays", overlayManager().canDrawOverlays());
-        call.resolve(result);
-    }
-
-    /** 跳系统设置里的「显示在其他应用上层」授权页。 */
-    @PluginMethod
-    public void requestOverlayPermission(PluginCall call) {
-        JSObject result = new JSObject();
-        result.put("granted", overlayManager().canDrawOverlays());
-        try {
-            android.content.Intent intent = new android.content.Intent(
-                    android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    android.net.Uri.parse("package:" + getContext().getPackageName()));
-            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(intent);
-            result.put("opened", true);
-        } catch (Throwable error) {
-            result.put("opened", false);
-            result.put("error", String.valueOf(error.getMessage()));
-        }
-        call.resolve(result);
-    }
-
-    /**
-     * Node 侧的 `BrowserWindow` 替身发来的请求。
-     *
-     * 形如 `{ id, op, args }`，回 `{ id, ok, result | error }`，走 `overlay-result` 通道。
-     * 必须在主线程碰 View，所以整个处理 post 到 main。
-     */
-    private void handleOverlayRequest(String payload) {
-        JSONObject message;
-        try {
-            message = new JSONObject(payload);
-        } catch (JSONException error) {
-            Log.w(TAG, "overlay 请求解析失败", error);
-            return;
-        }
-        final String requestId = message.optString("id", "");
-        final String op = message.optString("op", "");
-        final JSONObject args = message.optJSONObject("args");
-        getBridge().getActivity().runOnUiThread(() -> {
-            JSObject answer = new JSObject();
-            answer.put("id", requestId);
-            try {
-                answer.put("ok", true);
-                answer.put("result", dispatchOverlayOp(op, args == null ? new JSONObject() : args));
-            } catch (Throwable error) {
-                answer.put("ok", false);
-                answer.put("error", String.valueOf(error.getMessage()));
-            }
-            FoliaNodeRuntime.sendToNode("overlay-result", answer.toString());
-        });
-    }
-
-    /** overlay 操作的实际分派。返回给 Node 的结果对象。 */
-    private JSObject dispatchOverlayOp(String op, JSONObject args) {
-        OverlayWindowManager manager = overlayManager();
-        switch (op) {
-            case "create": {
-                OverlayWindowManager.OverlayWindow window = manager.create(args.optJSONObject("options") == null
-                        ? new JSONObject()
-                        : args.optJSONObject("options"));
-                JSObject result = new JSObject();
-                if (window == null) {
-                    result.put("error", manager.canDrawOverlays() ? "overlay-failed" : "no-overlay-permission");
-                    return result;
-                }
-                result.put("id", window.id);
-                return result;
-            }
-            case "load-html": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                manager.loadHtml(window, args.optString("html", ""), args.optString("injection", ""));
-                return new JSObject();
-            }
-            case "set-bounds": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                manager.setBounds(window, args.optInt("x", window.params.x), args.optInt("y", window.params.y),
-                        args.optInt("width", window.params.width), args.optInt("height", window.params.height));
-                return new JSObject();
-            }
-            case "get-bounds": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                int[] bounds = manager.getBounds(window);
-                JSObject result = new JSObject();
-                result.put("x", bounds[0]);
-                result.put("y", bounds[1]);
-                result.put("width", bounds[2]);
-                result.put("height", bounds[3]);
-                result.put("visible", manager.isVisible(window));
-                return result;
-            }
-            case "set-ignore-mouse": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                manager.setIgnoreMouseEvents(window, args.optBoolean("ignore", false));
-                return new JSObject();
-            }
-            case "set-visible": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                manager.setVisible(window, args.optBoolean("visible", true));
-                return new JSObject();
-            }
-            case "set-draggable": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                window.draggable = args.optBoolean("draggable", false);
-                return new JSObject();
-            }
-            case "destroy": {
-                OverlayWindowManager.OverlayWindow window = manager.find(args.optLong("id", -1L));
-                if (window == null) return errorResult("window-not-found");
-                manager.destroy(window);
-                return new JSObject();
-            }
-            case "send": {
-                overlayBridge().sendToWindow(args.optLong("id", -1L), args.optString("channel", ""),
-                        args.optJSONObject("payload"));
-                return new JSObject();
-            }
-            case "screen": {
-                int[] work = manager.workArea();
-                int[] cursor = manager.cursorPoint();
-                JSObject result = new JSObject();
-                result.put("workArea", toJsArray(work));
-                result.put("cursor", toJsArray(cursor));
-                result.put("canDrawOverlays", manager.canDrawOverlays());
-                return result;
-            }
-            case "request-permission": {
-                JSObject result = new JSObject();
-                result.put("granted", manager.canDrawOverlays());
-                if (!manager.canDrawOverlays()) {
-                    try {
-                        android.content.Intent intent = new android.content.Intent(
-                                android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                android.net.Uri.parse("package:" + getContext().getPackageName()));
-                        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                        getContext().startActivity(intent);
-                        result.put("opened", true);
-                    } catch (Throwable error) {
-                        result.put("opened", false);
-                        result.put("error", String.valueOf(error.getMessage()));
-                    }
-                }
-                return result;
-            }
-            default:
-                return errorResult("unknown-op:" + op);
-        }
-    }
-
-    private static JSObject errorResult(String message) {
-        JSObject result = new JSObject();
-        result.put("error", message);
-        return result;
-    }
-
-    private OverlayWindowManager overlayManager() {
-        if (overlays == null) {
-            overlays = new OverlayWindowManager(getContext());
-            overlayBridge = new OverlayBridge(getContext(), overlays);
-            overlayBridge.install(overlays);
-        }
-        return overlays;
-    }
-
-    /** 单独取 bridge：`dispatchOverlayOp` 里的 send 分支用它，得保证 manager 先建好。 */
-    private OverlayBridge overlayBridge() {
-        overlayManager();
-        return overlayBridge;
-    }
-
-    private void notifyOverlayEvent(long windowId, String type, JSObject payload) {
-        JSObject event = new JSObject();
-        event.put("type", type);
-        event.put("id", windowId);
-        if (payload != null) event.put("payload", payload);
-        notifyListeners("modsEvent", event);
-    }
-
-    private static com.getcapacitor.JSArray toJsArray(int[] values) {
-        com.getcapacitor.JSArray array = new com.getcapacitor.JSArray();
-        for (int value : values) array.put(value);
-        return array;
-    }
-
     @PluginMethod
     public void getModCallStats(PluginCall call) {
         JSObject args = new JSObject();
@@ -799,14 +456,21 @@ public class FoliaModsPlugin extends Plugin implements FoliaNodeRuntime.MessageL
     }
 
     /**
-     * 诊断用：把原生最近一次采到的设备指标原样交给渲染端。
-     *
-     * 真正的消费方是 Node 宿主（模组通过 `app.getAppMetrics()` 拿），这条只是为了
-     * 能在控制台里核对 CPU / 温度读数，不参与模组功能。
+     * 原生采到的设备指标（CPU / 内存 / 温度）。AI 低内存闸门等渲染端功能直接读它，
+     * 不依赖 Node 是否已就绪。
      */
     @PluginMethod
     public void getDeviceMetrics(PluginCall call) {
-        forward(call, "device-metrics", new JSObject());
+        try {
+            JSObject result = new JSObject();
+            result.put("metrics", DeviceMetrics.snapshot(getContext()));
+            call.resolve(result);
+        } catch (Throwable error) {
+            Log.w(TAG, "采集设备指标失败", error);
+            JSObject result = new JSObject();
+            result.put("metrics", null);
+            call.resolve(result);
+        }
     }
 
     /** Node 起来没有。渲染端在启动早期用它区分「还没好」和「真的没有」。 */
@@ -820,89 +484,45 @@ public class FoliaModsPlugin extends Plugin implements FoliaNodeRuntime.MessageL
 
     /* ------------------------------------------------------------ 转发 */
 
+    /**
+     * 把一次宿主操作发给 Node 的 HTTP 接口，在后台线程等应答。
+     * 应答形状与旧通道一致：{ ok, result?, ... }；ok 为 false 时 reject(error)。
+     */
     private void forward(PluginCall call, String op, JSObject args) {
-        String requestId = String.valueOf(SEQ.getAndIncrement());
-        JSONObject message = new JSONObject();
+        final JSONObject payload;
         try {
-            message.put("id", requestId);
-            message.put("op", op);
-            message.put("args", new JSONObject(args.toString()));
+            payload = new JSONObject(args == null ? "{}" : args.toString());
         } catch (JSONException error) {
             call.reject("bad request: " + error.getMessage());
             return;
         }
-
-        PENDING.put(requestId, call);
-        final String finalId = requestId;
-        // 超时兜底：Node 那边真出事了不能让渲染端永远等下去。
-        getBridge().getWebView().postDelayed(() -> {
-            PluginCall pending = PENDING.remove(finalId);
-            if (pending != null) {
-                pending.reject("node-timeout:" + op);
+        new Thread(() -> {
+            try {
+                JSONObject answer = FoliaNodeRuntime.request(getContext(), op, payload);
+                if (answer.optBoolean("ok", false)) {
+                    mainHandler.post(() -> call.resolve(toJs(answer)));
+                } else {
+                    String message = answer.optString("error", "node-error");
+                    mainHandler.post(() -> call.reject(message));
+                }
+            } catch (Throwable error) {
+                String reason = error.getMessage() == null ? error.toString() : error.getMessage();
+                Log.w(TAG, "宿主操作失败：" + op, error);
+                mainHandler.post(() -> call.reject("node-unavailable:" + reason));
             }
-        }, REQUEST_TIMEOUT_MS);
-
-        if (!FoliaNodeRuntime.isReady()) {
-            // Node 还在启动：按同样形状回一句，让渲染端自己重试，而不是卡住。
-            PluginCall pending = PENDING.remove(requestId);
-            if (pending != null) {
-                String failure = FoliaNodeRuntime.getFailure();
-                pending.reject(failure == null ? "node-not-ready" : "node-failed:" + failure);
-            }
-            return;
-        }
-
-        FoliaNodeRuntime.sendToNode("host", message.toString());
+        }, "FoliaModsHost").start();
     }
+
+    private static final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     /* --------------------------------------------------- Node → 渲染端 */
 
     @Override
     public void onNodeMessage(String channel, String payload) {
-        if ("overlay".equals(channel)) {
-            // BrowserWindow 替身过来的调用：Node 需要「现在就把窗口建出来」这种
-            // 同步语义，所以走独立通道，不走 host 的请求-应答（那条是给渲染端用的）。
-            handleOverlayRequest(payload);
-            return;
-        }
-        if (!"host".equals(channel)) {
-            // 日志、状态变化等推送：原样交给渲染端，由它决定怎么用。
-            JSObject event = new JSObject();
-            event.put("payload", payload);
-            notifyListeners("modsEvent", event);
-            return;
-        }
-        PluginCall call = resolvePending(payload);
-        if (call == null) {
-            return;
-        }
-        try {
-            JSONObject answer = new JSONObject(payload);
-            if (answer.optBoolean("ok", false)) {
-                // 应答里的 ok/result/error 原样透传：桌面端 invokeModRpc 的形状是 { ok, result }，
-                // 而安装是 { ok, id, mods }，形状一致才不会在渲染端分叉。
-                call.resolve(toJs(answer));
-            } else {
-                call.reject(answer.optString("error", "node-error"));
-            }
-        } catch (JSONException error) {
-            Log.w(TAG, "应答不是合法 JSON：" + payload);
-            call.reject("node-bad-reply");
-        }
-    }
-
-    /** 从应答里取出请求号，找回对应的调用。 */
-    private static PluginCall resolvePending(String payload) {
-        try {
-            JSONObject answer = new JSONObject(payload);
-            String requestId = answer.optString("id", "");
-            if (requestId.isEmpty()) {
-                return null;
-            }
-            return PENDING.remove(requestId);
-        } catch (JSONException error) {
-            return null;
-        }
+        // Node 宿主推送的事件（日志、状态变化、rpc 消息…）：原样交给渲染端，由它按 type 分发。
+        JSObject event = new JSObject();
+        event.put("payload", payload);
+        notifyListeners("modsEvent", event);
     }
 
     /** JSONObject → JSObject（Capacitor 只认 JSObject 里的原始类型与 Map/List）。 */

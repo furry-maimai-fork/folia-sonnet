@@ -2,7 +2,7 @@
 
 仓库里的 `ios/` 是 Capacitor iOS 工程，只覆盖三件事：
 
-- **前台基本播放**：Web 代码继续用 `<audio>` / Web Audio 出声；`AppDelegate` 把 `AVAudioSession` 设为 `.playback`，静音开关打开时也有声音。
+- **前台基本播放**：iOS 原生插件 `FoliaNativePlayer`（AVPlayer）出声，JS 侧沿用现有的 `nativePlaybackEngine` / `useNativePlaybackRuntime` 协议；`blob:` 等原生吃不到的地址（本地导入的歌）仍回落到 Web 的 `<audio>`。`AppDelegate` 和插件都把 `AVAudioSession` 设为 `.playback`，静音开关打开时也有声音。
 - **歌词动画**：直接复用 Web 版的全屏歌词和视觉器，没有另写一套原生渲染。
 - **在线搜索与登录**：iOS 原生插件 `FoliaNative` 提供 `httpRequest` 和 Cookie 读写，让内置的在线接口代码走 `URLSession` 而不是受浏览器 CORS 限制的 `fetch`。
 
@@ -44,18 +44,20 @@ npm run build:ios:unsigned
 | --- | --- | --- |
 | iOS 壳 | `ios/App/App/AppDelegate.swift` | 启动时配置音频会话；没有 `UIBackgroundModes`，因此只保证前台播放。 |
 | HTTP / Cookie 插件 | `packages/folia-ios-native/ios/Sources/FoliaIosNativePlugin/FoliaNativePlugin.swift` | `httpRequest`、`cookiesGetAll`、`cookiesGet`、`cookiesSet`、`cookiesRemove`、`cookiesRemoveBatch`；对应 Android 的 `FoliaNativePlugin.kt` 同名方法。 |
+| 原生播放插件 | `packages/folia-ios-native/ios/Sources/FoliaIosNativePlugin/FoliaNativePlayerPlugin.swift` | `FoliaNativePlayer`：AVPlayer 实现 `prepare` / `play` / `pause` / `stop` / `seek` / `seekForResume` / `setVolume` / `setSpeed` / `setRepeatMode` / `getSnapshot` / `release`，事件 `ready` / `playing` / `paused` / `ended` / `position` / `seeked` / `buffering` / `error` / `idle`。EQ、频谱、人声分离、音轨预拆、音频诊断在 iOS 上返回中性值或不支持。 |
 | JS 桥安装 | `src/services/nativeAndroidBridge.ts` | 沿用旧文件名；为 Android / iOS 安装同一个 `chrome.cookies`、`chrome.storage` 和 `fetch` shim，让 `src/nativeBridge/api/folia.js` 在 iOS 上工作。 |
-| iOS 判定 | `src/platform/runtime.ts` | `isCapacitorIOS()` 只给桥用；`getRuntimeEnvironment()` 对 iOS 仍返回 `web`，UI 和其余能力继续走 Web 逻辑。 |
+| iOS 判定 | `src/platform/runtime.ts` | `isCapacitorIOS()` 只给桥用；`getRuntimeEnvironment()` 对 iOS 仍返回 `web`，UI 和其余能力继续走 Web 逻辑。原生播放不靠这个判定：`isNativePlayerAvailable()` 直接看 Capacitor 有没有注册 `FoliaNativePlayer`。 |
 | 构建入口 | `package.json`、`scripts/buildIosUnsignedIpa.mjs`、`scripts/normalizeIosSpmPaths.mjs` | 同步、打开、未签名 IPA 构建；版本号从根 `package.json` 读取。 |
 
 `Info.plist` 打开了 `NSAllowsArbitraryLoads`，因为酷狗等接口有明文 HTTP 地址（Android 侧对应 `allowMixedContent` 和网络安全配置）。这是为个人侧载准备的；上架前应限制域名或改成 HTTPS。
 
 ## 已知限制与待真机确认
 
-- 当前开发机是 Windows，**这里的 Swift 和 Xcode 工程没有在本机编译过**。首次在 Mac 上构建时重点验证：SPM 解析、`FoliaNativePlugin` 是否出现在 `capacitor.config.json` 的 `packageClassList`、六个插件方法能否被调用。
+- 当前开发机是 Windows，**这里的 Swift 和 Xcode 工程没有在本机编译过**。首次在 Mac 上构建时重点验证：SPM 解析、`FoliaNativePlugin` / `FoliaNativePlayerPlugin` 是否出现在 `capacitor.config.json` 的 `packageClassList`（`cap sync ios` 会从 `@objc(...)` 类名重新扫描生成，两个 Swift 文件在同一个 SPM target 目录里）、插件方法能否被调用。
+- iOS 原生播放只实现了 Android 协议的核心子集：没有后台播放 / `UIBackgroundModes`、没有锁屏和通知栏控制、没有 Android 的 `FoliaPlayback` 原生队列（队列切歌、`syncTo` 认领、通知栏切歌仍在 iOS 走 Web 流程）；`blob:` 本地歌继续走 `<audio>`。EQ、频谱、人声分离、音轨预拆、音频诊断在 iOS 上为空实现，界面上可能出现但不会生效。首次真机需验证：能否出声、暂停 / 续播、拖动、倍速、单曲循环、切歌（引擎的 `ended` → 下一首）、`AVAudioSession` 在静音开关打开时仍出声，以及换源 / 暂停 / 重新播放时事件顺序是否让 UI 状态正确。
 - 在线扫码登录依赖 `URLSession` 把 `Set-Cookie` 保存到 `HTTPCookieStorage.shared`，响应完成后本插件再把相关域的 cookie 写进 `WKHTTPCookieStore`；`cookiesRemove` / `cookiesRemoveBatch` 会等到 WebView 侧的删除完成再 resolve。首次验证应覆盖网易云 / QQ / 酷狗的登录、重启后登录态恢复、退出登录清 Cookie。
 - `httpRequest` 用下载任务把响应落到临时文件，超过 `maxBytes` 时在读进内存之前拒绝；它不会提前掐断已经在下载的大响应，但不会把整份大响应缓存在堆里。
-- 前台播放以 Web `<audio>` 的浏览器自动播放策略为准：首次出声可能需要用户点击播放；切歌 / 后台 / 锁屏行为没有原生播放器保证，锁屏后系统暂停属于预期。
+- 前台原生播放（AVPlayer）不受 Web `<audio>` 的浏览器自动播放策略限制，但退到后台 / 锁屏后系统暂停仍属于预期（没有 `UIBackgroundModes`）。`blob:` 本地歌回落到 `<audio>` 时仍按 Web 规则。
 - 歌词动画在 ProMotion 设备上依赖 WebKit 的帧率；`Info.plist` 已加 `CADisableMinimumFrameDurationOnPhone`，实际流畅度需要真机看。
 - 本地音乐读取、文件导出在 iOS 上没有原生通道。AI 主题和云端歌词代理没有内置服务，需要按 Web 版的配置要求设置 `VITE_FOLIA_API_BASE`；未配置时界面会显示不可用。封面等走通用 `httpRequest` 的请求会自动用上这个 iOS 插件。
 

@@ -1,5 +1,6 @@
 import type * as React from 'react';
 import type * as Zustand from 'zustand';
+import type * as Runtime from '@/platform/runtime';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SongResult } from '@/types';
 import { getPlaybackSongKey } from '@/utils/appPlaybackGuards';
@@ -20,6 +21,7 @@ import { noteQueueStart } from '@/components/app/playback/start/queueStarts';
 
 // 跑真实会话恢复、装源 effect 与 FIFO 命令链；在缓存/音源解析和原生桥边界控制异步顺序。
 const h = vi.hoisted(() => ({
+    android: true,
     effects: [] as Array<() => unknown>, cache: new Map<string, unknown>(),
     skip: vi.fn(), localAudio: vi.fn(), audio: vi.fn(), native: vi.fn(), position: vi.fn(),
     prepare: vi.fn(), seek: vi.fn(), setVolume: vi.fn(), catalog: vi.fn(), persist: vi.fn(), canPlay: vi.fn(), play: vi.fn(),
@@ -41,6 +43,8 @@ vi.mock('zustand', async original => {
     return { ...await original<typeof Zustand>(), create: (initializer?: never) => initializer ? build(initializer) : build };
 });
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+// 原生队列分发（FoliaPlayback）只在 Android 可用；这个文件测的正是那条路，先按 Android 跑。
+vi.mock('@/platform/runtime', async original => ({ ...await original<typeof Runtime>(), isCapacitorAndroid: () => h.android }));
 vi.mock('@/hooks/useCapacitorPlaybackBridge', () => ({ FoliaPlayback: { requestSkip: h.skip } }));
 vi.mock('@/services/localLibraryEntityRepository', () => ({ getLocalLibraryCatalogSnapshot: h.catalog }));
 vi.mock('@/utils/lyrics/localSongLyrics', () => ({ resolveLocalSongLyrics: async () => ({ lyrics: null }) }));
@@ -178,6 +182,20 @@ describe('#410 会话位置的一次性交接', () => {
         if (direction === 'next') await queue.handleNextTrack(); else await queue.handlePrevTrack();
         expect(h.skip).toHaveBeenCalledWith({ direction: direction === 'next' ? 1 : -1 });
         gate.resolve({ ok: true }); await flush(); expect(h.seek).not.toHaveBeenCalled();
+    });
+    it('非 Android（iOS）不把原生队列切歌交给 FoliaPlayback.requestSkip', async () => {
+        restore(); await flush(); renderSource(); await flush();
+        h.android = false;
+        try {
+            const queue = usePlaybackQueueController({ nativePlaybackRef: { current: true }, pendingResumeTimeRef: ref,
+                audioRef: { current: null }, mainPlaybackSnapshotRef: { current: null }, navigateToPlaybackView: vi.fn(),
+            } as never);
+            await queue.handleNextTrack();
+            await queue.handlePrevTrack();
+            expect(h.skip).not.toHaveBeenCalled();
+        } finally {
+            h.android = true;
+        }
     });
     it('blob 音源只在着陆时把位置交给 HTML，不产生原生 seek', async () => {
         const localSong = { ...song, id: localRecord.id, isLocal: true, localRef: { songId: localRecord.id },
