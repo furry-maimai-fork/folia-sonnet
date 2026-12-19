@@ -61,6 +61,9 @@ export const resolveHomeOnlineSource = ({
     platformAvailable: boolean;
 }): LibraryHomeOnlineSource => {
     const user = provider?.user || null;
+    // 洛雪的「歌单库」是四家公开广场、榜单是排行榜、专辑墙来自本机收藏；它不是账号库，
+    // 但首页这些页签都能用，不能被 userLibrary / recommendations 两项账号能力挡掉。
+    const lxmusic = providerId === 'lxmusic';
     return {
         providerId,
         providerLabel: provider?.shortName || provider?.displayName || fallbackLabel,
@@ -72,9 +75,9 @@ export const resolveHomeOnlineSource = ({
             : resolveOnlineProviderAccountView({ provider, hasUser: Boolean(user), platformAvailable }),
         needsRelogin: provider?.error === 'auth-required',
         collections: provider?.collections || [],
-        canUsePlaylists: capabilities.userLibrary && capabilities.playlists,
-        canUseAlbums: capabilities.userLibrary && Boolean(capabilities.userAlbums),
-        canUseRadio: capabilities.recommendations,
+        canUsePlaylists: lxmusic ? true : capabilities.userLibrary && capabilities.playlists,
+        canUseAlbums: lxmusic ? true : capabilities.userLibrary && Boolean(capabilities.userAlbums),
+        canUseRadio: lxmusic ? true : capabilities.recommendations,
         canUseExplore: Boolean(capabilities.explore),
         hasPersonalFmModes: Boolean(capabilities.personalFmModes),
     };

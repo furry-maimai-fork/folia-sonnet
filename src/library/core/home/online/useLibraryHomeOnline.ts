@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LibraryHomeCard, LibraryHomeResources } from '../homeModel.contract';
 import { buildOnlineAlbumCards, buildOnlinePlaylistCards, buildOnlineRadioCards } from '../homeCards';
@@ -11,6 +11,7 @@ import {
 } from '../homeSources';
 import { useLibraryHomeOnlineFeeds } from './useLibraryHomeOnlineFeeds';
 import type { LibraryHomeSources } from '../useLibraryHomeSources';
+import { ensureSquareCollections, getSquareCollections, subscribeSquareCollections } from '../../../../services/onlineMusic/lxmusic/lxSquareCollections';
 
 // src/library/core/home/online/useLibraryHomeOnline.ts
 // 在线页签的列表：账户歌单 / 收藏专辑 / 电台三份卡片（core/home/homeCards），当前页签的标题、加载态与
@@ -40,7 +41,16 @@ export const useLibraryHomeOnline = (
         canUseRadio: online.canUseRadio,
     });
 
-    const playlistCards = useMemo(() => buildOnlinePlaylistCards(online.collections, t), [online.collections, t]);
+    // 洛雪的歌单页不是账号歌单，而是四家公开歌单广场；工具栏改筛选后，这里读同一份广场快照。
+    const lxSquare = online.providerId === 'lxmusic' && tab === 'playlist';
+    const squareCollections = useSyncExternalStore(subscribeSquareCollections, getSquareCollections, getSquareCollections);
+    useEffect(() => {
+        if (lxSquare) void ensureSquareCollections();
+    }, [lxSquare]);
+    const playlistCards = useMemo(
+        () => buildOnlinePlaylistCards(lxSquare ? squareCollections : online.collections, t),
+        [lxSquare, online.collections, squareCollections, t],
+    );
     const albumCards = useMemo(() => buildOnlineAlbumCards(favoriteAlbums.data, t), [favoriteAlbums.data, t]);
     const radioCards = useMemo(
         () => buildOnlineRadioCards(radioFeed.data, { t, personalFmModeLabel }),
