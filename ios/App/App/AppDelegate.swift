@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import AVFoundation
+import FoliaIosNativePlugin
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
