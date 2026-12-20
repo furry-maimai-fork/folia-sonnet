@@ -217,6 +217,16 @@ function qqAlbumCover(albumMid, size) {
   return `https://y.gtimg.cn/music/photo_new/T002R${px}x${px}M000${albumMid}.jpg?max_age=2592000`;
 }
 
+/**
+ * QQ 的时长字段在不同登录态接口里单位不一致：公开搜索给秒，登录后的桌面搜索会给毫秒。
+ * 用 10000 作阈值（2 小时 46 分以上才可能是毫秒），避免把 4 分钟的歌乘成 4000 分钟。
+ */
+function qqDurationMs(value) {
+  const n = Number(value) || 0;
+  if (n <= 0) return 0;
+  return n > 10000 ? Math.round(n) : Math.round(n * 1000);
+}
+
 function qqSingerAvatar(singerMid, size) {
   if (!singerMid) return '';
   const px = qqOfficialCoverSize(size || 300);
@@ -356,7 +366,7 @@ function mapQQSearchSong(item) {
     album: album.name || album.title || item.albumname || '',
     albumMid,
     cover: qqAlbumCover(albumMid, 300) || item.albumimg || '',
-    duration: (Number(item.interval) || 0) * 1000,
+    duration: qqDurationMs(item.interval || item.duration),
     fee: qqFeeFromTrack(item),
     playable: false,
   };
@@ -407,7 +417,7 @@ function mapQQSmartSong(item) {
     artists: item.singer ? [{ name: item.singer }] : [],
     album: item.albumname || '',
     cover: item.albumimg || qqAlbumCover(albumMid, 300) || '',
-    duration: Number(item.duration || 0) * 1000,
+    duration: qqDurationMs(item.duration || item.interval),
     fee: qqFeeFromTrack(item),
     playable: false,
   };
@@ -447,7 +457,7 @@ function mapQQTrack(track, fallback) {
       albumObj.pic || albumObj.picurl || albumObj.cover ||
       fallback.cover || fallback.albumimg || ''
     ),
-    duration: interval > 1000 ? interval : interval * 1000 || fallback.duration || 0,
+    duration: qqDurationMs(interval) || qqDurationMs(fallback.duration),
     fee: qqFeeFromTrack(track),
     playable: false,
   };

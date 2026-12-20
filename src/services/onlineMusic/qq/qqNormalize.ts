@@ -120,7 +120,12 @@ export const normalizeQqSong = (raw: unknown): UnifiedSong => {
     );
 
     const durationMs = Number(item.durationMs);
-    const intervalSeconds = Number(pick(item, 'interval', 'duration'));
+    const rawInterval = Number(pick(item, 'interval', 'duration'));
+    // QQ 的桥接结果有两种单位：公开接口给秒，登录后的部分接口已给毫秒。
+    // 这里按量级区分，避免把 240000ms 再乘 1000 后显示成 4000 分钟。
+    const intervalMs = Number.isFinite(rawInterval) && rawInterval > 0
+        ? (rawInterval > 10_000 ? rawInterval : rawInterval * 1000)
+        : 0;
     const coverUrl = normalizeQqCoverUrl(pick(album, 'coverUrl', 'picUrl')) || getQqAlbumCoverUrl(albumMid);
     // 上游的 `title` 带括号里的译名或版本（「夜に駆ける (向夜晚奔去)」），显示用它；同一条里的 `name`
     // 是不带这些的原名，留给歌词搜索在标题搜不到时再搜一次。只有同时给了 `title` 的条目，`name`
@@ -145,7 +150,7 @@ export const normalizeQqSong = (raw: unknown): UnifiedSong => {
         },
         durationMs: Number.isFinite(durationMs) && durationMs > 0
             ? durationMs
-            : Number.isFinite(intervalSeconds) ? intervalSeconds * 1000 : 0,
+            : intervalMs,
         ...(songMid ? { qqMid: songMid } : {}),
         sourceRef: {
             kind: 'online',

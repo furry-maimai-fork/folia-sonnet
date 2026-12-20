@@ -1,4 +1,4 @@
-import { isCapacitorAndroid } from '../platform/runtime';
+import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
 import { isBridgedApiUrl } from './nativeAndroidBridge';
 import { resolveFoliaApiUrl } from './webApi';
 
@@ -18,7 +18,7 @@ import { resolveFoliaApiUrl } from './webApi';
 
 const canBridge = (targetUrl: string): boolean => {
   try {
-    return isCapacitorAndroid() && isBridgedApiUrl(targetUrl);
+    return (isCapacitorAndroid() || isCapacitorIOS()) && isBridgedApiUrl(targetUrl);
   } catch {
     return false;
   }

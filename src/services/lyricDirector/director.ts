@@ -700,7 +700,11 @@ const prefetchNextSong = async (): Promise<void> => {
          * 成了下一首，而它的答案还躺在 recent 里、且云端已经有了 —— 这一趟是白拿，
          * 不该再报一次「已提前为下一首生成并上传」。这就是用户看到的「提示两遍」。
          */
-        if (contributed) toast(translate('aiDirector.toastPrefetchUploaded'), 'success');
+        // 主题自动生成关着时，下一首的预取仍可能是在为 AI 导演（歌词动画）做准备，
+        // 不能再弹「为你生成歌曲主题」口径的贡献提示；只在主题自动生成开着时提示。
+        if (contributed && readStoredThemeAutoGenerateEnabled()) {
+            toast(translate('aiDirector.toastPrefetchUploaded'), 'success');
+        }
     } catch (error) {
         /*
          * 「没配 AI」不是这次运气不好，是这台机器的固定状态 —— 留着标记，别每切一首歌
