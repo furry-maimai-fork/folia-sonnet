@@ -23,11 +23,15 @@ export const useCapacitorSystemBars = (isDaylight: boolean): void => {
     if (isCapacitorIOS()) {
       // Make the WKWebView itself cover the status bar and home-indicator areas; content inside still
       // reads env(safe-area-inset-*) for its controls.
-      document.documentElement.dataset.runtime = 'capacitor-ios';
+      const root = document.documentElement;
+      root.dataset.runtime = 'capacitor-ios';
+      // WKWebView 的 safe-area env 在覆盖状态栏后可能一直是 0；用固定值兜底，写 inline 确保压过 :root。
+      root.style.setProperty('--folia-safe-area-top', '60px');
       void StatusBar.setOverlaysWebView({ overlay: true }).catch(() => undefined);
       void StatusBar.setStyle({ style: isDaylight ? Style.Dark : Style.Light }).catch(() => undefined);
       return () => {
-        delete document.documentElement.dataset.runtime;
+        delete root.dataset.runtime;
+        root.style.removeProperty('--folia-safe-area-top');
       };
     }
     if (!isCapacitorAndroid()) return;
