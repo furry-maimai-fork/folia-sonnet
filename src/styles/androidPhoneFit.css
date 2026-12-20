@@ -500,6 +500,14 @@ html[data-runtime='capacitor-ios'] .lx-root {
   padding-top: var(--folia-safe-area-top, 0px);
 }
 
+/* 底部播放条不参与 iOS 顶部安全区避让：只让会顶到状态栏的按钮/标题下移。 */
+html[data-runtime='capacitor-ios'] [data-folia-player-bar-root='true'] {
+  --folia-safe-area-top: 0px;
+  top: auto !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
 /* iOS WKWebView：聚焦字号小于 16px 的输入框会自动放大视口，失焦也不一定缩回。
  * 强制所有可输入控件使用 16px（仅 iOS），从根源禁止自动聚焦缩放。 */
 html[data-runtime='capacitor-ios'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='button']):not([type='submit']):not([type='reset']):not([type='image']):not([type='hidden']),

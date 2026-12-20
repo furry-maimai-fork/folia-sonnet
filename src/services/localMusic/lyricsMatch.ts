@@ -72,7 +72,9 @@ export async function matchLyrics(song: LocalSong): Promise<LyricData | null> {
         console.log(`[LocalMusic] Searching lyrics for: "${searchQuery}"`);
 
         // A selected GridView metadata identity is authoritative and must not be replaced by lyric fallback metadata.
-        if (!hasLocalOrEmbeddedLyrics || onlineFirst) {
+        // 「自动使用最佳歌词」开启时，即使本地/内嵌歌词存在，也要自动尝试在线最佳匹配；
+        // 找不到更好结果时保留本地歌词（下面的 local priority 分支会接住）。
+        if (!hasLocalOrEmbeddedLyrics || onlineFirst || settingsLyricSettings.autoUseBestLyric) {
             const shouldUseBestLyric = settingsLyricSettings.autoUseBestLyric;
             if (shouldUseBestLyric || matchContext.metadataCandidate) {
                 const bestMatch = await autoMatchBestLyric(

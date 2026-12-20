@@ -524,9 +524,11 @@ export function useLibraryPlaybackController({
     const handleLocalSongMatch = useCallback(async (localSong: LocalSong): Promise<{ updatedLocalSong: LocalSong; matchedSongResult: SongResult | null; }> => {
         let updatedLocalSong = localSong;
         let matchedSongResult: SongResult | null = null;
-        const onlineFirst = useLyricSettingsStore.getState().localLyricsPriority === 'online';
+        const lyricSettings = useLyricSettingsStore.getState();
+        const onlineFirst = lyricSettings.localLyricsPriority === 'online';
         const needsLyricsMatch = (
-            (onlineFirst || (!localSong.hasLocalLyrics && !localSong.hasEmbeddedLyrics))
+            (onlineFirst || lyricSettings.autoUseBestLyric
+                || (!localSong.hasLocalLyrics && !localSong.hasEmbeddedLyrics))
             && (!localSong.matchedLyrics && !localSong.matchedIsPureMusic
                 || shouldRefreshLocalSongLyricsFromMetadata(localSong))
         );
@@ -653,9 +655,11 @@ export function useLibraryPlaybackController({
         const coverExtracted = preparedLocalSong !== localSong;
         Object.assign(localSong, preparedLocalSong);
 
-        const onlineFirst = useLyricSettingsStore.getState().localLyricsPriority === 'online';
+        const lyricSettings = useLyricSettingsStore.getState();
+        const onlineFirst = lyricSettings.localLyricsPriority === 'online';
         const needsLyricsMatch = (
-            (onlineFirst || (!localSong.hasLocalLyrics && !localSong.hasEmbeddedLyrics))
+            (onlineFirst || lyricSettings.autoUseBestLyric
+                || (!localSong.hasLocalLyrics && !localSong.hasEmbeddedLyrics))
             && (!localSong.matchedLyrics && !localSong.matchedIsPureMusic
                 || shouldRefreshLocalSongLyricsFromMetadata(localSong))
         );
