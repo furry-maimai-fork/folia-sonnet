@@ -14,16 +14,18 @@ import { O } from './pages/appearance/options';
 // 行由 kit 的 Row 画：标签与说明都取自 `O.forceLandscape` 那一条声明
 // （labelKey / noteKey），说明不再铺在标签底下，而是收进「i」。
 
-const isAndroidNativeRuntime = (): boolean => (
+const isAndroidOrIOSNativeRuntime = (): boolean => (
     typeof window !== 'undefined'
-    && (window as unknown as { Capacitor?: { getPlatform?: () => string } }).Capacitor?.getPlatform?.() === 'android'
+    && ['android', 'ios'].includes(
+        (window as unknown as { Capacitor?: { getPlatform?: () => string } }).Capacitor?.getPlatform?.() ?? '',
+    )
 );
 
 const AndroidForceLandscapeSetting: React.FC = () => {
     const orientation = useAndroidLayoutSettingsStore(state => state.phoneFitOrientation);
     const setOrientation = useAndroidLayoutSettingsStore(state => state.setPhoneFitOrientation);
 
-    if (!isAndroidNativeRuntime()) return null;
+    if (!isAndroidOrIOSNativeRuntime()) return null;
 
     return (
         <Row option={O.forceLandscape}>

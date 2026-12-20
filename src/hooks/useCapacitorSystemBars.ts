@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Style, StatusBar } from '@capacitor/status-bar';
 import { isCapacitorAndroid, isCapacitorIOS } from '../platform/runtime';
+import { readStoredAndroidPhoneFitOrientation, syncAndroidPhoneFitNative } from '../services/androidPhoneLayout';
 
 // 当前文件：标记 Capacitor Android 运行时，并让系统栏图标跟随 Folia 明暗主题。
 
@@ -27,6 +28,8 @@ export const useCapacitorSystemBars = (isDaylight: boolean): void => {
       root.dataset.runtime = 'capacitor-ios';
       // WKWebView 的 safe-area env 在覆盖状态栏后可能一直是 0；用固定值兜底，写 inline 确保压过 :root。
       root.style.setProperty('--folia-safe-area-top', '60px');
+      // 恢复上次保存的「强制横屏」；Android 由原生侧自己恢复，这里补 iOS。
+      syncAndroidPhoneFitNative(true, readStoredAndroidPhoneFitOrientation());
       // 禁止 iOS 输入框聚焦自动放大：配合 CSS 的 16px 输入控件字号，限制视口缩放。
       const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
       const previousViewport = viewport?.content;

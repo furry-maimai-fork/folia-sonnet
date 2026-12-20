@@ -1,6 +1,7 @@
 import { setSafeAreaBypass } from './phoneInsets';
 import { getStoredString, removeStoredKey, setStoredString } from '../stores/storagePrimitives';
 import { setSystemBarsAlwaysHidden } from '../platform/foliaNative';
+import { ScreenOrientation } from '@capacitor/screen-orientation';
 
 /*
  * 「手机适配」那套覆盖样式（styles/androidPhoneFit.css 里 data-folia-phone-fit 那一半）
@@ -232,6 +233,15 @@ export const syncAndroidPhoneFitNative = (
     orientation: AndroidPhoneFitOrientation,
 ): void => {
     if (typeof window === 'undefined') return;
+    const platform = (window as unknown as { Capacitor?: { getPlatform?: () => string } }).Capacitor?.getPlatform?.();
+    if (platform === 'ios') {
+        // iOS 用 Capacitor ScreenOrientation：横屏时允许左右两个方向，关闭则交回系统自动旋转。
+        void (orientation === 'landscape'
+            ? ScreenOrientation.lock({ orientation: 'landscape' })
+            : ScreenOrientation.unlock()
+        ).catch(() => undefined);
+        return;
+    }
     const plugin = (window as unknown as {
         Capacitor?: {
             getPlatform?: () => string;
