@@ -27,11 +27,18 @@ export const useCapacitorSystemBars = (isDaylight: boolean): void => {
       root.dataset.runtime = 'capacitor-ios';
       // WKWebView 的 safe-area env 在覆盖状态栏后可能一直是 0；用固定值兜底，写 inline 确保压过 :root。
       root.style.setProperty('--folia-safe-area-top', '60px');
+      // 禁止 iOS 输入框聚焦自动放大：配合 CSS 的 16px 输入控件字号，限制视口缩放。
+      const viewport = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+      const previousViewport = viewport?.content;
+      if (viewport) {
+        viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+      }
       void StatusBar.setOverlaysWebView({ overlay: true }).catch(() => undefined);
       void StatusBar.setStyle({ style: isDaylight ? Style.Dark : Style.Light }).catch(() => undefined);
       return () => {
         delete root.dataset.runtime;
         root.style.removeProperty('--folia-safe-area-top');
+        if (viewport && previousViewport !== undefined) viewport.content = previousViewport;
       };
     }
     if (!isCapacitorAndroid()) return;

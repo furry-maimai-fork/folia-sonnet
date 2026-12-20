@@ -500,6 +500,15 @@ html[data-runtime='capacitor-ios'] .lx-root {
   padding-top: var(--folia-safe-area-top, 0px);
 }
 
+/* iOS WKWebView：聚焦字号小于 16px 的输入框会自动放大视口，失焦也不一定缩回。
+ * 强制所有可输入控件使用 16px（仅 iOS），从根源禁止自动聚焦缩放。 */
+html[data-runtime='capacitor-ios'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='button']):not([type='submit']):not([type='reset']):not([type='image']):not([type='hidden']),
+html[data-runtime='capacitor-ios'] textarea,
+html[data-runtime='capacitor-ios'] select,
+html[data-runtime='capacitor-ios'] [contenteditable]:not([contenteditable='false']) {
+  font-size: 16px !important;
+}
+
 /* 播放页歌词里的曲目信息（歌手 / 曲名 / 专辑）用 nudge：Monet 那块在 `justify-center`
  * 的列里，加内外边距只挪一半（居中算的是含边距的整个盒子），`relative; top` 才是整份位移。 */
 
